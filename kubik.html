@@ -54,7 +54,6 @@
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; }
   .card h2 { font-size: 11px; letter-spacing: 2px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
   
-  /* Стили для разворачиваемого описания */
   .prog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
   .prog-header:hover .prog-title-text { color: #fff; }
   .now-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
@@ -156,10 +155,10 @@ function parseDuration(val) {
 // ПОЛНАЯ ТЕЛЕПРОГРАММА СО ВСЕМИ СЕРИЯМИ
 const RAW_CHANNELS = [
   {
-    name: "Кубик",
-    logo: "https://lh3.googleusercontent.com/d/1SDOCTQIsIcT63hrjnoE3d-Kl35_U4Lv7",
+    name: "СмешТВ",
+    logo: "https://lh3.googleusercontent.com/d/18xKX_FMnfQc555BHX40EppWZshSq0wK1",
     schedule: [
-      { id: '-W2tJmIJltg', duration: 390, title: 'Смешарики 2D. Скамейка' },
+      { id: '-W2tJmIJltg', duration: 390, title: 'Смешарики 2D. KikOriki : 1 - The Bench!' },
       { id: 'rL8u4Y6holg', duration: 390, title: 'Смешарики 2D. Принц для Нюши' },
       { id: 'oC27Mz_0r2A', duration: 390, title: 'Смешарики 2D. Фанерное солнце' },
       { id: 'U13KJMaJKk8', duration: 390, title: 'Смешарики 2D. Куда уходит Старый год?' },
@@ -674,7 +673,7 @@ const RAW_CHANNELS = [
       { id: '1B-r20ZIaUE', duration: 284, title: 'Барбоскины. Спасение Земли' },
       { id: 'FSlHae8TShQ', duration: 285, title: 'Барбоскины. Мысленное излучение' },
       { id: 'ttZC_uqarrw', duration: 284, title: 'Барбоскины. Винтики-Шпунтики' },
-      { id: 'Srqo7LR-SMU', duration: 291, title: 'Барбоскины. Романс' },
+      { id: 'Srqo7LR-SMU', duration: 291, title: 'Барбоскины. РОМАНС' },
       { id: 'VjnLzwXzOjs', duration: 285, title: 'Барбоскины. Пиастры' },
       { id: 'KgqAQN_8qjo', duration: 285, title: 'Барбоскины. Чудес не бывает' },
       { id: 'FI_s4GmTMjs', duration: 284, title: 'Барбоскины. Проявить смелость' },
@@ -742,10 +741,11 @@ const RAW_CHANNELS = [
 
 // ============================================
 // НАСТРОЙКА РОТАЦИИ И ОПИСАНИЙ ПЕРЕДАЧ
-// GROUP_BLOCKS: true — объединять блок серий в «Название. Сборник N» в телепрограмме
+// GROUP_BLOCKS: true — объединять блок серий в «Название. Сборник N»
 //               false — показывать каждую серию по отдельности
 // ============================================
 const GROUP_BLOCKS = true;
+const EPOCH_START = Date.UTC(2026, 0, 1); // Точка старта эфира (от неё считается номер сборника за всё время)
 
 const SHOWS = [
   {
@@ -775,6 +775,7 @@ function buildRotation(raw) {
   if (groups.length < 2) return raw;
   const cycles = groups.map(g => Math.ceil(g.items.length / g.blocks));
   const totalTurns = cycles.reduce((a, b) => lcm2(a, b), 1) * groups.length;
+  const collectionsPerCycle = totalTurns / groups.length; // Сколько сборников каждого шоу выходит за один полный цикл
   const ptr = groups.map(() => 0);
   const collectionNum = groups.map(() => 1);
   const out = [];
@@ -789,22 +790,22 @@ function buildRotation(raw) {
     }
     if (ptr[gi] >= g.items.length) ptr[gi] = 0;
 
-    // Извлекаем чистые названия серий без префикса шоу
     const epNames = batch.map(item => {
       const prefix = g.title + '. ';
       return item.title.startsWith(prefix) ? item.title.slice(prefix.length) : item.title;
     });
 
     const cNum = collectionNum[gi]++;
-    const groupTitle = `${g.title}. Сборник ${cNum}`;
     const episodesLine = epNames.join(' — ');
 
     batch.forEach((item, idxInBatch) => {
       out.push({
         ...item,
+        showTitle: g.title,
+        localCollectionNum: cNum,
+        collectionsPerCycle: collectionsPerCycle,
         groupIndex: out.length - idxInBatch,
         groupSize: batch.length,
-        displayTitle: GROUP_BLOCKS ? groupTitle : item.title,
         showDescription: g.description || 'Увлекательные приключения любимых героев.',
         episodesLine: GROUP_BLOCKS ? episodesLine : ''
       });
@@ -820,6 +821,13 @@ const CHANNELS = RAW_CHANNELS.map(c => ({
 
 let curChan = 0, player = null, muted = true, curIdx = -1;
 const openState = { now: false, next1: false, next2: false, next3: false };
+
+// Вычисляет название с учётом сквозного номера сборника за всё время (fullCycles)
+function getDisplayTitle(item, fullCycles) {
+  if (!GROUP_BLOCKS || !item.showTitle) return item.title;
+  const allTimeNum = fullCycles * item.collectionsPerCycle + item.localCollectionNum;
+  return `${item.showTitle}. Сборник ${allTimeNum}`;
+}
 
 function toggleDesc(key) {
   openState[key] = !openState[key];
@@ -849,14 +857,15 @@ function renderList() {
 
 function getPos(sched) {
   const total = sched.reduce((a, x) => a + x.duration, 0);
-  let t = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 1000) % total;
-  if (t < 0) t += total;
+  const elapsedTotal = Math.max(0, Math.floor((Date.now() - EPOCH_START) / 1000));
+  const fullCycles = Math.floor(elapsedTotal / total);
+  const t = elapsedTotal % total;
   let acc = 0;
   for (let i = 0; i < sched.length; i++) {
-    if (t < acc + sched[i].duration) return { idx: i, start: t - acc };
+    if (t < acc + sched[i].duration) return { idx: i, start: t - acc, fullCycles };
     acc += sched[i].duration;
   }
-  return { idx: 0, start: 0 };
+  return { idx: 0, start: 0, fullCycles };
 }
 
 function updateUI() {
@@ -867,8 +876,8 @@ function updateUI() {
   document.getElementById('overlay-title').innerText = `Телеканал «${c.name}»`;
 }
 
-function setNowProgram(item) {
-  document.getElementById('now-title').innerText = item.displayTitle || item.title;
+function setNowProgram(item, fullCycles) {
+  document.getElementById('now-title').innerText = getDisplayTitle(item, fullCycles);
   const descEl = document.getElementById('now-desc');
   descEl.innerHTML = formatDescHTML(item);
   descEl.classList.toggle('open', openState.now);
@@ -880,14 +889,13 @@ function switchChan(i) {
   renderList(); updateUI();
   const pos = getPos(CHANNELS[curChan].schedule);
   curIdx = pos.idx;
-  setNowProgram(CHANNELS[curChan].schedule[pos.idx]);
+  setNowProgram(CHANNELS[curChan].schedule[pos.idx], pos.fullCycles);
 
   if (player?.loadVideoById) {
     player.loadVideoById({ videoId: CHANNELS[curChan].schedule[pos.idx].id, startSeconds: pos.start });
   }
 }
 
-// Загрузка YT API
 var tag = document.createElement('script');
 tag.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(tag);
@@ -896,7 +904,7 @@ function onYouTubeIframeAPIReady() {
   renderList(); updateUI();
   const pos = getPos(CHANNELS[curChan].schedule);
   curIdx = pos.idx;
-  setNowProgram(CHANNELS[curChan].schedule[pos.idx]);
+  setNowProgram(CHANNELS[curChan].schedule[pos.idx], pos.fullCycles);
 
   player = new YT.Player('player', {
     videoId: CHANNELS[curChan].schedule[pos.idx].id,
@@ -943,10 +951,9 @@ function tick() {
   if (curIdx !== pos.idx) {
     curIdx = pos.idx;
     player?.loadVideoById?.({ videoId: item.id, startSeconds: pos.start });
-    setNowProgram(item);
+    setNowProgram(item, pos.fullCycles);
   }
 
-  // Расчёт прогресса: для всего сборника целиком (если GROUP_BLOCKS = true) или для отдельной серии
   let blockElapsed = curTime;
   let blockDuration = item.duration;
   if (GROUP_BLOCKS && item.groupSize > 1) {
@@ -964,18 +971,22 @@ function tick() {
   document.getElementById('elapsed').innerText = fmt(blockElapsed);
   document.getElementById('remain').innerText = 'осталось ' + fmt(blockDuration - blockElapsed);
 
-  // Формируем список "Далее в эфире" (3 следующих сборника или 3 следующие серии)
   const nextItems = [];
-  let scanIdx = GROUP_BLOCKS
-    ? (item.groupIndex + item.groupSize) % c.schedule.length
-    : (pos.idx + 1) % c.schedule.length;
+  let rawScanIdx = GROUP_BLOCKS
+    ? item.groupIndex + item.groupSize
+    : pos.idx + 1;
   let accSeconds = blockDuration - blockElapsed;
 
   for (let i = 1; i <= 3; i++) {
+    // Учитываем переход через конец цикла для следующих сборников
+    const extraCycles = Math.floor(rawScanIdx / c.schedule.length);
+    const scanIdx = rawScanIdx % c.schedule.length;
     const nextItem = c.schedule[scanIdx];
+
     nextItems.push({
       key: 'next' + i,
       item: nextItem,
+      title: getDisplayTitle(nextItem, pos.fullCycles + extraCycles),
       startInSec: accSeconds
     });
 
@@ -983,15 +994,14 @@ function tick() {
       for (let k = 0; k < nextItem.groupSize; k++) {
         accSeconds += c.schedule[(scanIdx + k) % c.schedule.length].duration;
       }
-      scanIdx = (scanIdx + nextItem.groupSize) % c.schedule.length;
+      rawScanIdx += nextItem.groupSize;
     } else {
       accSeconds += nextItem.duration;
-      scanIdx = (scanIdx + 1) % c.schedule.length;
+      rawScanIdx += 1;
     }
   }
 
-  // Перерисовываем DOM блока "Далее" только при смене программы, чтобы не сбивать открытые описания
-  const renderKey = curChan + ':' + nextItems.map(n => n.item.id + n.item.displayTitle).join('|');
+  const renderKey = curChan + ':' + nextItems.map(n => n.item.id + n.title).join('|');
   if (renderKey !== lastNextRenderKey) {
     lastNextRenderKey = renderKey;
     document.getElementById('next-list').innerHTML = nextItems.map(n => {
@@ -1001,14 +1011,13 @@ function tick() {
       return `
         <div class="next-item">
           <div class="prog-header" onclick="toggleDesc('${n.key}')">
-            <span class="prog-title-text">${n.item.displayTitle || n.item.title} <span class="expand-icon" id="${n.key}-arrow">${isOpen ? '▲ Свернуть' : '▼ Описание'}</span></span>
+            <span class="prog-title-text">${n.title} <span class="expand-icon" id="${n.key}-arrow">${isOpen ? '▲ Свернуть' : '▼ Описание'}</span></span>
             <span class="when" id="${n.key}-time">${timeStr}</span>
           </div>
           <div class="prog-desc ${isOpen ? 'open' : ''}" id="${n.key}-desc">${formatDescHTML(n.item)}</div>
         </div>`;
     }).join('');
   } else {
-    // Просто обновляем время начала каждую секунду
     nextItems.forEach(n => {
       const timeEl = document.getElementById(n.key + '-time');
       if (timeEl) {
