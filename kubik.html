@@ -152,7 +152,6 @@ function parseDuration(val) {
   return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p.length === 2 ? p[0]*60 + p[1] : Number(val) || 0;
 }
 
-// ПОЛНАЯ ТЕЛЕПРОГРАММА СО ВСЕМИ СЕРИЯМИ
 const RAW_CHANNELS = [
   {
     name: "Кубик",
@@ -1077,13 +1076,8 @@ const RAW_CHANNELS = [
   }
 ];
 
-// ============================================
-// НАСТРОЙКА РОТАЦИИ И ОПИСАНИЙ ПЕРЕДАЧ
-// GROUP_BLOCKS: true — объединять блок серий в «Название. Сборник N»
-//               false — показывать каждую серию по отдельности
-// ============================================
 const GROUP_BLOCKS = true;
-const EPOCH_START = Date.UTC(2026, 0, 1); // Точка старта эфира (от неё считается номер сборника за всё время)
+const EPOCH_START = Date.UTC(2026, 0, 1);
 
 const SHOWS = [
   {
@@ -1106,7 +1100,7 @@ const SHOWS = [
     blocks: 12,
     description: 'Мультсериал об озорной девочке Маше и добром бывшем цирковом медведе, чья дружба и комичные приключения в лесу постоянно дарят зрителям веселье и тепло.'
   },
-   {
+  {
     title: 'Три кота',
     blocks: 20,
     description: 'Добрый мультсериал о повседневной жизни и весёлых приключениях любознательных котят — Коржика, Компота и Карамельки — которые с помощью фантазии и родительских советов решают любые бытовые задачи.'
@@ -1123,7 +1117,7 @@ function buildRotation(raw) {
   if (groups.length < 2) return raw;
   const cycles = groups.map(g => Math.ceil(g.items.length / g.blocks));
   const totalTurns = cycles.reduce((a, b) => lcm2(a, b), 1) * groups.length;
-  const collectionsPerCycle = totalTurns / groups.length; // Сколько сборников каждого шоу выходит за один полный цикл
+  const collectionsPerCycle = totalTurns / groups.length;
   const ptr = groups.map(() => 0);
   const collectionNum = groups.map(() => 1);
   const out = [];
@@ -1167,10 +1161,9 @@ const CHANNELS = RAW_CHANNELS.map(c => ({
   schedule: buildRotation(c.schedule).map(i => ({ ...i, duration: parseDuration(i.duration) }))
 }));
 
-let curChan = 0, player = null, muted = true, curIdx = -1;
+let curChan = 0, player = null, muted = true, curIdx = -1, lastLoadedId = '', lastLoadedEnd = 0;
 const openState = { now: false, next1: false, next2: false, next3: false };
 
-// Вычисляет название с учётом сквозного номера сборника за всё время (fullCycles)
 function getDisplayTitle(item, fullCycles) {
   if (!GROUP_BLOCKS || !item.showTitle) return item.title;
   const allTimeNum = fullCycles * item.collectionsPerCycle + item.localCollectionNum;
@@ -1216,6 +1209,19 @@ function getPos(sched) {
   return { idx: 0, start: 0, fullCycles };
 }
 
+function playSlot(item, startSec) {
+  if (!player?.loadVideoById || !item || item.duration <= 0) return;
+  const safeStart = Math.max(0, Math.min(Math.floor(startSec), Math.max(0, item.duration - 1)));
+  const endSec = item.duration;
+  lastLoadedId = item.id;
+  lastLoadedEnd = endSec;
+  player.loadVideoById({
+    videoId: item.id,
+    startSeconds: safeStart,
+    endSeconds: endSec
+  });
+}
+
 function updateUI() {
   const c = CHANNELS[curChan];
   document.getElementById('watermark-logo-img').src = c.logo;
@@ -1236,12 +1242,10 @@ function switchChan(i) {
   curChan = i; curIdx = -1;
   renderList(); updateUI();
   const pos = getPos(CHANNELS[curChan].schedule);
+  const item = CHANNELS[curChan].schedule[pos.idx];
   curIdx = pos.idx;
-  setNowProgram(CHANNELS[curChan].schedule[pos.idx], pos.fullCycles);
-
-  if (player?.loadVideoById) {
-    player.loadVideoById({ videoId: CHANNELS[curChan].schedule[pos.idx].id, startSeconds: pos.start });
-  }
+  setNowProgram(item, pos.fullCycles);
+  playSlot(item, pos.start);
 }
 
 var tag = document.createElement('script');
@@ -1251,13 +1255,31 @@ document.head.appendChild(tag);
 function onYouTubeIframeAPIReady() {
   renderList(); updateUI();
   const pos = getPos(CHANNELS[curChan].schedule);
+  const item = CHANNELS[curChan].schedule[pos.idx];
   curIdx = pos.idx;
-  setNowProgram(CHANNELS[curChan].schedule[pos.idx], pos.fullCycles);
+  setNowProgram(item, pos.fullCycles);
+  lastLoadedId = item.id;
+  lastLoadedEnd = item.duration;
 
   player = new YT.Player('player', {
-    videoId: CHANNELS[curChan].schedule[pos.idx].id,
-    playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, start: Math.floor(pos.start) },
-    events: { onReady: e => { e.target.mute(); e.target.playVideo(); setInterval(tick, 1000); } }
+    videoId: item.id,
+    playerVars: {
+      autoplay: 1,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      rel: 0,
+      modestbranding: 1,
+      start: Math.floor(pos.start),
+      end: item.duration
+    },
+    events: {
+      onReady: e => {
+        e.target.mute();
+        e.target.playVideo();
+        setInterval(tick, 1000);
+      }
+    }
   });
 }
 
@@ -1293,16 +1315,32 @@ function tick() {
   const c = CHANNELS[curChan];
   const pos = getPos(c.schedule);
   const item = c.schedule[pos.idx];
-  let curTime = player?.getCurrentTime ? player.getCurrentTime() : pos.start;
-  if (isNaN(curTime)) curTime = pos.start;
 
-  if (curIdx !== pos.idx) {
+  if (curIdx !== pos.idx || lastLoadedId !== item.id || lastLoadedEnd !== item.duration) {
     curIdx = pos.idx;
-    player?.loadVideoById?.({ videoId: item.id, startSeconds: pos.start });
     setNowProgram(item, pos.fullCycles);
+    playSlot(item, pos.start);
+  } else if (player?.getPlayerState && player?.getCurrentTime) {
+    const state = player.getPlayerState();
+    const curTime = player.getCurrentTime();
+    if (!isNaN(curTime)) {
+      if (curTime >= item.duration) {
+        const nextPos = getPos(c.schedule);
+        curIdx = nextPos.idx;
+        const nextItem = c.schedule[nextPos.idx];
+        setNowProgram(nextItem, nextPos.fullCycles);
+        playSlot(nextItem, nextPos.start);
+      } else if (state === YT.PlayerState.PLAYING && Math.abs(curTime - pos.start) > 3 && pos.start < item.duration - 1) {
+        player.seekTo(pos.start, true);
+      }
+    }
   }
 
-  let blockElapsed = curTime;
+  let rawCur = player?.getCurrentTime ? player.getCurrentTime() : pos.start;
+  if (isNaN(rawCur)) rawCur = pos.start;
+  const effectiveItemTime = Math.min(item.duration, Math.max(pos.start, rawCur));
+
+  let blockElapsed = effectiveItemTime;
   let blockDuration = item.duration;
   if (GROUP_BLOCKS && item.groupSize > 1) {
     blockElapsed = 0;
@@ -1312,7 +1350,7 @@ function tick() {
       blockDuration += part.duration;
       if (item.groupIndex + k < pos.idx) blockElapsed += part.duration;
     }
-    blockElapsed += curTime;
+    blockElapsed += effectiveItemTime;
   }
 
   document.getElementById('prog').style.width = Math.min(100, (blockElapsed / blockDuration) * 100) + '%';
@@ -1326,7 +1364,6 @@ function tick() {
   let accSeconds = blockDuration - blockElapsed;
 
   for (let i = 1; i <= 3; i++) {
-    // Учитываем переход через конец цикла для следующих сборников
     const extraCycles = Math.floor(rawScanIdx / c.schedule.length);
     const scanIdx = rawScanIdx % c.schedule.length;
     const nextItem = c.schedule[scanIdx];
