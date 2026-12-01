@@ -48,7 +48,6 @@
     align-items: center;
     gap: 12px;
   }
-  .promo-ticker.is-hidden { display: none; }
   .promo-pill {
     flex-shrink: 0;
     background: linear-gradient(90deg, #ffd700, #ffae00);
@@ -122,10 +121,6 @@
   @keyframes premPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.07); box-shadow:0 0 12px rgba(255,215,0,.55); } }
   #prem-banner { position:absolute; left:0; right:0; bottom:0; z-index:10; display:none; align-items:center; justify-content:center; padding:10px 14px; background:linear-gradient(90deg,#8a6d00,#ffd700,#8a6d00); color:#141414; font-weight:800; font-size:15px; letter-spacing:.5px; text-align:center; animation:premSlide .6s ease; }
   @keyframes premSlide { from { transform:translateY(100%); } to { transform:translateY(0); } }
-  #news-bar { overflow:hidden; background:linear-gradient(90deg,#8a6d00,#ffd700,#8a6d00); color:#141414; font:700 14px/1.6 'Segoe UI',system-ui,sans-serif; letter-spacing:.4px; padding:7px 0; white-space:nowrap; }
-  #news-bar.is-off { display:none; }
-  #news-track { display:inline-block; white-space:nowrap; animation:news-run 40s linear infinite; will-change:transform; }
-  @keyframes news-run { to { transform:translateX(-50%); } }
 
   @media (max-width: 900px) { .app-container { flex-direction: column; } .sidebar { width: 100%; } .promo-ticker { flex-wrap: wrap; } }
 </style>
@@ -152,8 +147,6 @@
         <div class="promo-track" id="cats11-track"></div>
       </div>
     </div>
-
-    <div id="news-bar"><div id="news-track"></div></div>
 
     <div class="tv">
       <div class="screen">
@@ -223,7 +216,7 @@ const RAW_CHANNELS = [
       { id: 'YuWeWcgdiHU', duration: "11:52", title: 'Кошки. Шерстяные клубки | 13+' },
       { id: '-s1wllkcJY8', duration: "13:08", title: 'Кошки. Веселые истории | 13+' },
       { id: 'O0l7Obz5GDM', duration: "13:52", title: 'Кошки. Юбилейный сезон | 13+' },
-      { id: 'ВСТАВЬ_ID', duration: '12:00', title: 'Кошки. МАКСимально круто | 13+', premiere: true, from: '2026-12-06', premiereUntil: '2026-12-07 00:00' },
+      { id: 'ВСТАВЬ_ID', duration: '12:00', title: 'Кошки. 11 сезон: МАКСимально круто | 13+', premiere: true, from: '2026-12-06', premiereUntil: '2026-12-07 00:00' },
       { id: 'vvpYz6GNFbw', duration: "1:12:50", title: 'Специальная серия влогов | 13+' },
       { id: 'yOdZ-eBnk5o', duration: "1:52:47", title: 'Специальная серия влогов. Питер | 13+' },
       { id: 'TOeAkmS8j2s', duration: "39:04", title: 'НейроМузAleKS | 15+' },
@@ -441,13 +434,12 @@ function tick() {
 
 <script>
 (function () {
-  const promoBox = document.getElementById('cats11-promo');
   const pill = document.getElementById('cats11-pill');
   const track = document.getElementById('cats11-track');
-  if (!promoBox || !pill || !track) return;
+  if (!pill || !track) return;
 
   const premiereStart = new Date('2026-12-06T00:00:00');
-  const hideAfter = new Date('2026-12-07T00:00:00');
+  const premiereEnd = new Date('2026-12-07T00:00:00');
   let lastMode = null;
 
   function buildLoopText(msg) {
@@ -461,65 +453,29 @@ function tick() {
 
   function renderPromo() {
     const now = new Date();
-    if (now >= hideAfter) {
-      promoBox.classList.add('is-hidden');
-      lastMode = 'hidden';
-      return;
+    let mode = 'soon';
+    if (now >= premiereStart && now < premiereEnd) {
+      mode = 'premiere_week';
+    } else if (now >= premiereEnd) {
+      mode = 'in_air';
     }
-    promoBox.classList.remove('is-hidden');
-    const isLive = now >= premiereStart;
-    const mode = isLive ? 'live' : 'soon';
     if (mode === lastMode) return;
     lastMode = mode;
 
-    if (isLive) {
-      pill.textContent = 'ПРЕМЬЕРА В ЭФИРЕ';
-      track.textContent = buildLoopText('🐱 Премьера «Кошки. МАКСимально круто» уже в эфире — успей посмотреть до 7 декабря!');
-    } else {
+    if (mode === 'soon') {
       pill.textContent = 'СКОРО ПРЕМЬЕРА';
-      track.textContent = buildLoopText('🐱 Скоро премьера 11 сезона «Кошек»! Новые серии уже 6 декабря — специальный показ до 7 декабря');
+      track.textContent = buildLoopText('🐱 Скоро премьера «Кошки. 11 сезон: МАКСимально круто»! Старт уже 6 декабря, премьерные показы до 7 декабря');
+    } else if (mode === 'premiere_week') {
+      pill.textContent = 'ПРЕМЬЕРА';
+      track.textContent = buildLoopText('🐱 Премьера «Кошки. 11 сезон: МАКСимально круто»! Премьерные показы идут до 7 декабря, а сезон остаётся в эфире навсегда');
+    } else {
+      pill.textContent = 'В ЭФИРЕ';
+      track.textContent = buildLoopText('🐱 Смотрите в эфире «Кошки. 11 сезон: МАКСимально круто» — уже в постоянном расписании канала');
     }
   }
 
   renderPromo();
   setInterval(renderPromo, 30000);
-})();
-</script>
-
-<script>
-(function () {
-  var NEWS = {
-    until: '2026-12-07 00:00',
-    premiereDay: '2026-12-06',
-    before: '⚡ Скоро премьера! «Кошки. МАКСимально круто» — уже 6 декабря на Вайб. Первые показы в эфире до 7.12.26!',
-    during: '🏆 ПРЕМЬЕРА В ЭФИРЕ! «Кошки. МАКСимально круто» — успей увидеть первым, премьерные показы до 7.12.26!'
-  };
-  var bar = document.getElementById('news-bar');
-  var track = document.getElementById('news-track');
-  var last = null;
-  function fill(text) {
-    var unit = text + '  ✦  ';
-    var probe = unit, n = 1;
-    track.textContent = probe;
-    while (track.scrollWidth < bar.clientWidth && n < 60) { n++; probe += unit; track.textContent = probe; }
-    track.textContent = probe + probe;
-  }
-  function state() {
-    var now = new Date();
-    if (now >= new Date(NEWS.until.replace(' ', 'T'))) return 'off';
-    return now >= new Date(NEWS.premiereDay.replace(' ', 'T')) ? 'during' : 'before';
-  }
-  function update() {
-    var s = state();
-    if (s === last) return;
-    last = s;
-    if (s === 'off') { bar.classList.add('is-off'); return; }
-    bar.classList.remove('is-off');
-    fill(s === 'during' ? NEWS.during : NEWS.before);
-  }
-  update();
-  setInterval(update, 60000);
-  window.addEventListener('resize', update);
 })();
 </script>
 </body>
