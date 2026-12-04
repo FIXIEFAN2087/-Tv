@@ -67,6 +67,7 @@
 
   @media (max-width: 900px) { .app-container { flex-direction: column; } .sidebar { width: 100%; } }
 </style>
+<script src="https://vk.com/js/api/videoplayer.js"></script>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
 <div class="app-container">
@@ -171,6 +172,7 @@ function buildVkEmbedUrl(item, isMuted) {
     id: String(id || ''),
     hd: '2',
     autoplay: '1',
+    js_api: '1',
     muted: isMuted ? '1' : '0'
   });
   if (hash) params.set('hash', hash);
@@ -1280,6 +1282,14 @@ const CHANNELS = RAW_CHANNELS.map(c => ({
 }));
 
 let curChan = 0, ytPlayer = null, ytReady = false, muted = true, curIdx = -1;
+let vkPlayer = null, vkSeekTo = 0, lastSeekAt = 0;
+const SYNC_TOLERANCE = 8;      // допустимое расхождение с эфирным таймером, сек
+const SYNC_INTERVAL_MS = 5000; // период автокоррекции эфира
+const SEEK_COOLDOWN_MS = 12000; // пауза после перемотки, чтобы не зациклиться
+
+function withTimeout(pr, ms) {
+  return Promise.race([pr, new Promise(res => setTimeout(() => res(null), ms))]);
+}
 
 function renderList() {
   const list = document.getElementById('channel-list');
@@ -1309,12 +1319,24 @@ function updateUI() {
   document.getElementById('overlay-title').innerText = `Телеканал «${c.name}»`;
 }
 
-function mountVkIframe(item) {
+/* ================= VK: плеер с API (js_api=1) ================= */
+
+function destroyVkPlayer() {
+  if (!vkPlayer) return;
+  try { if (vkPlayer.destroy) vkPlayer.destroy(); } catch (_) {}
+  vkPlayer = null;
+}
+
+function applyVkMute(p) {
+  try { muted ? p.mute() : p.unmute(); } catch (_) {}
+}
+
+function mountVkIframe(item, startSeconds) {
   const container = document.getElementById('video-container');
-  if (ytPlayer?.destroy) {
-    ytPlayer.destroy();
-    ytPlayer = null;
-  }
+  if (ytPlayer?.destroy) { ytPlayer.destroy(); ytPlayer = null; }
+  destroyVkPlayer();
+  vkSeekTo = startSeconds || 0;
+  lastSeekAt = Date.now(); // при смене выпуска даём плееру время на инициализацию
   container.innerHTML = '';
   const iframe = document.createElement('iframe');
   iframe.id = 'vk-player';
@@ -1322,10 +1344,44 @@ function mountVkIframe(item) {
   iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
   iframe.allowFullscreen = true;
   container.appendChild(iframe);
+  initVkPlayer(iframe, 0);
 }
+
+function initVkPlayer(iframe, attempt) {
+  if (vkPlayer || !iframe.isConnected) return;
+  if (attempt > 25) return; // не дождались API — подстрахует автокоррекция
+  if (!window.VK || !VK.VideoPlayer) {
+    setTimeout(() => initVkPlayer(iframe, attempt + 1), 2000);
+    return;
+  }
+  let p;
+  try { p = new VK.VideoPlayer(iframe); } catch (_) {
+    setTimeout(() => initVkPlayer(iframe, attempt + 1), 1000);
+    return;
+  }
+  // ждём подтверждения связи с плеером (без старта с нуля нельзя перемотать)
+  withTimeout(Promise.resolve().then(() => p.getCurrentTime()), 6000).then(t => {
+    if (t == null || vkPlayer || !iframe.isConnected) {
+      if (t == null) setTimeout(() => initVkPlayer(iframe, attempt + 1), 1000);
+      return;
+    }
+    vkPlayer = p;
+    applyVkMute(p);
+    try { p.play().catch(() => {}); } catch (_) {}
+    if (vkSeekTo > 1) {
+      try {
+        p.seek(Math.floor(vkSeekTo)).catch(() => {});
+        lastSeekAt = Date.now();
+      } catch (_) {}
+    }
+  });
+}
+
+/* ================= YouTube ================= */
 
 function mountYouTubePlayer(item, startSeconds) {
   const container = document.getElementById('video-container');
+  destroyVkPlayer();
   const sec = Math.floor(startSeconds);
 
   if (ytPlayer?.loadVideoById) {
@@ -1360,7 +1416,7 @@ function mountYouTubePlayer(item, startSeconds) {
 function playScheduleItem(item, startSeconds) {
   document.getElementById('now-title').innerText = item.title;
   if (item.source === 'vk') {
-    mountVkIframe(item);
+    mountVkIframe(item, startSeconds);
   } else {
     mountYouTubePlayer(item, startSeconds);
   }
@@ -1376,6 +1432,50 @@ function switchChan(i) {
   playScheduleItem(CHANNELS[curChan].schedule[pos.idx], pos.start);
 }
 
+/* ============ автокоррекция эфира (синхронизация с таймером) ============ */
+
+function correctEphir(actual, expected, seek) {
+  if (typeof actual !== 'number' || isNaN(actual) || actual < 0) return;
+  const drift = actual - expected;
+  if (Math.abs(drift) <= SYNC_TOLERANCE) return;
+  // видео либо отстало (стартовало с нуля, зависло, кончилось раньше),
+  // либо убежало вперёд от расписания — возвращаем на эфирную позицию
+  seek(Math.max(0, Math.floor(expected)));
+  lastSeekAt = Date.now();
+}
+
+function syncCheck() {
+  if (document.hidden) return;
+  if (Date.now() - lastSeekAt < SEEK_COOLDOWN_MS) return;
+  const c = CHANNELS[curChan];
+  if (!c) return;
+  const pos = getPos(c.schedule);
+  if (pos.idx !== curIdx) return; // переключение выпуска отработает tick()
+  const item = c.schedule[pos.idx];
+  const expected = pos.start;
+
+  if (item.source === 'vk') {
+    if (!vkPlayer?.getCurrentTime) return;
+    withTimeout(Promise.resolve().then(() => vkPlayer.getCurrentTime()), 3000).then(t => {
+      if (!vkPlayer || t == null || typeof t !== 'number' || isNaN(t)) return;
+      correctEphir(t, expected, s => {
+        try { vkPlayer.seek(s).catch(() => {}); } catch (_) {}
+      });
+    });
+  } else if (ytPlayer?.getCurrentTime) {
+    const t = ytPlayer.getCurrentTime();
+    if (!isNaN(t) && t > 0) {
+      correctEphir(t, expected, s => { try { ytPlayer.seekTo(s, true); } catch (_) {} });
+    }
+  }
+}
+
+function bootChannel() {
+  const pos = getPos(CHANNELS[curChan].schedule);
+  curIdx = pos.idx;
+  playScheduleItem(CHANNELS[curChan].schedule[pos.idx], pos.start);
+}
+
 // Загрузка YT API
 var tag = document.createElement('script');
 tag.src = "https://www.youtube.com/iframe_api";
@@ -1385,28 +1485,33 @@ function onYouTubeIframeAPIReady() {
   ytReady = true;
   renderList();
   updateUI();
-  const pos = getPos(CHANNELS[curChan].schedule);
-  curIdx = pos.idx;
-  playScheduleItem(CHANNELS[curChan].schedule[pos.idx], pos.start);
-  setInterval(tick, 1000);
+  // если в эфире VK-видео, оно уже запущено — не пересоздаём (иначе потеряем позицию)
+  const item = CHANNELS[curChan].schedule[curIdx];
+  if (!item || item.source !== 'vk') bootChannel();
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   renderList();
   updateUI();
-  const pos = getPos(CHANNELS[curChan].schedule);
-  curIdx = pos.idx;
-  playScheduleItem(CHANNELS[curChan].schedule[pos.idx], pos.start);
-  if (!window._tvInterval) {
-    window._tvInterval = setInterval(tick, 1000);
-  }
+  bootChannel();
+  if (!window._tvInterval) window._tvInterval = setInterval(tick, 1000);
+  if (!window._syncInterval) window._syncInterval = setInterval(syncCheck, SYNC_INTERVAL_MS);
+  // вернулись на вкладку — сразу выравниваем эфир
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) setTimeout(syncCheck, 1500);
+  });
 });
 
 function applyMuteState() {
   document.getElementById('mute-btn').innerText = muted ? '🔇 Звук' : '🔊 Звук';
   const item = CHANNELS[curChan]?.schedule[curIdx];
   if (item?.source === 'vk') {
-    mountVkIframe(item);
+    // через API — без пересоздания iframe, позиция эфира сохраняется
+    if (vkPlayer) applyVkMute(vkPlayer);
+    else {
+      const pos = getPos(CHANNELS[curChan].schedule);
+      mountVkIframe(item, pos.start);
+    }
   } else if (ytPlayer) {
     muted ? ytPlayer.mute() : (ytPlayer.unMute(), ytPlayer.setVolume(100));
   }
@@ -1417,6 +1522,7 @@ function startTV() {
   document.getElementById('unmute-overlay').style.display = 'none';
   document.getElementById('watermark-logo-img').classList.add('visible');
   applyMuteState();
+  setTimeout(syncCheck, 2000);
 }
 
 function toggleMute() {
