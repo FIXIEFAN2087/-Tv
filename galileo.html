@@ -22,7 +22,7 @@
   .channel-btn.active { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 4px 15px rgba(255,0,127,0.4); }
   .channel-num { font-size: 11px; opacity: 0.7; background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 6px; }
 
-  .main-content { flex: 1; display: flex; flex-direction: column; gap: 16px; max-width: 1000px; }
+  .main-content { flex: 1; display: flex; flex-direction: column; gap: 16px; max-width: 1000px; min-width: 0; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
   .brand-logo { font-size: 24px; font-weight: 900; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; }
   .live-clock { text-align: right; }
@@ -51,6 +51,19 @@
   .tv-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px 2px; }
   .controls button { background: var(--panel2); color: var(--text); border: 1px solid var(--border); padding: 0 16px; height: 38px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: .15s; }
   .controls button:hover { border-color: var(--accent); }
+
+  /* Новостная строка */
+  .ticker-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; overflow: hidden; }
+  .ticker-label { flex-shrink: 0; background: var(--grad); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; padding: 6px 10px; border-radius: 8px; text-transform: uppercase; }
+  .ticker-viewport { flex: 1; overflow: hidden; position: relative; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+  .ticker-track { display: inline-flex; align-items: center; white-space: nowrap; will-change: transform; animation: tickerScroll var(--ticker-duration, 45s) linear infinite; }
+  .ticker-viewport:hover .ticker-track { animation-play-state: paused; }
+  .ticker-link { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; padding-right: 64px; transition: color .15s; -webkit-user-select: text; user-select: text; }
+  .ticker-link:hover { color: #ff66b2; }
+  @keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
 
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; }
   .card h2 { font-size: 11px; letter-spacing: 2px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
@@ -103,6 +116,20 @@
       </div>
     </div>
 
+    <div class="ticker-card" title="Нажмите, чтобы открыть петицию">
+      <span class="ticker-label">НОВОСТИ</span>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="ticker-track">
+          <a class="ticker-link" href="https://c.org/9PRmShhWRv" target="_blank" rel="noopener noreferrer">
+            Программа «Галилео» с Александром Пушным выходила на СТС с 2007 года и объясняла зрителям, как устроен мир — от бронежилетов и того, как делают Роллтон, до слез на глазах. Спустя годы после закрытия интерес к передаче не угас: YouTube-канал «Галилео» собирает более двух миллионов подписчиков и выкладывает фрагменты в отличном качестве. Мы, поклонники, просим АО «СТС» сохранить наследие программы: опубликовать полные выпуски в оригинальном формате 4:3 или хотя бы подтвердить, что эфирные материалы сохранились. Особенно важен 14‑й выпуск от 12 апреля 2007 года: во всех копиях срезано около 20 секунд начала, а изображение искажено (2:3 вместо 4:3). При этом сюжет «Бронежилет» из него есть на канале в HD — это доказывает, что исходники живы. «Галилео» — часть телевизионной истории нулевых и шестикратный финалист ТЭФИ. Поддержите петицию — помогите вернуть программу зрителям такой, какой её видели в эфире!
+          </a>
+          <a class="ticker-link" href="https://c.org/9PRmShhWRv" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+            Программа «Галилео» с Александром Пушным выходила на СТС с 2007 года и объясняла зрителям, как устроен мир — от бронежилетов и того, как делают Роллтон, до слез на глазах. Спустя годы после закрытия интерес к передаче не угас: YouTube-канал «Галилео» собирает более двух миллионов подписчиков и выкладывает фрагменты в отличном качестве. Мы, поклонники, просим АО «СТС» сохранить наследие программы: опубликовать полные выпуски в оригинальном формате 4:3 или хотя бы подтвердить, что эфирные материалы сохранились. Особенно важен 14‑й выпуск от 12 апреля 2007 года: во всех копиях срезано около 20 секунд начала, а изображение искажено (2:3 вместо 4:3). При этом сюжет «Бронежилет» из него есть на канале в HD — это доказывает, что исходники живы. «Галилео» — часть телевизионной истории нулевых и шестикратный финалист ТЭФИ. Поддержите петицию — помогите вернуть программу зрителям такой, какой её видели в эфире!
+          </a>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <h2>СЕЙЧАС В ЭФИРЕ</h2>
       <div class="now-title" id="now-title">Загрузка…</div>
@@ -130,7 +157,6 @@ function parseDuration(val) {
 function detectSource(item) {
   if (item.source) return item.source;
   if (item.vkUrl) return 'vk';
-  // Формат VK: "22822305_456239019" или "-22822305_456239019"
   if (typeof item.id === 'string' && /^-?\d+_\d+$/.test(item.id.trim())) {
     return 'vk';
   }
@@ -1283,12 +1309,24 @@ const CHANNELS = RAW_CHANNELS.map(c => ({
 
 let curChan = 0, ytPlayer = null, ytReady = false, muted = true, curIdx = -1;
 let vkPlayer = null, vkSeekTo = 0, lastSeekAt = 0;
-const SYNC_TOLERANCE = 8;      // допустимое расхождение с эфирным таймером, сек
-const SYNC_INTERVAL_MS = 5000; // период автокоррекции эфира
-const SEEK_COOLDOWN_MS = 12000; // пауза после перемотки, чтобы не зациклиться
+const SYNC_TOLERANCE = 8;
+const SYNC_INTERVAL_MS = 5000;
+const SEEK_COOLDOWN_MS = 12000;
 
 function withTimeout(pr, ms) {
   return Promise.race([pr, new Promise(res => setTimeout(() => res(null), ms))]);
+}
+
+function initTicker() {
+  const track = document.getElementById('ticker-track');
+  const firstLink = track?.querySelector('.ticker-link');
+  if (!track || !firstLink) return;
+  const width = firstLink.getBoundingClientRect().width;
+  if (width > 0) {
+    const speedPxPerSec = 55;
+    const duration = Math.max(25, Math.round(width / speedPxPerSec));
+    track.style.setProperty('--ticker-duration', duration + 's');
+  }
 }
 
 function renderList() {
@@ -1319,8 +1357,6 @@ function updateUI() {
   document.getElementById('overlay-title').innerText = `Телеканал «${c.name}»`;
 }
 
-/* ================= VK: плеер с API (js_api=1) ================= */
-
 function destroyVkPlayer() {
   if (!vkPlayer) return;
   try { if (vkPlayer.destroy) vkPlayer.destroy(); } catch (_) {}
@@ -1336,7 +1372,7 @@ function mountVkIframe(item, startSeconds) {
   if (ytPlayer?.destroy) { ytPlayer.destroy(); ytPlayer = null; }
   destroyVkPlayer();
   vkSeekTo = startSeconds || 0;
-  lastSeekAt = Date.now(); // при смене выпуска даём плееру время на инициализацию
+  lastSeekAt = Date.now();
   container.innerHTML = '';
   const iframe = document.createElement('iframe');
   iframe.id = 'vk-player';
@@ -1349,7 +1385,7 @@ function mountVkIframe(item, startSeconds) {
 
 function initVkPlayer(iframe, attempt) {
   if (vkPlayer || !iframe.isConnected) return;
-  if (attempt > 25) return; // не дождались API — подстрахует автокоррекция
+  if (attempt > 25) return;
   if (!window.VK || !VK.VideoPlayer) {
     setTimeout(() => initVkPlayer(iframe, attempt + 1), 2000);
     return;
@@ -1359,7 +1395,6 @@ function initVkPlayer(iframe, attempt) {
     setTimeout(() => initVkPlayer(iframe, attempt + 1), 1000);
     return;
   }
-  // ждём подтверждения связи с плеером (без старта с нуля нельзя перемотать)
   withTimeout(Promise.resolve().then(() => p.getCurrentTime()), 6000).then(t => {
     if (t == null || vkPlayer || !iframe.isConnected) {
       if (t == null) setTimeout(() => initVkPlayer(iframe, attempt + 1), 1000);
@@ -1376,8 +1411,6 @@ function initVkPlayer(iframe, attempt) {
     }
   });
 }
-
-/* ================= YouTube ================= */
 
 function mountYouTubePlayer(item, startSeconds) {
   const container = document.getElementById('video-container');
@@ -1432,14 +1465,10 @@ function switchChan(i) {
   playScheduleItem(CHANNELS[curChan].schedule[pos.idx], pos.start);
 }
 
-/* ============ автокоррекция эфира (синхронизация с таймером) ============ */
-
 function correctEphir(actual, expected, seek) {
   if (typeof actual !== 'number' || isNaN(actual) || actual < 0) return;
   const drift = actual - expected;
   if (Math.abs(drift) <= SYNC_TOLERANCE) return;
-  // видео либо отстало (стартовало с нуля, зависло, кончилось раньше),
-  // либо убежало вперёд от расписания — возвращаем на эфирную позицию
   seek(Math.max(0, Math.floor(expected)));
   lastSeekAt = Date.now();
 }
@@ -1450,7 +1479,7 @@ function syncCheck() {
   const c = CHANNELS[curChan];
   if (!c) return;
   const pos = getPos(c.schedule);
-  if (pos.idx !== curIdx) return; // переключение выпуска отработает tick()
+  if (pos.idx !== curIdx) return;
   const item = c.schedule[pos.idx];
   const expected = pos.start;
 
@@ -1476,7 +1505,6 @@ function bootChannel() {
   playScheduleItem(CHANNELS[curChan].schedule[pos.idx], pos.start);
 }
 
-// Загрузка YT API
 var tag = document.createElement('script');
 tag.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(tag);
@@ -1485,7 +1513,6 @@ function onYouTubeIframeAPIReady() {
   ytReady = true;
   renderList();
   updateUI();
-  // если в эфире VK-видео, оно уже запущено — не пересоздаём (иначе потеряем позицию)
   const item = CHANNELS[curChan].schedule[curIdx];
   if (!item || item.source !== 'vk') bootChannel();
 }
@@ -1493,20 +1520,21 @@ function onYouTubeIframeAPIReady() {
 window.addEventListener('DOMContentLoaded', () => {
   renderList();
   updateUI();
+  initTicker();
   bootChannel();
   if (!window._tvInterval) window._tvInterval = setInterval(tick, 1000);
   if (!window._syncInterval) window._syncInterval = setInterval(syncCheck, SYNC_INTERVAL_MS);
-  // вернулись на вкладку — сразу выравниваем эфир
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) setTimeout(syncCheck, 1500);
   });
 });
 
+window.addEventListener('resize', initTicker);
+
 function applyMuteState() {
   document.getElementById('mute-btn').innerText = muted ? '🔇 Звук' : '🔊 Звук';
   const item = CHANNELS[curChan]?.schedule[curIdx];
   if (item?.source === 'vk') {
-    // через API — без пересоздания iframe, позиция эфира сохраняется
     if (vkPlayer) applyVkMute(vkPlayer);
     else {
       const pos = getPos(CHANNELS[curChan].schedule);
