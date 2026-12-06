@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TV — 24/7</title>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://s.ytimg.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="dns-prefetch" href="https://www.youtube.com">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-user-select: none; user-select: none; }
   :root {
@@ -22,7 +26,7 @@
   .channel-btn.active { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 4px 15px rgba(255,0,127,0.4); }
   .channel-num { font-size: 11px; opacity: 0.7; background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 6px; }
 
-  .main-content { flex: 1; display: flex; flex-direction: column; gap: 16px; max-width: 1000px; min-width: 0; }
+  .main-content { flex: 1; display: flex; flex-direction: column; gap: 16px; max-width: 1000px; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
   .brand-logo { font-size: 24px; font-weight: 900; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; }
   .live-clock { text-align: right; }
@@ -32,44 +36,79 @@
   .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.4s infinite; }
   @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.4; } }
 
+  .promo-ticker {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, rgba(255,0,127,0.18), rgba(121,40,202,0.22), rgba(255,215,0,0.16));
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    box-shadow: 0 8px 24px rgba(255, 0, 127, 0.14);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .promo-pill {
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #ffd700, #ffae00);
+    color: #141414;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+  }
+  .promo-viewport {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    white-space: nowrap;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  .promo-track {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff3b0;
+    letter-spacing: 0.3px;
+    animation: promo-marquee 26s linear infinite;
+    will-change: transform;
+  }
+  .promo-ticker:hover .promo-track { animation-play-state: paused; }
+  @keyframes promo-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
   .tv { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 12px; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
-  .screen { position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 4/3; width: 100%; }
+  .screen { position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 16/9; width: 100%; }
 
   .screen-guard { position: absolute; inset: 0; z-index: 5; pointer-events: auto; }
   .video-container { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .video-container iframe,
-  .video-container > div { width: 100%; height: 100%; border: 0; }
+  .video-container iframe { width: 100%; height: 100%; border: 0; }
 
   .live-watermark { position: absolute; inset: 0; z-index: 3; pointer-events: none; display: flex; align-items: center; justify-content: center; }
-  .live-watermark img { width: 100%; height: 100%; object-fit: fill; display: block; opacity: 0; transition: opacity 0.5s ease; }
+  .live-watermark img { width: 100%; height: 100%; object-fit: fill; display: block; opacity: 0; transition: opacity 0.3s ease; }
   .live-watermark img.visible { opacity: 1; }
 
   .off-air { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; background: #000; z-index: 20; text-align: center; gap: 14px; }
   .power-btn { background: var(--grad); color: #fff; border: none; font-weight: 800; font-size: 16px; padding: 14px 28px; border-radius: 999px; cursor: pointer; box-shadow: 0 8px 24px rgba(255,0,127,.6); transition: transform .15s; }
   .power-btn:hover { transform: translateY(-2px); }
+  .stream-status { font-size: 12px; color: var(--muted); }
 
   .tv-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px 2px; }
   .controls button { background: var(--panel2); color: var(--text); border: 1px solid var(--border); padding: 0 16px; height: 38px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: .15s; }
   .controls button:hover { border-color: var(--accent); }
 
-  /* Новостная строка */
-  .ticker-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; overflow: hidden; }
-  .ticker-label { flex-shrink: 0; background: var(--grad); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; padding: 6px 10px; border-radius: 8px; text-transform: uppercase; }
-  .ticker-viewport { flex: 1; overflow: hidden; position: relative; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
-  .ticker-track { display: inline-flex; align-items: center; white-space: nowrap; will-change: transform; animation: tickerScroll var(--ticker-duration, 45s) linear infinite; }
-  .ticker-viewport:hover .ticker-track { animation-play-state: paused; }
-  .ticker-link { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; padding-right: 64px; transition: color .15s; -webkit-user-select: text; user-select: text; }
-  .ticker-link:hover { color: #ff66b2; }
-  @keyframes tickerScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; }
   .card h2 { font-size: 11px; letter-spacing: 2px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
   .now-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
   .progress { height: 6px; background: #0d1122; border-radius: 999px; overflow: hidden; }
-  .progress > div { height: 100%; background: var(--grad); width: 0%; transition: width 1s linear; }
+  .progress > div { height: 100%; background: var(--grad); width: 0%; transition: width 0.25s linear; will-change: width; }
   .times { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
 
   .next-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(42,51,82,.4); font-size: 13px; }
@@ -78,9 +117,13 @@
 
   footer { text-align: center; color: var(--muted); font-size: 11px; }
 
-  @media (max-width: 900px) { .app-container { flex-direction: column; } .sidebar { width: 100%; } }
+  .prem-badge { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b); color:#141414; font-size:11px; font-weight:800; letter-spacing:1px; vertical-align:middle; animation:premPulse 1.6s infinite; }
+  @keyframes premPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.07); box-shadow:0 0 12px rgba(255,215,0,.55); } }
+  #prem-banner { position:absolute; left:0; right:0; bottom:0; z-index:10; display:none; align-items:center; justify-content:center; padding:10px 14px; background:linear-gradient(90deg,#8a6d00,#ffd700,#8a6d00); color:#141414; font-weight:800; font-size:15px; letter-spacing:.5px; text-align:center; animation:premSlide .6s ease; }
+  @keyframes premSlide { from { transform:translateY(100%); } to { transform:translateY(0); } }
+
+  @media (max-width: 900px) { .app-container { flex-direction: column; } .sidebar { width: 100%; } .promo-ticker { flex-wrap: wrap; } }
 </style>
-<script src="https://vk.com/js/api/videoplayer.js"></script>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
 <div class="app-container">
@@ -98,35 +141,30 @@
       <div class="live-clock"><div class="time" id="clock">--:--</div><div class="date" id="date"></div></div>
     </header>
 
+    <div class="promo-ticker" id="cats11-promo">
+      <span class="promo-pill" id="cats11-pill">СКОРО ПРЕМЬЕРА</span>
+      <div class="promo-viewport">
+        <div class="promo-track" id="cats11-track"></div>
+      </div>
+    </div>
+
     <div class="tv">
       <div class="screen">
         <div class="screen-guard" id="screen-guard"></div>
         <div class="live-watermark"><img id="watermark-logo-img" alt="Логотип"></div>
-        <div class="video-container" id="video-container"><div id="player"></div></div>
+        <div class="video-container"><div id="player"></div></div>
+        <div id="prem-banner"></div>
 
         <div class="off-air" id="unmute-overlay">
           <div style="font-size:18px;font-weight:700;" id="overlay-title">Телеканал</div>
           <button class="power-btn" onclick="startTV()">▶ Включить эфир</button>
+          <div class="stream-status" id="stream-status">Подготовка эфира…</div>
         </div>
       </div>
 
       <div class="tv-bar">
         <div style="font-size:13px;color:var(--muted);" id="channel-footer-name">Телеканал</div>
         <div class="controls"><button onclick="toggleMute()" id="mute-btn">🔇 Звук</button></div>
-      </div>
-    </div>
-
-    <div class="ticker-card" title="Нажмите, чтобы открыть петицию">
-      <span class="ticker-label">НОВОСТИ</span>
-      <div class="ticker-viewport">
-        <div class="ticker-track" id="ticker-track">
-          <a class="ticker-link" href="https://c.org/9PRmShhWRv" target="_blank" rel="noopener noreferrer">
-            Программа «Галилео» с Александром Пушным выходила на СТС с 2007 года и объясняла зрителям, как устроен мир — от бронежилетов и того, как делают Роллтон, до слез на глазах. Спустя годы после закрытия интерес к передаче не угас: YouTube-канал «Галилео» собирает более двух миллионов подписчиков и выкладывает фрагменты в отличном качестве. Мы, поклонники, просим АО «СТС» сохранить наследие программы: опубликовать полные выпуски в оригинальном формате 4:3 или хотя бы подтвердить, что эфирные материалы сохранились. Особенно важен 14‑й выпуск от 12 апреля 2007 года: во всех копиях срезано около 20 секунд начала, а изображение искажено (2:3 вместо 4:3). При этом сюжет «Бронежилет» из него есть на канале в HD — это доказывает, что исходники живы. «Галилео» — часть телевизионной истории нулевых и шестикратный финалист ТЭФИ. Поддержите петицию — помогите вернуть программу зрителям такой, какой её видели в эфире!
-          </a>
-          <a class="ticker-link" href="https://c.org/9PRmShhWRv" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
-            Программа «Галилео» с Александром Пушным выходила на СТС с 2007 года и объясняла зрителям, как устроен мир — от бронежилетов и того, как делают Роллтон, до слез на глазах. Спустя годы после закрытия интерес к передаче не угас: YouTube-канал «Галилео» собирает более двух миллионов подписчиков и выкладывает фрагменты в отличном качестве. Мы, поклонники, просим АО «СТС» сохранить наследие программы: опубликовать полные выпуски в оригинальном формате 4:3 или хотя бы подтвердить, что эфирные материалы сохранились. Особенно важен 14‑й выпуск от 12 апреля 2007 года: во всех копиях срезано около 20 секунд начала, а изображение искажено (2:3 вместо 4:3). При этом сюжет «Бронежилет» из него есть на канале в HD — это доказывает, что исходники живы. «Галилео» — часть телевизионной истории нулевых и шестикратный финалист ТЭФИ. Поддержите петицию — помогите вернуть программу зрителям такой, какой её видели в эфире!
-          </a>
-        </div>
       </div>
     </div>
 
@@ -154,1179 +192,55 @@ function parseDuration(val) {
   return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p.length === 2 ? p[0]*60 + p[1] : Number(val) || 0;
 }
 
-function detectSource(item) {
-  if (item.source) return item.source;
-  if (item.vkUrl) return 'vk';
-  if (typeof item.id === 'string' && /^-?\d+_\d+$/.test(item.id.trim())) {
-    return 'vk';
-  }
-  return 'youtube';
-}
-
-function parseVkItem(item) {
-  let oid = item.oid;
-  let id = item.id;
-  let hash = item.hash || '';
-
-  if (typeof item.id === 'string' && /^-?\d+_\d+$/.test(item.id.trim())) {
-    const parts = item.id.trim().split('_');
-    oid = parts[0];
-    id = parts[1];
-  }
-
-  if (item.vkUrl) {
-    const match = String(item.vkUrl).match(/(?:video|clip)(-?\d+)_(\d+)/);
-    if (match) {
-      oid = match[1];
-      id = match[2];
-    }
-    try {
-      const u = new URL(item.vkUrl);
-      if (u.searchParams.get('oid')) oid = u.searchParams.get('oid');
-      if (u.searchParams.get('id')) id = u.searchParams.get('id');
-      if (u.searchParams.get('hash')) hash = u.searchParams.get('hash');
-    } catch (_) {}
-  }
-
-  return { oid, id, hash };
-}
-
-function buildVkEmbedUrl(item, isMuted) {
-  const { oid, id, hash } = parseVkItem(item);
-  const params = new URLSearchParams({
-    oid: String(oid || ''),
-    id: String(id || ''),
-    hd: '2',
-    autoplay: '1',
-    js_api: '1',
-    muted: isMuted ? '1' : '0'
-  });
-  if (hash) params.set('hash', hash);
-  return `https://vk.com/video_ext.php?${params.toString()}`;
-}
-
 const RAW_CHANNELS = [
   {
-    name: "Галилео",
-    logo: "https://lh3.googleusercontent.com/d/1ALv9WzRpaW_0nb18zzaR4uC4_h_K9PHg",
+    name: "Вайб!",
+    logo: "https://lh3.googleusercontent.com/d/1UDjAWQ26hCgvtE4v18xwfVZX0keq0Mp8",
     schedule: [
-      { id: '90954124_456245995', duration: 1248, title: 'Галилео. Выпуск 1' },
-      { id: '90954124_456245994', duration: 1281, title: 'Галилео. Выпуск 2' },
-      { id: '90954124_456245993', duration: 1277, title: 'Галилео. Выпуск 3' },
-      { id: '90954124_456245992', duration: 1281, title: 'Галилео. Выпуск 4' },
-      { id: '90954124_456245991', duration: 1310, title: 'Галилео. Выпуск 5' },
-      { id: '90954124_456245990', duration: 1272, title: 'Галилео. Выпуск 6' },
-      { id: '90954124_456245989', duration: 1203, title: 'Галилео. Выпуск 7' },
-      { id: '90954124_456245988', duration: 1308, title: 'Галилео. Выпуск 8' },
-      { id: '90954124_456245987', duration: 1323, title: 'Галилео. Выпуск 9' },
-      { id: '90954124_456245976', duration: 1323, title: 'Галилео. Выпуск 10' },
-      { id: '90954124_456245977', duration: 1260, title: 'Галилео. Выпуск 11' },
-      { id: '90954124_456245978', duration: 1297, title: 'Галилео. Выпуск 12' },
-      { id: '90954124_456245979', duration: 1318, title: 'Галилео. Выпуск 13' },
-      { id: '90954124_456245986', duration: 1295, title: 'Галилео. Выпуск 14' },
-      { id: '90954124_456245981', duration: 1323, title: 'Галилео. Выпуск 15' },
-      { id: '90954124_456245982', duration: 1318, title: 'Галилео. Выпуск 16' },
-      { id: '90954124_456245983', duration: 1239, title: 'Галилео. Выпуск 17' },
-      { id: '90954124_456245984', duration: 1307, title: 'Галилео. Выпуск 18' },
-      { id: '90954124_456245985', duration: 1270, title: 'Галилео. Выпуск 19' },
-      { id: '90954124_456245966', duration: 1328, title: 'Галилео. Выпуск 20' },
-      { id: '90954124_456245967', duration: 1284, title: 'Галилео. Выпуск 21' },
-      { id: '90954124_456245968', duration: 1298, title: 'Галилео. Выпуск 22' },
-      { id: '90954124_456245969', duration: 1195, title: 'Галилео. Выпуск 23' },
-      { id: '90954124_456245970', duration: 1321, title: 'Галилео. Выпуск 24' },
-      { id: '90954124_456245971', duration: 1325, title: 'Галилео. Выпуск 25' },
-      { id: '90954124_456245972', duration: 1315, title: 'Галилео. Выпуск 26' },
-      { id: '90954124_456245973', duration: 1281, title: 'Галилео. Выпуск 27' },
-      { id: '90954124_456245974', duration: 1300, title: 'Галилео. Выпуск 28' },
-      { id: '90954124_456245975', duration: 1212, title: 'Галилео. Выпуск 29' },
-      { id: '90954124_456245955', duration: 1269, title: 'Галилео. Выпуск 30' },
-      { id: '90954124_456245956', duration: 1324, title: 'Галилео. Выпуск 31' },
-      { id: '90954124_456245957', duration: 1326, title: 'Галилео. Выпуск 32' },
-      { id: '90954124_456245958', duration: 1257, title: 'Галилео. Выпуск 33' },
-      { id: '90954124_456245959', duration: 1268, title: 'Галилео. Выпуск 34' },
-      { id: '90954124_456245960', duration: 1294, title: 'Галилео. Выпуск 35' },
-      { id: '90954124_456245961', duration: 1287, title: 'Галилео. Выпуск 36' },
-      { id: '90954124_456245965', duration: 1318, title: 'Галилео. Выпуск 37' },
-      { id: '90954124_456245963', duration: 1265, title: 'Галилео. Выпуск 38' },
-      { id: '90954124_456245964', duration: 1324, title: 'Галилео. Выпуск 39' },
-      { id: '90954124_456245945', duration: 1322, title: 'Галилео. Выпуск 40' },
-      { id: '90954124_456245946', duration: 1259, title: 'Галилео. Выпуск 41' },
-      { id: '90954124_456245947', duration: 1321, title: 'Галилео. Выпуск 42' },
-      { id: '90954124_456245948', duration: 1314, title: 'Галилео. Выпуск 43' },
-      { id: '90954124_456245949', duration: 1292, title: 'Галилео. Выпуск 44' },
-      { id: '90954124_456245950', duration: 1307, title: 'Галилео. Выпуск 45' },
-      { id: '90954124_456245951', duration: 1298, title: 'Галилео. Выпуск 46' },
-      { id: '90954124_456245952', duration: 1294, title: 'Галилео. Выпуск 47' },
-      { id: '90954124_456245953', duration: 1323, title: 'Галилео. Выпуск 48' },
-      { id: '90954124_456245954', duration: 1323, title: 'Галилео. Выпуск 49' },
-      { id: '90954124_456245935', duration: 1323, title: 'Галилео. Выпуск 50' },
-      { id: '90954124_456245936', duration: 1320, title: 'Галилео. Выпуск 51' },
-      { id: '90954124_456245937', duration: 1318, title: 'Галилео. Выпуск 52' },
-      { id: '90954124_456245938', duration: 1282, title: 'Галилео. Выпуск 53' },
-      { id: '90954124_456245939', duration: 1274, title: 'Галилео. Выпуск 54' },
-      { id: '90954124_456245940', duration: 1315, title: 'Галилео. Выпуск 55' },
-      { id: '90954124_456245941', duration: 1316, title: 'Галилео. Выпуск 56' },
-      { id: '90954124_456245942', duration: 1318, title: 'Галилео. Выпуск 57' },
-      { id: '90954124_456245943', duration: 1309, title: 'Галилео. Выпуск 58' },
-      { id: '90954124_456245944', duration: 1327, title: 'Галилео. Выпуск 59' },
-      { id: '90954124_456245926', duration: 1289, title: 'Галилео. Выпуск 60' },
-      { id: '90954124_456245927', duration: 1310, title: 'Галилео. Выпуск 61' },
-      { id: '90954124_456245928', duration: 1326, title: 'Галилео. Выпуск 62' },
-      { id: '90954124_456245929', duration: 1437, title: 'Галилео. Выпуск 63' },
-      { id: '90954124_456245930', duration: 1318, title: 'Галилео. Выпуск 64' },
-      { id: '90954124_456245931', duration: 1273, title: 'Галилео. Выпуск 65' },
-      { id: '90954124_456245917', duration: 1297, title: 'Галилео. Выпуск 66' },
-      { id: '90954124_456245933', duration: 1323, title: 'Галилео. Выпуск 67' },
-      { id: '15656451_456245685', duration: 1290, title: 'Галилео. Выпуск 68' },
-      { id: '90954124_456245918', duration: 1324, title: 'Галилео. Выпуск 69' },
-      { id: '90954124_456245919', duration: 1329, title: 'Галилео. Выпуск 70' },
-      { id: '90954124_456245920', duration: 1297, title: 'Галилео. Выпуск 71' },
-      { id: '90954124_456245921', duration: 1326, title: 'Галилео. Выпуск 72' },
-      { id: '90954124_456245922', duration: 1300, title: 'Галилео. Выпуск 73' },
-      { id: '90954124_456245923', duration: 1323, title: 'Галилео. Выпуск 74' },
-      { id: '90954124_456245924', duration: 1317, title: 'Галилео. Выпуск 75' },
-      { id: '90954124_456245925', duration: 1266, title: 'Галилео. Выпуск 76' },
-      { id: '90954124_456245906', duration: 1324, title: 'Галилео. Выпуск 77' },
-      { id: '90954124_456245907', duration: 1321, title: 'Галилео. Выпуск 78' },
-      { id: '90954124_456245908', duration: 1321, title: 'Галилео. Выпуск 79' },
-      { id: '90954124_456245909', duration: 1317, title: 'Галилео. Выпуск 80' },
-      { id: '90954124_456245910', duration: 1321, title: 'Галилео. Выпуск 81' },
-      { id: '90954124_456245911', duration: 1337, title: 'Галилео. Выпуск 82' },
-      { id: '90954124_456245912', duration: 1295, title: 'Галилео. Выпуск 83' },
-      { id: '90954124_456245913', duration: 1278, title: 'Галилео. Выпуск 84' },
-      { id: '90954124_456245914', duration: 1324, title: 'Галилео. Выпуск 85' },
-      { id: '90954124_456245915', duration: 1307, title: 'Галилео. Выпуск 86' },
-      { id: '90954124_456245896', duration: 1301, title: 'Галилео. Выпуск 87' },
-      { id: '90954124_456245897', duration: 1324, title: 'Галилео. Выпуск 88' },
-      { id: '90954124_456245898', duration: 1319, title: 'Галилео. Выпуск 89' },
-      { id: '90954124_456245899', duration: 1321, title: 'Галилео. Выпуск 90' },
-      { id: '90954124_456245900', duration: 1328, title: 'Галилео. Выпуск 91' },
-      { id: '90954124_456245901', duration: 1299, title: 'Галилео. Выпуск 92' },
-      { id: '90954124_456245902', duration: 1326, title: 'Галилео. Выпуск 93' },
-      { id: '90954124_456245903', duration: 1277, title: 'Галилео. Выпуск 94' },
-      { id: '90954124_456245904', duration: 1304, title: 'Галилео. Выпуск 95' },
-      { id: '90954124_456245905', duration: 1292, title: 'Галилео. Выпуск 96' },
-      { id: '90954124_456245886', duration: 1318, title: 'Галилео. Выпуск 97' },
-      { id: '90954124_456245887', duration: 1316, title: 'Галилео. Выпуск 98' },
-      { id: '90954124_456245888', duration: 1330, title: 'Галилео. Выпуск 99' },
-      { id: '90954124_456245889', duration: 1318, title: 'Галилео. Выпуск 100' },
-      { id: '90954124_456245890', duration: 1286, title: 'Галилео. Выпуск 101' },
-      { id: '90954124_456245891', duration: 1311, title: 'Галилео. Выпуск 102' },
-      { id: '90954124_456245892', duration: 1322, title: 'Галилео. Выпуск 103' },
-      { id: '90954124_456245893', duration: 1278, title: 'Галилео. Выпуск 104' },
-      { id: '90954124_456245894', duration: 1261, title: 'Галилео. Выпуск 105' },
-      { id: '90954124_456245895', duration: 1317, title: 'Галилео. Выпуск 106' },
-      { id: '90954124_456245876', duration: 1303, title: 'Галилео. Выпуск 107' },
-      { id: '90954124_456245877', duration: 1283, title: 'Галилео. Выпуск 108' },
-      { id: '90954124_456245878', duration: 1317, title: 'Галилео. Выпуск 109' },
-      { id: '90954124_456245879', duration: 1321, title: 'Галилео. Выпуск 110' },
-      { id: '90954124_456245880', duration: 1298, title: 'Галилео. Выпуск 111' },
-      { id: '90954124_456245881', duration: 1316, title: 'Галилео. Выпуск 112' },
-      { id: '90954124_456245882', duration: 1290, title: 'Галилео. Выпуск 113' },
-      { id: '90954124_456245883', duration: 1317, title: 'Галилео. Выпуск 114' },
-      { id: '90954124_456245884', duration: 1319, title: 'Галилео. Выпуск 115' },
-      { id: '90954124_456245885', duration: 1291, title: 'Галилео. Выпуск 116' },
-      { id: '90954124_456245862', duration: 1306, title: 'Галилео. Выпуск 117' },
-      { id: '90954124_456245863', duration: 1281, title: 'Галилео. Выпуск 118' },
-      { id: '90954124_456245864', duration: 1319, title: 'Галилео. Выпуск 119' },
-      { id: '90954124_456245865', duration: 1299, title: 'Галилео. Выпуск 120' },
-      { id: '90954124_456245866', duration: 1315, title: 'Галилео. Выпуск 121' },
-      { id: '90954124_456245867', duration: 1309, title: 'Галилео. Выпуск 122' },
-      { id: '90954124_456245868', duration: 1291, title: 'Галилео. Выпуск 123' },
-      { id: '90954124_456245869', duration: 1291, title: 'Галилео. Выпуск 124' },
-      { id: '90954124_456245870', duration: 1304, title: 'Галилео. Выпуск 125' },
-      { id: '90954124_456245871', duration: 1308, title: 'Галилео. Выпуск 126' },
-      { id: '90954124_456245872', duration: 1309, title: 'Галилео. Выпуск 127' },
-      { id: '90954124_456245873', duration: 1321, title: 'Галилео. Выпуск 128' },
-      { id: '90954124_456245874', duration: 1334, title: 'Галилео. Выпуск 129' },
-      { id: '90954124_456245875', duration: 1298, title: 'Галилео. Выпуск 130' },
-      { id: '90954124_456245853', duration: 1321, title: 'Галилео. Выпуск 131' },
-      { id: '90954124_456245854', duration: 1291, title: 'Галилео. Выпуск 132' },
-      { id: '90954124_456245855', duration: 1305, title: 'Галилео. Выпуск 133' },
-      { id: '90954124_456245856', duration: 1318, title: 'Галилео. Выпуск 134' },
-      { id: '90954124_456245857', duration: 1318, title: 'Галилео. Выпуск 135' },
-      { id: '90954124_456245858', duration: 1308, title: 'Галилео. Выпуск 136' },
-      { id: '90954124_456245859', duration: 1325, title: 'Галилео. Выпуск 137' },
-      { id: '90954124_456245860', duration: 1311, title: 'Галилео. Выпуск 138' },
-      { id: '90954124_456245861', duration: 1325, title: 'Галилео. Выпуск 139' },
-      { id: '90954124_456245843', duration: 1325, title: 'Галилео. Выпуск 140' },
-      { id: '90954124_456245844', duration: 1319, title: 'Галилео. Выпуск 141' },
-      { id: '90954124_456245845', duration: 1322, title: 'Галилео. Выпуск 142' },
-      { id: '90954124_456245846', duration: 1324, title: 'Галилео. Выпуск 143' },
-      { id: '90954124_456245847', duration: 1326, title: 'Галилео. Выпуск 144' },
-      { id: '90954124_456245848', duration: 1323, title: 'Галилео. Выпуск 145' },
-      { id: '90954124_456245849', duration: 1327, title: 'Галилео. Выпуск 146' },
-      { id: '90954124_456245850', duration: 1306, title: 'Галилео. Выпуск 147' },
-      { id: '90954124_456245851', duration: 1327, title: 'Галилео. Выпуск 148' },
-      { id: '90954124_456245852', duration: 1326, title: 'Галилео. Выпуск 149' },
-      { id: '90954124_456245833', duration: 1312, title: 'Галилео. Выпуск 150' },
-      { id: '90954124_456245834', duration: 1317, title: 'Галилео. Выпуск 151' },
-      { id: '90954124_456245835', duration: 1314, title: 'Галилео. Выпуск 152' },
-      { id: '90954124_456245836', duration: 1311, title: 'Галилео. Выпуск 153' },
-      { id: '90954124_456245837', duration: 1317, title: 'Галилео. Выпуск 154' },
-      { id: '90954124_456245838', duration: 1320, title: 'Галилео. Выпуск 155' },
-      { id: '90954124_456245839', duration: 1334, title: 'Галилео. Выпуск 156' },
-      { id: '90954124_456245840', duration: 1322, title: 'Галилео. Выпуск 157' },
-      { id: '90954124_456245841', duration: 1314, title: 'Галилео. Выпуск 158' },
-      { id: '90954124_456245842', duration: 1436, title: 'Галилео. Выпуск 159' },
-      { id: '90954124_456245823', duration: 1431, title: 'Галилео. Выпуск 160' },
-      { id: '90954124_456245824', duration: 1445, title: 'Галилео. Выпуск 161' },
-      { id: '90954124_456245825', duration: 1430, title: 'Галилео. Выпуск 162' },
-      { id: '90954124_456245826', duration: 1444, title: 'Галилео. Выпуск 163' },
-      { id: '90954124_456245827', duration: 1428, title: 'Галилео. Выпуск 164' },
-      { id: '90954124_456245828', duration: 1444, title: 'Галилео. Выпуск 165' },
-      { id: '90954124_456245829', duration: 1434, title: 'Галилео. Выпуск 166' },
-      { id: '90954124_456245830', duration: 1407, title: 'Галилео. Выпуск 167' },
-      { id: '90954124_456245831', duration: 1420, title: 'Галилео. Выпуск 168' },
-      { id: '90954124_456245832', duration: 1421, title: 'Галилео. Выпуск 169' },
-      { id: '90954124_456245813', duration: 1419, title: 'Галилео. Выпуск 170' },
-      { id: '90954124_456245814', duration: 1394, title: 'Галилео. Выпуск 171' },
-      { id: '90954124_456245815', duration: 1397, title: 'Галилео. Выпуск 172' },
-      { id: '90954124_456245816', duration: 1448, title: 'Галилео. Выпуск 173' },
-      { id: '90954124_456245817', duration: 1428, title: 'Галилео. Выпуск 174' },
-      { id: '90954124_456245818', duration: 1431, title: 'Галилео. Выпуск 175' },
-      { id: '90954124_456245819', duration: 1447, title: 'Галилео. Выпуск 176' },
-      { id: '90954124_456245820', duration: 1434, title: 'Галилео. Выпуск 177' },
-      { id: '90954124_456245821', duration: 1419, title: 'Галилео. Выпуск 178' },
-      { id: '90954124_456245822', duration: 1411, title: 'Галилео. Выпуск 179' },
-      { id: '90954124_456245796', duration: 1436, title: 'Галилео. Выпуск 180' },
-      { id: '90954124_456245797', duration: 1500, title: 'Галилео. Выпуск 181' },
-      { id: '90954124_456245798', duration: 1445, title: 'Галилео. Выпуск 182' },
-      { id: '90954124_456245799', duration: 1441, title: 'Галилео. Выпуск 183' },
-      { id: '90954124_456245800', duration: 1425, title: 'Галилео. Выпуск 184' },
-      { id: '90954124_456245801', duration: 1442, title: 'Галилео. Выпуск 185' },
-      { id: '90954124_456245802', duration: 1408, title: 'Галилео. Выпуск 186' },
-      { id: '90954124_456245803', duration: 1442, title: 'Галилео. Выпуск 187' },
-      { id: '90954124_456245804', duration: 1439, title: 'Галилео. Выпуск 188' },
-      { id: '90954124_456245805', duration: 1419, title: 'Галилео. Выпуск 189' },
-      { id: '90954124_456245806', duration: 1440, title: 'Галилео. Выпуск 190' },
-      { id: '90954124_456245807', duration: 1428, title: 'Галилео. Выпуск 191' },
-      { id: '90954124_456245808', duration: 1423, title: 'Галилео. Выпуск 192' },
-      { id: '90954124_456245809', duration: 1437, title: 'Галилео. Выпуск 193' },
-      { id: '90954124_456245810', duration: 1439, title: 'Галилео. Выпуск 194' },
-      { id: '90954124_456245811', duration: 1438, title: 'Галилео. Выпуск 195' },
-      { id: '90954124_456245812', duration: 1427, title: 'Галилео. Выпуск 196' },
-      { id: '90954124_456245787', duration: 1421, title: 'Галилео. Выпуск 197' },
-      { id: '90954124_456245788', duration: 1445, title: 'Галилео. Выпуск 198' },
-      { id: '90954124_456245789', duration: 1395, title: 'Галилео. Выпуск 199' },
-      { id: '90954124_456245790', duration: 1437, title: 'Галилео. Выпуск 200' },
-      { id: '90954124_456245791', duration: 1440, title: 'Галилео. Выпуск 201' },
-      { id: '90954124_456245792', duration: 1447, title: 'Галилео. Выпуск 202' },
-      { id: '90954124_456245793', duration: 1444, title: 'Галилео. Выпуск 203' },
-      { id: '90954124_456245794', duration: 1427, title: 'Галилео. Выпуск 204' },
-      { id: '90954124_456245795', duration: 1426, title: 'Галилео. Выпуск 205' },
-      { id: '90954124_456245777', duration: 1447, title: 'Галилео. Выпуск 206' },
-      { id: '90954124_456245778', duration: 1373, title: 'Галилео. Выпуск 207' },
-      { id: '90954124_456245779', duration: 1451, title: 'Галилео. Выпуск 208' },
-      { id: '90954124_456245780', duration: 1433, title: 'Галилео. Выпуск 209' },
-      { id: '90954124_456245781', duration: 1446, title: 'Галилео. Выпуск 210' },
-      { id: '90954124_456245782', duration: 1439, title: 'Галилео. Выпуск 211' },
-      { id: '90954124_456245783', duration: 1448, title: 'Галилео. Выпуск 212' },
-      { id: '90954124_456245784', duration: 1419, title: 'Галилео. Выпуск 213' },
-      { id: '90954124_456245785', duration: 1421, title: 'Галилео. Выпуск 214' },
-      { id: '90954124_456245786', duration: 1439, title: 'Галилео. Выпуск 215' },
-      { id: '90954124_456245767', duration: 1446, title: 'Галилео. Выпуск 216' },
-      { id: '90954124_456245768', duration: 1428, title: 'Галилео. Выпуск 217' },
-      { id: '90954124_456245769', duration: 1440, title: 'Галилео. Выпуск 218' },
-      { id: '90954124_456245770', duration: 1433, title: 'Галилео. Выпуск 219' },
-      { id: '90954124_456245771', duration: 1433, title: 'Галилео. Выпуск 220' },
-      { id: '90954124_456245772', duration: 1437, title: 'Галилео. Выпуск 221' },
-      { id: '90954124_456245773', duration: 1413, title: 'Галилео. Выпуск 222' },
-      { id: '90954124_456245774', duration: 1452, title: 'Галилео. Выпуск 223' },
-      { id: '90954124_456245775', duration: 1441, title: 'Галилео. Выпуск 224' },
-      { id: '90954124_456245776', duration: 1428, title: 'Галилео. Выпуск 225' },
-      { id: '90954124_456245757', duration: 1421, title: 'Галилео. Выпуск 226' },
-      { id: '90954124_456245758', duration: 1436, title: 'Галилео. Выпуск 227' },
-      { id: '90954124_456245759', duration: 1417, title: 'Галилео. Выпуск 228' },
-      { id: '90954124_456245760', duration: 1443, title: 'Галилео. Выпуск 229' },
-      { id: '90954124_456245761', duration: 1446, title: 'Галилео. Выпуск 230' },
-      { id: '90954124_456245762', duration: 1448, title: 'Галилео. Выпуск 231' },
-      { id: '90954124_456245763', duration: 1447, title: 'Галилео. Выпуск 232' },
-      { id: '90954124_456245764', duration: 1421, title: 'Галилео. Выпуск 233' },
-      { id: '90954124_456245765', duration: 1439, title: 'Галилео. Выпуск 234' },
-      { id: '90954124_456245766', duration: 1441, title: 'Галилео. Выпуск 235' },
-      { id: '90954124_456245747', duration: 1438, title: 'Галилео. Выпуск 236' },
-      { id: '90954124_456245748', duration: 1409, title: 'Галилео. Выпуск 237' },
-      { id: '90954124_456245749', duration: 1446, title: 'Галилео. Выпуск 238' },
-      { id: '90954124_456245750', duration: 1441, title: 'Галилео. Выпуск 239' },
-      { id: '90954124_456245751', duration: 1434, title: 'Галилео. Выпуск 240' },
-      { id: '90954124_456245752', duration: 1439, title: 'Галилео. Выпуск 241' },
-      { id: '90954124_456245753', duration: 1451, title: 'Галилео. Выпуск 242' },
-      { id: '90954124_456245754', duration: 1450, title: 'Галилео. Выпуск 243' },
-      { id: '90954124_456245755', duration: 1444, title: 'Галилео. Выпуск 244' },
-      { id: '90954124_456245756', duration: 1449, title: 'Галилео. Выпуск 245' },
-      { id: '90954124_456245737', duration: 1442, title: 'Галилео. Выпуск 246' },
-      { id: '90954124_456245738', duration: 1438, title: 'Галилео. Выпуск 247' },
-      { id: '90954124_456245739', duration: 1435, title: 'Галилео. Выпуск 248' },
-      { id: '90954124_456245740', duration: 1433, title: 'Галилео. Выпуск 249' },
-      { id: '90954124_456245741', duration: 1416, title: 'Галилео. Выпуск 250' },
-      { id: '90954124_456245742', duration: 1429, title: 'Галилео. Выпуск 251' },
-      { id: '90954124_456245743', duration: 1432, title: 'Галилео. Выпуск 252' },
-      { id: '90954124_456245744', duration: 1439, title: 'Галилео. Выпуск 253' },
-      { id: '90954124_456245745', duration: 1409, title: 'Галилео. Выпуск 254' },
-      { id: '90954124_456245746', duration: 1426, title: 'Галилео. Выпуск 255' },
-      { id: '90954124_456245727', duration: 1409, title: 'Галилео. Выпуск 256' },
-      { id: '90954124_456245728', duration: 1437, title: 'Галилео. Выпуск 257' },
-      { id: '90954124_456245729', duration: 1409, title: 'Галилео. Выпуск 258' },
-      { id: '90954124_456245730', duration: 1414, title: 'Галилео. Выпуск 259' },
-      { id: '90954124_456245731', duration: 1429, title: 'Галилео. Выпуск 260' },
-      { id: '90954124_456245732', duration: 1447, title: 'Галилео. Выпуск 261' },
-      { id: '90954124_456245733', duration: 1444, title: 'Галилео. Выпуск 262' },
-      { id: '90954124_456245734', duration: 1439, title: 'Галилео. Выпуск 263' },
-      { id: '90954124_456245735', duration: 1419, title: 'Галилео. Выпуск 264' },
-      { id: '90954124_456245736', duration: 1448, title: 'Галилео. Выпуск 265' },
-      { id: '90954124_456245726', duration: 1452, title: 'Галилео. Выпуск 266' },
-      { id: '90954124_456245712', duration: 1421, title: 'Галилео. Выпуск 267' },
-      { id: '90954124_456245713', duration: 1447, title: 'Галилео. Выпуск 268' },
-      { id: '90954124_456245714', duration: 1414, title: 'Галилео. Выпуск 269' },
-      { id: '90954124_456245715', duration: 1428, title: 'Галилео. Выпуск 270' },
-      { id: '90954124_456245716', duration: 1413, title: 'Галилео. Выпуск 271' },
-      { id: '90954124_456245717', duration: 1444, title: 'Галилео. Выпуск 272' },
-      { id: '90954124_456245718', duration: 1440, title: 'Галилео. Выпуск 273' },
-      { id: '90954124_456245719', duration: 1408, title: 'Галилео. Выпуск 274' },
-      { id: '90954124_456245720', duration: 1438, title: 'Галилео. Выпуск 275' },
-      { id: '90954124_456245721', duration: 1451, title: 'Галилео. Выпуск 276' },
-      { id: '90954124_456245722', duration: 1411, title: 'Галилео. Выпуск 277' },
-      { id: '90954124_456245723', duration: 1439, title: 'Галилео. Выпуск 278' },
-      { id: '90954124_456245724', duration: 1400, title: 'Галилео. Выпуск 279' },
-      { id: '90954124_456245725', duration: 1427, title: 'Галилео. Выпуск 280' },
-      { id: '90954124_456245702', duration: 1444, title: 'Галилео. Выпуск 281' },
-      { id: '90954124_456245703', duration: 1417, title: 'Галилео. Выпуск 282' },
-      { id: '90954124_456245704', duration: 1458, title: 'Галилео. Выпуск 283' },
-      { id: '90954124_456245705', duration: 1418, title: 'Галилео. Выпуск 284' },
-      { id: '90954124_456245706', duration: 1480, title: 'Галилео. Выпуск 285' },
-      { id: '90954124_456245707', duration: 1442, title: 'Галилео. Выпуск 286' },
-      { id: '90954124_456245708', duration: 1439, title: 'Галилео. Выпуск 287' },
-      { id: '90954124_456245709', duration: 1419, title: 'Галилео. Выпуск 288' },
-      { id: '90954124_456245710', duration: 1445, title: 'Галилео. Выпуск 289' },
-      { id: '90954124_456245692', duration: 1450, title: 'Галилео. Выпуск 290' },
-      { id: '90954124_456245693', duration: 1402, title: 'Галилео. Выпуск 291' },
-      { id: '90954124_456245694', duration: 1420, title: 'Галилео. Выпуск 292' },
-      { id: '90954124_456245695', duration: 1456, title: 'Галилео. Выпуск 293' },
-      { id: '90954124_456245696', duration: 1450, title: 'Галилео. Выпуск 294' },
-      { id: '90954124_456245697', duration: 1457, title: 'Галилео. Выпуск 295' },
-      { id: '90954124_456245698', duration: 1430, title: 'Галилео. Выпуск 296' },
-      { id: '90954124_456245699', duration: 1452, title: 'Галилео. Выпуск 297' },
-      { id: '90954124_456245700', duration: 1453, title: 'Галилео. Выпуск 298' },
-      { id: '90954124_456245701', duration: 1447, title: 'Галилео. Выпуск 299' },
-      { id: '90954124_456245681', duration: 1454, title: 'Галилео. Выпуск 300' },
-      { id: '90954124_456245682', duration: 1442, title: 'Галилео. Выпуск 301' },
-      { id: '90954124_456245683', duration: 1447, title: 'Галилео. Выпуск 302' },
-      { id: '90954124_456245684', duration: 1445, title: 'Галилео. Выпуск 303' },
-      { id: '90954124_456245685', duration: 1436, title: 'Галилео. Выпуск 304' },
-      { id: '90954124_456245686', duration: 1447, title: 'Галилео. Выпуск 305' },
-      { id: '90954124_456245687', duration: 1434, title: 'Галилео. Выпуск 306' },
-      { id: '90954124_456245688', duration: 1399, title: 'Галилео. Выпуск 307' },
-      { id: '90954124_456245689', duration: 1427, title: 'Галилео. Выпуск 308' },
-      { id: '90954124_456245690', duration: 1448, title: 'Галилео. Выпуск 309' },
-      { id: '90954124_456245691', duration: 1441, title: 'Галилео. Выпуск 310' },
-      { id: '90954124_456245672', duration: 1431, title: 'Галилео. Выпуск 311' },
-      { id: '90954124_456245673', duration: 1422, title: 'Галилео. Выпуск 312' },
-      { id: '90954124_456245674', duration: 1434, title: 'Галилео. Выпуск 313' },
-      { id: '90954124_456245675', duration: 1440, title: 'Галилео. Выпуск 314' },
-      { id: '90954124_456245676', duration: 1432, title: 'Галилео. Выпуск 315' },
-      { id: '90954124_456245677', duration: 1437, title: 'Галилео. Выпуск 316' },
-      { id: '90954124_456245678', duration: 1419, title: 'Галилео. Выпуск 317' },
-      { id: '90954124_456245679', duration: 1436, title: 'Галилео. Выпуск 318' },
-      { id: '90954124_456245680', duration: 1441, title: 'Галилео. Выпуск 319' },
-      { id: '90954124_456245658', duration: 1429, title: 'Галилео. Выпуск 320' },
-      { id: '90954124_456245659', duration: 1435, title: 'Галилео. Выпуск 321' },
-      { id: '90954124_456245660', duration: 1441, title: 'Галилео. Выпуск 322' },
-      { id: '90954124_456245661', duration: 1440, title: 'Галилео. Выпуск 323' },
-      { id: '90954124_456245662', duration: 1416, title: 'Галилео. Выпуск 324' },
-      { id: '90954124_456245663', duration: 1420, title: 'Галилео. Выпуск 325' },
-      { id: '90954124_456245664', duration: 1456, title: 'Галилео. Выпуск 326' },
-      { id: '90954124_456245665', duration: 1503, title: 'Галилео. Выпуск 327' },
-      { id: '90954124_456245666', duration: 1450, title: 'Галилео. Выпуск 328' },
-      { id: '90954124_456245667', duration: 1437, title: 'Галилео. Выпуск 329' },
-      { id: '90954124_456245668', duration: 1450, title: 'Галилео. Выпуск 330' },
-      { id: '90954124_456245669', duration: 1431, title: 'Галилео. Выпуск 331' },
-      { id: '90954124_456245670', duration: 1454, title: 'Галилео. Выпуск 332' },
-      { id: '90954124_456245671', duration: 1423, title: 'Галилео. Выпуск 333' },
-      { id: '90954124_456245649', duration: 2876, title: 'Галилео. Выпуск 334' },
-      { id: '90954124_456245650', duration: 2901, title: 'Галилео. Выпуск 335' },
-      { id: '90954124_456245651', duration: 2889, title: 'Галилео. Выпуск 336' },
-      { id: '90954124_456245652', duration: 2867, title: 'Галилео. Выпуск 337' },
-      { id: '90954124_456245653', duration: 2884, title: 'Галилео. Выпуск 338' },
-      { id: '90954124_456245654', duration: 2914, title: 'Галилео. Выпуск 339' },
-      { id: '90954124_456245655', duration: 2893, title: 'Галилео. Выпуск 340' },
-      { id: '90954124_456245656', duration: 2918, title: 'Галилео. Выпуск 341' },
-      { id: '90954124_456245657', duration: 2835, title: 'Галилео. Выпуск 342' },
-      { id: '90954124_456245639', duration: 2928, title: 'Галилео. Выпуск 343' },
-      { id: '90954124_456245640', duration: 2874, title: 'Галилео. Выпуск 344' },
-      { id: '90954124_456245641', duration: 2919, title: 'Галилео. Выпуск 345' },
-      { id: '90954124_456245642', duration: 2861, title: 'Галилео. Выпуск 346' },
-      { id: '90954124_456245643', duration: 2859, title: 'Галилео. Выпуск 347' },
-      { id: '90954124_456245644', duration: 2862, title: 'Галилео. Выпуск 348' },
-      { id: '90954124_456245645', duration: 2886, title: 'Галилео. Выпуск 349' },
-      { id: '90954124_456245646', duration: 2885, title: 'Галилео. Выпуск 350' },
-      { id: '90954124_456245647', duration: 2833, title: 'Галилео. Выпуск 351' },
-      { id: '90954124_456245648', duration: 2847, title: 'Галилео. Выпуск 352' },
-      { id: '90954124_456245629', duration: 2865, title: 'Галилео. Выпуск 353' },
-      { id: '90954124_456245630', duration: 2959, title: 'Галилео. Выпуск 354' },
-      { id: '90954124_456245631', duration: 2873, title: 'Галилео. Выпуск 355' },
-      { id: '90954124_456245632', duration: 2882, title: 'Галилео. Выпуск 356' },
-      { id: '90954124_456245633', duration: 2994, title: 'Галилео. Выпуск 357' },
-      { id: '90954124_456245634', duration: 2886, title: 'Галилео. Выпуск 358' },
-      { id: '90954124_456245635', duration: 2880, title: 'Галилео. Выпуск 359' },
-      { id: '90954124_456245636', duration: 2897, title: 'Галилео. Выпуск 360' },
-      { id: '90954124_456245637', duration: 2854, title: 'Галилео. Выпуск 361' },
-      { id: '90954124_456245638', duration: 2836, title: 'Галилео. Выпуск 362' },
-      { id: '90954124_456245619', duration: 2840, title: 'Галилео. Выпуск 363' },
-      { id: '90954124_456245620', duration: 2916, title: 'Галилео. Выпуск 364' },
-      { id: '90954124_456245621', duration: 2925, title: 'Галилео. Выпуск 365' },
-      { id: '90954124_456245622', duration: 2900, title: 'Галилео. Выпуск 366' },
-      { id: '90954124_456245623', duration: 2923, title: 'Галилео. Выпуск 367' },
-      { id: '90954124_456245624', duration: 2864, title: 'Галилео. Выпуск 368' },
-      { id: '90954124_456245625', duration: 2785, title: 'Галилео. Выпуск 369' },
-      { id: '90954124_456245626', duration: 2865, title: 'Галилео. Выпуск 370' },
-      { id: '90954124_456245627', duration: 2788, title: 'Галилео. Выпуск 371' },
-      { id: '90954124_456245628', duration: 2822, title: 'Галилео. Выпуск 372' },
-      { id: '90954124_456245609', duration: 2830, title: 'Галилео. Выпуск 373' },
-      { id: '90954124_456245610', duration: 2845, title: 'Галилео. Выпуск 374' },
-      { id: '90954124_456245611', duration: 2836, title: 'Галилео. Выпуск 375' },
-      { id: '90954124_456245612', duration: 2854, title: 'Галилео. Выпуск 376' },
-      { id: '90954124_456245613', duration: 2823, title: 'Галилео. Выпуск 377' },
-      { id: '90954124_456245614', duration: 2853, title: 'Галилео. Выпуск 378' },
-      { id: '90954124_456245615', duration: 2871, title: 'Галилео. Выпуск 379' },
-      { id: '90954124_456245616', duration: 2840, title: 'Галилео. Выпуск 380' },
-      { id: '90954124_456245617', duration: 2790, title: 'Галилео. Выпуск 381' },
-      { id: '90954124_456245618', duration: 2882, title: 'Галилео. Выпуск 382' },
-      { id: '90954124_456245599', duration: 2827, title: 'Галилео. Выпуск 383' },
-      { id: '90954124_456245600', duration: 2829, title: 'Галилео. Выпуск 384' },
-      { id: '90954124_456245601', duration: 2848, title: 'Галилео. Выпуск 385' },
-      { id: '90954124_456245602', duration: 2860, title: 'Галилео. Выпуск 386' },
-      { id: '90954124_456245603', duration: 2834, title: 'Галилео. Выпуск 387' },
-      { id: '90954124_456245604', duration: 2822, title: 'Галилео. Выпуск 388' },
-      { id: '90954124_456245605', duration: 2814, title: 'Галилео. Выпуск 389' },
-      { id: '90954124_456245606', duration: 2835, title: 'Галилео. Выпуск 390' },
-      { id: '90954124_456245607', duration: 2870, title: 'Галилео. Выпуск 391' },
-      { id: '90954124_456245608', duration: 2884, title: 'Галилео. Выпуск 392' },
-      { id: '90954124_456245591', duration: 2875, title: 'Галилео. Выпуск 393' },
-      { id: '90954124_456245592', duration: 2820, title: 'Галилео. Выпуск 394' },
-      { id: '90954124_456245593', duration: 2831, title: 'Галилео. Выпуск 395' },
-      { id: '90954124_456245594', duration: 2847, title: 'Галилео. Выпуск 396' },
-      { id: '90954124_456245595', duration: 2873, title: 'Галилео. Выпуск 397' },
-      { id: '90954124_456245596', duration: 2835, title: 'Галилео. Выпуск 398' },
-      { id: '90954124_456245597', duration: 2866, title: 'Галилео. Выпуск 399' },
-      { id: '90954124_456245598', duration: 2908, title: 'Галилео. Выпуск 400' },
-      { id: '90954124_456245582', duration: 2865, title: 'Галилео. Выпуск 401' },
-      { id: '90954124_456245583', duration: 2861, title: 'Галилео. Выпуск 402' },
-      { id: '90954124_456245584', duration: 2834, title: 'Галилео. Выпуск 403' },
-      { id: '90954124_456245585', duration: 2861, title: 'Галилео. Выпуск 404' },
-      { id: '90954124_456245586', duration: 2847, title: 'Галилео. Выпуск 405' },
-      { id: '90954124_456245587', duration: 2809, title: 'Галилео. Выпуск 406' },
-      { id: '90954124_456245588', duration: 2896, title: 'Галилео. Выпуск 407' },
-      { id: '90954124_456245589', duration: 2815, title: 'Галилео. Выпуск 408' },
-      { id: '90954124_456245590', duration: 2848, title: 'Галилео. Выпуск 409' },
-      { id: '90954124_456245572', duration: 2854, title: 'Галилео. Выпуск 410' },
-      { id: '90954124_456245573', duration: 2837, title: 'Галилео. Выпуск 411' },
-      { id: '90954124_456245574', duration: 2825, title: 'Галилео. Выпуск 412' },
-      { id: '90954124_456245575', duration: 2845, title: 'Галилео. Выпуск 413' },
-      { id: '90954124_456245576', duration: 2849, title: 'Галилео. Выпуск 414' },
-      { id: '90954124_456245577', duration: 2820, title: 'Галилео. Выпуск 415' },
-      { id: '90954124_456245578', duration: 2846, title: 'Галилео. Выпуск 416' },
-      { id: '90954124_456245579', duration: 2841, title: 'Галилео. Выпуск 417' },
-      { id: '90954124_456245580', duration: 2833, title: 'Галилео. Выпуск 418' },
-      { id: '90954124_456245581', duration: 2863, title: 'Галилео. Выпуск 419' },
-      { id: '90954124_456245562', duration: 2874, title: 'Галилео. Выпуск 420' },
-      { id: '90954124_456245563', duration: 2833, title: 'Галилео. Выпуск 421' },
-      { id: '90954124_456245564', duration: 2843, title: 'Галилео. Выпуск 422' },
-      { id: '90954124_456245565', duration: 2805, title: 'Галилео. Выпуск 423' },
-      { id: '90954124_456245566', duration: 2867, title: 'Галилео. Выпуск 424' },
-      { id: '90954124_456245567', duration: 2826, title: 'Галилео. Выпуск 425' },
-      { id: '90954124_456245568', duration: 2840, title: 'Галилео. Выпуск 426' },
-      { id: '90954124_456245569', duration: 2856, title: 'Галилео. Выпуск 427' },
-      { id: '90954124_456245570', duration: 2833, title: 'Галилео. Выпуск 428' },
-      { id: '90954124_456245571', duration: 2838, title: 'Галилео. Выпуск 429' },
-      { id: '90954124_456245552', duration: 2836, title: 'Галилео. Выпуск 430' },
-      { id: '90954124_456245553', duration: 2864, title: 'Галилео. Выпуск 431' },
-      { id: '90954124_456245554', duration: 2816, title: 'Галилео. Выпуск 432' },
-      { id: '90954124_456245555', duration: 2780, title: 'Галилео. Выпуск 433' },
-      { id: '90954124_456245556', duration: 2900, title: 'Галилео. Выпуск 434' },
-      { id: '90954124_456245557', duration: 2825, title: 'Галилео. Выпуск 435' },
-      { id: '90954124_456245558', duration: 2834, title: 'Галилео. Выпуск 436' },
-      { id: '90954124_456245559', duration: 2863, title: 'Галилео. Выпуск 437' },
-      { id: '90954124_456245560', duration: 2835, title: 'Галилео. Выпуск 438' },
-      { id: '90954124_456245561', duration: 2801, title: 'Галилео. Выпуск 439' },
-      { id: '90954124_456245542', duration: 2826, title: 'Галилео. Выпуск 440' },
-      { id: '90954124_456245543', duration: 2865, title: 'Галилео. Выпуск 441' },
-      { id: '90954124_456245544', duration: 2883, title: 'Галилео. Выпуск 442' },
-      { id: '90954124_456245545', duration: 2910, title: 'Галилео. Выпуск 443' },
-      { id: '90954124_456245546', duration: 2784, title: 'Галилео. Выпуск 444' },
-      { id: '90954124_456245547', duration: 2870, title: 'Галилео. Выпуск 445' },
-      { id: '90954124_456245548', duration: 2796, title: 'Галилео. Выпуск 446' },
-      { id: '90954124_456245549', duration: 2842, title: 'Галилео. Выпуск 447' },
-      { id: '90954124_456245550', duration: 2889, title: 'Галилео. Выпуск 448' },
-      { id: '90954124_456245551', duration: 2763, title: 'Галилео. Выпуск 449' },
-      { id: '90954124_456245532', duration: 2862, title: 'Галилео. Выпуск 450' },
-      { id: '90954124_456245533', duration: 2790, title: 'Галилео. Выпуск 451' },
-      { id: '90954124_456245534', duration: 2833, title: 'Галилео. Выпуск 452' },
-      { id: '90954124_456245535', duration: 2783, title: 'Галилео. Выпуск 453' },
-      { id: '90954124_456245536', duration: 2847, title: 'Галилео. Выпуск 454' },
-      { id: '90954124_456245537', duration: 2832, title: 'Галилео. Выпуск 455' },
-      { id: '90954124_456245538', duration: 2892, title: 'Галилео. Выпуск 456' },
-      { id: '90954124_456245539', duration: 2797, title: 'Галилео. Выпуск 457' },
-      { id: '90954124_456245540', duration: 2799, title: 'Галилео. Выпуск 458' },
-      { id: '90954124_456245541', duration: 2800, title: 'Галилео. Выпуск 459' },
-      { id: '90954124_456245522', duration: 2849, title: 'Галилео. Выпуск 460' },
-      { id: '90954124_456245523', duration: 2835, title: 'Галилео. Выпуск 461' },
-      { id: '90954124_456245524', duration: 2858, title: 'Галилео. Выпуск 462' },
-      { id: '90954124_456245525', duration: 2840, title: 'Галилео. Выпуск 463' },
-      { id: '90954124_456245526', duration: 2867, title: 'Галилео. Выпуск 464' },
-      { id: '90954124_456245527', duration: 2867, title: 'Галилео. Выпуск 465' },
-      { id: '90954124_456245528', duration: 2791, title: 'Галилео. Выпуск 466' },
-      { id: '90954124_456245529', duration: 2858, title: 'Галилео. Выпуск 467' },
-      { id: '90954124_456245530', duration: 2838, title: 'Галилео. Выпуск 468' },
-      { id: '90954124_456245531', duration: 2763, title: 'Галилео. Выпуск 469' },
-      { id: '90954124_456245512', duration: 2875, title: 'Галилео. Выпуск 470' },
-      { id: '90954124_456245513', duration: 2801, title: 'Галилео. Выпуск 471' },
-      { id: '90954124_456245514', duration: 2909, title: 'Галилео. Выпуск 472' },
-      { id: '90954124_456245515', duration: 2903, title: 'Галилео. Выпуск 473' },
-      { id: '90954124_456245516', duration: 2905, title: 'Галилео. Выпуск 474' },
-      { id: '90954124_456245517', duration: 2841, title: 'Галилео. Выпуск 475' },
-      { id: '90954124_456245518', duration: 2829, title: 'Галилео. Выпуск 476' },
-      { id: '90954124_456245519', duration: 2785, title: 'Галилео. Выпуск 477' },
-      { id: '90954124_456245520', duration: 2789, title: 'Галилео. Выпуск 478' },
-      { id: '90954124_456245521', duration: 2919, title: 'Галилео. Выпуск 479' },
-      { id: '90954124_456245502', duration: 2857, title: 'Галилео. Выпуск 480' },
-      { id: '90954124_456245503', duration: 2930, title: 'Галилео. Выпуск 481' },
-      { id: '90954124_456245504', duration: 2971, title: 'Галилео. Выпуск 482' },
-      { id: '90954124_456245505', duration: 2867, title: 'Галилео. Выпуск 483' },
-      { id: '90954124_456245506', duration: 2814, title: 'Галилео. Выпуск 484' },
-      { id: '90954124_456245507', duration: 2838, title: 'Галилео. Выпуск 485' },
-      { id: '90954124_456245508', duration: 2836, title: 'Галилео. Выпуск 486' },
-      { id: '90954124_456245509', duration: 2881, title: 'Галилео. Выпуск 487' },
-      { id: '90954124_456245510', duration: 2875, title: 'Галилео. Выпуск 488' },
-      { id: '90954124_456245511', duration: 2828, title: 'Галилео. Выпуск 489' },
-      { id: '90954124_456245493', duration: 2871, title: 'Галилео. Выпуск 490' },
-      { id: '90954124_456245494', duration: 2864, title: 'Галилео. Выпуск 491' },
-      { id: '90954124_456245495', duration: 2823, title: 'Галилео. Выпуск 492' },
-      { id: '90954124_456245496', duration: 2793, title: 'Галилео. Выпуск 493' },
-      { id: '90954124_456245497', duration: 2799, title: 'Галилео. Выпуск 494' },
-      { id: '90954124_456245498', duration: 2788, title: 'Галилео. Выпуск 495' },
-      { id: '90954124_456245499', duration: 2869, title: 'Галилео. Выпуск 496' },
-      { id: '90954124_456245500', duration: 2806, title: 'Галилео. Выпуск 497' },
-      { id: '90954124_456245501', duration: 2763, title: 'Галилео. Выпуск 498' },
-      { id: '90954124_456245484', duration: 2856, title: 'Галилео. Выпуск 499' },
-      { id: '90954124_456245485', duration: 2831, title: 'Галилео. Выпуск 500' },
-      { id: '90954124_456245486', duration: 2800, title: 'Галилео. Выпуск 501' },
-      { id: '90954124_456245487', duration: 2807, title: 'Галилео. Выпуск 502' },
-      { id: '90954124_456245488', duration: 2829, title: 'Галилео. Выпуск 503' },
-      { id: '90954124_456245489', duration: 2877, title: 'Галилео. Выпуск 504' },
-      { id: '90954124_456245490', duration: 2840, title: 'Галилео. Выпуск 505' },
-      { id: '90954124_456245491', duration: 2820, title: 'Галилео. Выпуск 506' },
-      { id: '90954124_456245492', duration: 2847, title: 'Галилео. Выпуск 507' },
-      { id: '90954124_456245474', duration: 2861, title: 'Галилео. Выпуск 508' },
-      { id: '90954124_456245475', duration: 2822, title: 'Галилео. Выпуск 509' },
-      { id: '90954124_456245476', duration: 2845, title: 'Галилео. Выпуск 510' },
-      { id: '90954124_456245477', duration: 2836, title: 'Галилео. Выпуск 511' },
-      { id: '90954124_456245478', duration: 2850, title: 'Галилео. Выпуск 512' },
-      { id: '90954124_456245479', duration: 2814, title: 'Галилео. Выпуск 513' },
-      { id: '90954124_456245480', duration: 2840, title: 'Галилео. Выпуск 514' },
-      { id: '90954124_456245481', duration: 2884, title: 'Галилео. Выпуск 515' },
-      { id: '90954124_456245482', duration: 2816, title: 'Галилео. Выпуск 516' },
-      { id: '90954124_456245483', duration: 2824, title: 'Галилео. Выпуск 517' },
-      { id: '90954124_456245462', duration: 2833, title: 'Галилео. Выпуск 518' },
-      { id: '90954124_456245463', duration: 2801, title: 'Галилео. Выпуск 519' },
-      { id: '90954124_456245464', duration: 2863, title: 'Галилео. Выпуск 520' },
-      { id: '90954124_456245468', duration: 2789, title: 'Галилео. Выпуск 521' },
-      { id: '90954124_456245469', duration: 2830, title: 'Галилео. Выпуск 522' },
-      { id: '90954124_456245467', duration: 2836, title: 'Галилео. Выпуск 523' },
-      { id: '90954124_456245470', duration: 2890, title: 'Галилео. Выпуск 524' },
-      { id: '90954124_456245471', duration: 2835, title: 'Галилео. Выпуск 525' },
-      { id: '90954124_456245472', duration: 2827, title: 'Галилео. Выпуск 526' },
-      { id: '90954124_456245473', duration: 2874, title: 'Галилео. Выпуск 527' },
-      { id: '90954124_456245452', duration: 2846, title: 'Галилео. Выпуск 528' },
-      { id: '90954124_456245453', duration: 2820, title: 'Галилео. Выпуск 529' },
-      { id: '90954124_456245454', duration: 2899, title: 'Галилео. Выпуск 530' },
-      { id: '90954124_456245455', duration: 2837, title: 'Галилео. Выпуск 531' },
-      { id: '90954124_456245456', duration: 2858, title: 'Галилео. Выпуск 532' },
-      { id: '90954124_456245457', duration: 2771, title: 'Галилео. Выпуск 533' },
-      { id: '90954124_456245458', duration: 2853, title: 'Галилео. Выпуск 534' },
-      { id: '90954124_456245459', duration: 2866, title: 'Галилео. Выпуск 535' },
-      { id: '90954124_456245460', duration: 2861, title: 'Галилео. Выпуск 536' },
-      { id: '90954124_456245461', duration: 2856, title: 'Галилео. Выпуск 537' },
-      { id: '90954124_456245442', duration: 2865, title: 'Галилео. Выпуск 538' },
-      { id: '90954124_456245443', duration: 2862, title: 'Галилео. Выпуск 539' },
-      { id: '90954124_456245444', duration: 2871, title: 'Галилео. Выпуск 540' },
-      { id: '90954124_456245445', duration: 2871, title: 'Галилео. Выпуск 541' },
-      { id: '90954124_456245446', duration: 2842, title: 'Галилео. Выпуск 542' },
-      { id: '90954124_456245447', duration: 2806, title: 'Галилео. Выпуск 543' },
-      { id: '90954124_456245448', duration: 2854, title: 'Галилео. Выпуск 544' },
-      { id: '90954124_456245449', duration: 2866, title: 'Галилео. Выпуск 545' },
-      { id: '90954124_456245450', duration: 2848, title: 'Галилео. Выпуск 546' },
-      { id: '90954124_456245451', duration: 2865, title: 'Галилео. Выпуск 547' },
-      { id: '90954124_456245432', duration: 2826, title: 'Галилео. Выпуск 548' },
-      { id: '90954124_456245433', duration: 2804, title: 'Галилео. Выпуск 549' },
-      { id: '90954124_456245434', duration: 2846, title: 'Галилео. Выпуск 550' },
-      { id: '90954124_456245435', duration: 2851, title: 'Галилео. Выпуск 551' },
-      { id: '90954124_456245436', duration: 2819, title: 'Галилео. Выпуск 552' },
-      { id: '90954124_456245437', duration: 2800, title: 'Галилео. Выпуск 553' },
-      { id: '90954124_456245438', duration: 2847, title: 'Галилео. Выпуск 554' },
-      { id: '90954124_456245439', duration: 2854, title: 'Галилео. Выпуск 555' },
-      { id: '90954124_456245440', duration: 2849, title: 'Галилео. Выпуск 556' },
-      { id: '90954124_456245441', duration: 2902, title: 'Галилео. Выпуск 557' },
-      { id: '90954124_456245422', duration: 2850, title: 'Галилео. Выпуск 558' },
-      { id: '90954124_456245423', duration: 2814, title: 'Галилео. Выпуск 559' },
-      { id: '90954124_456245424', duration: 2837, title: 'Галилео. Выпуск 560' },
-      { id: '90954124_456245425', duration: 2905, title: 'Галилео. Выпуск 561' },
-      { id: '90954124_456245426', duration: 2850, title: 'Галилео. Выпуск 562' },
-      { id: '90954124_456245427', duration: 2866, title: 'Галилео. Выпуск 563' },
-      { id: '90954124_456245428', duration: 2848, title: 'Галилео. Выпуск 564' },
-      { id: '90954124_456245429', duration: 2841, title: 'Галилео. Выпуск 565' },
-      { id: '90954124_456245430', duration: 2864, title: 'Галилео. Выпуск 566' },
-      { id: '90954124_456245431', duration: 2862, title: 'Галилео. Выпуск 567' },
-      { id: '90954124_456245412', duration: 2865, title: 'Галилео. Выпуск 568' },
-      { id: '90954124_456245413', duration: 2849, title: 'Галилео. Выпуск 569' },
-      { id: '90954124_456245414', duration: 2880, title: 'Галилео. Выпуск 570' },
-      { id: '90954124_456245415', duration: 2840, title: 'Галилео. Выпуск 571' },
-      { id: '90954124_456245416', duration: 2842, title: 'Галилео. Выпуск 572' },
-      { id: '90954124_456245417', duration: 2863, title: 'Галилео. Выпуск 573' },
-      { id: '90954124_456245418', duration: 2896, title: 'Галилео. Выпуск 574' },
-      { id: '90954124_456245419', duration: 2898, title: 'Галилео. Выпуск 575' },
-      { id: '90954124_456245420', duration: 2892, title: 'Галилео. Выпуск 576' },
-      { id: '90954124_456245421', duration: 2834, title: 'Галилео. Выпуск 577' },
-      { id: '90954124_456245402', duration: 2809, title: 'Галилео. Выпуск 578' },
-      { id: '90954124_456245403', duration: 2853, title: 'Галилео. Выпуск 579' },
-      { id: '90954124_456245404', duration: 2832, title: 'Галилео. Выпуск 580' },
-      { id: '90954124_456245405', duration: 2786, title: 'Галилео. Выпуск 581' },
-      { id: '90954124_456245406', duration: 2816, title: 'Галилео. Выпуск 582' },
-      { id: '90954124_456245407', duration: 2790, title: 'Галилео. Выпуск 583' },
-      { id: '90954124_456245408', duration: 2826, title: 'Галилео. Выпуск 584' },
-      { id: '90954124_456245409', duration: 2869, title: 'Галилео. Выпуск 585' },
-      { id: '90954124_456245410', duration: 2818, title: 'Галилео. Выпуск 586' },
-      { id: '90954124_456245411', duration: 2866, title: 'Галилео. Выпуск 587' },
-      { id: '90954124_456245392', duration: 2834, title: 'Галилео. Выпуск 588' },
-      { id: '90954124_456245393', duration: 2838, title: 'Галилео. Выпуск 589' },
-      { id: '90954124_456245394', duration: 2833, title: 'Галилео. Выпуск 590' },
-      { id: '90954124_456245395', duration: 2797, title: 'Галилео. Выпуск 591' },
-      { id: '90954124_456245396', duration: 2846, title: 'Галилео. Выпуск 592' },
-      { id: '90954124_456245397', duration: 2802, title: 'Галилео. Выпуск 593' },
-      { id: '90954124_456245398', duration: 2794, title: 'Галилео. Выпуск 594' },
-      { id: '90954124_456245399', duration: 2895, title: 'Галилео. Выпуск 595' },
-      { id: '90954124_456245400', duration: 2821, title: 'Галилео. Выпуск 596' },
-      { id: '90954124_456245401', duration: 2783, title: 'Галилео. Выпуск 597' },
-      { id: '90954124_456245381', duration: 2814, title: 'Галилео. Выпуск 598' },
-      { id: '90954124_456245382', duration: 2809, title: 'Галилео. Выпуск 599' },
-      { id: '90954124_456245383', duration: 2749, title: 'Галилео. Выпуск 600' },
-      { id: '90954124_456245384', duration: 2853, title: 'Галилео. Выпуск 601' },
-      { id: '90954124_456245385', duration: 2866, title: 'Галилео. Выпуск 602' },
-      { id: '90954124_456245386', duration: 2819, title: 'Галилео. Выпуск 603' },
-      { id: '90954124_456245387', duration: 2818, title: 'Галилео. Выпуск 604' },
-      { id: '90954124_456245388', duration: 2903, title: 'Галилео. Выпуск 605' },
-      { id: '90954124_456245389', duration: 2846, title: 'Галилео. Выпуск 606' },
-      { id: '90954124_456245390', duration: 2814, title: 'Галилео. Выпуск 607' },
-      { id: '90954124_456245391', duration: 2834, title: 'Галилео. Выпуск 608' },
-      { id: '90954124_456245372', duration: 2878, title: 'Галилео. Выпуск 609' },
-      { id: '90954124_456245373', duration: 2857, title: 'Галилео. Выпуск 610' },
-      { id: '90954124_456245374', duration: 2858, title: 'Галилео. Выпуск 611' },
-      { id: '90954124_456245375', duration: 2866, title: 'Галилео. Выпуск 612' },
-      { id: '90954124_456245376', duration: 2812, title: 'Галилео. Выпуск 613' },
-      { id: '90954124_456245377', duration: 2874, title: 'Галилео. Выпуск 614' },
-      { id: '90954124_456245378', duration: 2816, title: 'Галилео. Выпуск 615' },
-      { id: '90954124_456245379', duration: 2877, title: 'Галилео. Выпуск 616' },
-      { id: '90954124_456245380', duration: 2872, title: 'Галилео. Выпуск 617' },
-      { id: '90954124_456245362', duration: 2821, title: 'Галилео. Выпуск 618' },
-      { id: '90954124_456245363', duration: 2804, title: 'Галилео. Выпуск 619' },
-      { id: '90954124_456245364', duration: 2782, title: 'Галилео. Выпуск 620' },
-      { id: '90954124_456245365', duration: 2865, title: 'Галилео. Выпуск 621' },
-      { id: '90954124_456245366', duration: 2844, title: 'Галилео. Выпуск 622' },
-      { id: '90954124_456245367', duration: 2853, title: 'Галилео. Выпуск 623' },
-      { id: '90954124_456245368', duration: 2769, title: 'Галилео. Выпуск 624' },
-      { id: '90954124_456245369', duration: 2769, title: 'Галилео. Выпуск 625' },
-      { id: '90954124_456245370', duration: 2821, title: 'Галилео. Выпуск 626' },
-      { id: '90954124_456245371', duration: 2825, title: 'Галилео. Выпуск 627' },
-      { id: '90954124_456245352', duration: 2838, title: 'Галилео. Выпуск 628' },
-      { id: '90954124_456245353', duration: 2787, title: 'Галилео. Выпуск 629' },
-      { id: '90954124_456245354', duration: 2847, title: 'Галилео. Выпуск 630' },
-      { id: '90954124_456245355', duration: 2808, title: 'Галилео. Выпуск 631' },
-      { id: '90954124_456245356', duration: 2799, title: 'Галилео. Выпуск 632' },
-      { id: '90954124_456245357', duration: 2780, title: 'Галилео. Выпуск 633' },
-      { id: '90954124_456245358', duration: 2892, title: 'Галилео. Выпуск 634' },
-      { id: '90954124_456245359', duration: 2848, title: 'Галилео. Выпуск 635' },
-      { id: '90954124_456245360', duration: 2889, title: 'Галилео. Выпуск 636' },
-      { id: '90954124_456245361', duration: 2858, title: 'Галилео. Выпуск 637' },
-      { id: '90954124_456245351', duration: 2807, title: 'Галилео. Выпуск 638' },
-      { id: '90954124_456245342', duration: 2883, title: 'Галилео. Выпуск 639' },
-      { id: '90954124_456245343', duration: 2869, title: 'Галилео. Выпуск 640' },
-      { id: '90954124_456245344', duration: 2747, title: 'Галилео. Выпуск 641' },
-      { id: '90954124_456245345', duration: 2881, title: 'Галилео. Выпуск 642' },
-      { id: '90954124_456245346', duration: 2847, title: 'Галилео. Выпуск 643' },
-      { id: '90954124_456245347', duration: 2811, title: 'Галилео. Выпуск 644' },
-      { id: '90954124_456245348', duration: 2829, title: 'Галилео. Выпуск 645' },
-      { id: '90954124_456245349', duration: 2808, title: 'Галилео. Выпуск 646' },
-      { id: '90954124_456245350', duration: 2767, title: 'Галилео. Выпуск 647' },
-      { id: '90954124_456245331', duration: 2826, title: 'Галилео. Выпуск 648' },
-      { id: '90954124_456245332', duration: 2854, title: 'Галилео. Выпуск 649' },
-      { id: '90954124_456245333', duration: 2810, title: 'Галилео. Выпуск 650' },
-      { id: '90954124_456245334', duration: 2859, title: 'Галилео. Выпуск 651' },
-      { id: '90954124_456245335', duration: 2849, title: 'Галилео. Выпуск 652' },
-      { id: '90954124_456245336', duration: 2764, title: 'Галилео. Выпуск 653' },
-      { id: '90954124_456245337', duration: 2878, title: 'Галилео. Выпуск 654' },
-      { id: '90954124_456245338', duration: 2820, title: 'Галилео. Выпуск 655' },
-      { id: '90954124_456245339', duration: 2869, title: 'Галилео. Выпуск 656' },
-      { id: '90954124_456245340', duration: 2841, title: 'Галилео. Выпуск 657' },
-      { id: '90954124_456245309', duration: 2779, title: 'Галилео. Выпуск 658' },
-      { id: '90954124_456245310', duration: 2896, title: 'Галилео. Выпуск 659' },
-      { id: '90954124_456245311', duration: 2859, title: 'Галилео. Выпуск 660' },
-      { id: '90954124_456245312', duration: 2826, title: 'Галилео. Выпуск 661' },
-      { id: '90954124_456245313', duration: 2798, title: 'Галилео. Выпуск 662' },
-      { id: '90954124_456245314', duration: 2828, title: 'Галилео. Выпуск 663' },
-      { id: '90954124_456245315', duration: 2866, title: 'Галилео. Выпуск 664' },
-      { id: '90954124_456245316', duration: 2860, title: 'Галилео. Выпуск 665' },
-      { id: '90954124_456245317', duration: 2869, title: 'Галилео. Выпуск 666' },
-      { id: '90954124_456245318', duration: 2833, title: 'Галилео. Выпуск 667' },
-      { id: '90954124_456245319', duration: 2837, title: 'Галилео. Выпуск 668' },
-      { id: '90954124_456245320', duration: 2845, title: 'Галилео. Выпуск 669' },
-      { id: '90954124_456245298', duration: 2775, title: 'Галилео. Выпуск 670' },
-      { id: '90954124_456245299', duration: 2815, title: 'Галилео. Выпуск 671' },
-      { id: '90954124_456245300', duration: 2827, title: 'Галилео. Выпуск 672' },
-      { id: '90954124_456245301', duration: 2841, title: 'Галилео. Выпуск 673' },
-      { id: '90954124_456245302', duration: 2843, title: 'Галилео. Выпуск 674' },
-      { id: '90954124_456245303', duration: 2854, title: 'Галилео. Выпуск 675' },
-      { id: '90954124_456245304', duration: 2803, title: 'Галилео. Выпуск 676' },
-      { id: '90954124_456245305', duration: 2781, title: 'Галилео. Выпуск 677' },
-      { id: '90954124_456245306', duration: 2806, title: 'Галилео. Выпуск 678' },
-      { id: '90954124_456245307', duration: 2823, title: 'Галилео. Выпуск 679' },
-      { id: '90954124_456245308', duration: 2817, title: 'Галилео. Выпуск 680' },
-      { id: '90954124_456245290', duration: 2848, title: 'Галилео. Выпуск 681' },
-      { id: '90954124_456245291', duration: 2867, title: 'Галилео. Выпуск 682' },
-      { id: '90954124_456245292', duration: 2807, title: 'Галилео. Выпуск 683' },
-      { id: '90954124_456245293', duration: 2841, title: 'Галилео. Выпуск 684' },
-      { id: '90954124_456245294', duration: 2851, title: 'Галилео. Выпуск 685' },
-      { id: '90954124_456245295', duration: 2840, title: 'Галилео. Выпуск 686' },
-      { id: '90954124_456245296', duration: 2872, title: 'Галилео. Выпуск 687' },
-      { id: '90954124_456245297', duration: 2854, title: 'Галилео. Выпуск 688' },
-      { id: '90954124_456245280', duration: 2822, title: 'Галилео. Выпуск 689' },
-      { id: '90954124_456245281', duration: 2791, title: 'Галилео. Выпуск 690' },
-      { id: '90954124_456245282', duration: 2797, title: 'Галилео. Выпуск 691' },
-      { id: '90954124_456245283', duration: 2805, title: 'Галилео. Выпуск 692' },
-      { id: '90954124_456245284', duration: 2879, title: 'Галилео. Выпуск 693' },
-      { id: '90954124_456245285', duration: 2835, title: 'Галилео. Выпуск 694' },
-      { id: '90954124_456245286', duration: 2818, title: 'Галилео. Выпуск 695' },
-      { id: '90954124_456245287', duration: 2820, title: 'Галилео. Выпуск 696' },
-      { id: '90954124_456245288', duration: 2877, title: 'Галилео. Выпуск 697' },
-      { id: '90954124_456245289', duration: 2832, title: 'Галилео. Выпуск 698' },
-      { id: '90954124_456245270', duration: 2765, title: 'Галилео. Выпуск 699' },
-      { id: '90954124_456245271', duration: 2788, title: 'Галилео. Выпуск 700' },
-      { id: '90954124_456245272', duration: 2870, title: 'Галилео. Выпуск 701' },
-      { id: '90954124_456245273', duration: 2862, title: 'Галилео. Выпуск 702' },
-      { id: '90954124_456245274', duration: 2876, title: 'Галилео. Выпуск 703' },
-      { id: '90954124_456245275', duration: 2885, title: 'Галилео. Выпуск 704' },
-      { id: '90954124_456245276', duration: 2876, title: 'Галилео. Выпуск 705' },
-      { id: '90954124_456245277', duration: 2773, title: 'Галилео. Выпуск 706' },
-      { id: '90954124_456245278', duration: 2773, title: 'Галилео. Выпуск 707' },
-      { id: '90954124_456245279', duration: 2828, title: 'Галилео. Выпуск 708' },
-      { id: '90954124_456245259', duration: 2840, title: 'Галилео. Выпуск 709' },
-      { id: '90954124_456245260', duration: 2854, title: 'Галилео. Выпуск 710' },
-      { id: '90954124_456245261', duration: 2909, title: 'Галилео. Выпуск 711' },
-      { id: '90954124_456245262', duration: 2873, title: 'Галилео. Выпуск 712' },
-      { id: '90954124_456245263', duration: 2829, title: 'Галилео. Выпуск 713' },
-      { id: '90954124_456245264', duration: 2779, title: 'Галилео. Выпуск 714' },
-      { id: '90954124_456245265', duration: 2824, title: 'Галилео. Выпуск 715' },
-      { id: '90954124_456245266', duration: 2833, title: 'Галилео. Выпуск 716' },
-      { id: '90954124_456245267', duration: 2814, title: 'Галилео. Выпуск 717' },
-      { id: '90954124_456245268', duration: 2792, title: 'Галилео. Выпуск 718' },
-      { id: '90954124_456245249', duration: 2883, title: 'Галилео. Выпуск 719' },
-      { id: '90954124_456245250', duration: 2798, title: 'Галилео. Выпуск 720' },
-      { id: '90954124_456245251', duration: 2822, title: 'Галилео. Выпуск 721' },
-      { id: '90954124_456245252', duration: 2821, title: 'Галилео. Выпуск 722' },
-      { id: '90954124_456245253', duration: 2774, title: 'Галилео. Выпуск 723' },
-      { id: '90954124_456245254', duration: 2799, title: 'Галилео. Выпуск 724' },
-      { id: '90954124_456245255', duration: 2854, title: 'Галилео. Выпуск 725' },
-      { id: '90954124_456245256', duration: 2765, title: 'Галилео. Выпуск 726' },
-      { id: '90954124_456245257', duration: 2767, title: 'Галилео. Выпуск 727' },
-      { id: '90954124_456245258', duration: 2850, title: 'Галилео. Выпуск 728' },
-      { id: '90954124_456245239', duration: 2812, title: 'Галилео. Выпуск 729' },
-      { id: '90954124_456245240', duration: 2845, title: 'Галилео. Выпуск 730' },
-      { id: '90954124_456245241', duration: 2828, title: 'Галилео. Выпуск 731' },
-      { id: '90954124_456245242', duration: 2806, title: 'Галилео. Выпуск 732' },
-      { id: '90954124_456245243', duration: 2818, title: 'Галилео. Выпуск 733' },
-      { id: '90954124_456245244', duration: 2816, title: 'Галилео. Выпуск 734' },
-      { id: '90954124_456245245', duration: 2794, title: 'Галилео. Выпуск 735' },
-      { id: '90954124_456245246', duration: 2850, title: 'Галилео. Выпуск 736' },
-      { id: '90954124_456245247', duration: 2870, title: 'Галилео. Выпуск 737' },
-      { id: '90954124_456245248', duration: 2813, title: 'Галилео. Выпуск 738' },
-      { id: '90954124_456245229', duration: 2841, title: 'Галилео. Выпуск 739' },
-      { id: '90954124_456245230', duration: 2881, title: 'Галилео. Выпуск 740' },
-      { id: '90954124_456245231', duration: 2805, title: 'Галилео. Выпуск 741' },
-      { id: '90954124_456245232', duration: 2822, title: 'Галилео. Выпуск 742' },
-      { id: '90954124_456245233', duration: 2872, title: 'Галилео. Выпуск 743' },
-      { id: '90954124_456245234', duration: 2730, title: 'Галилео. Выпуск 744' },
-      { id: '90954124_456245235', duration: 2797, title: 'Галилео. Выпуск 745' },
-      { id: '90954124_456245236', duration: 2809, title: 'Галилео. Выпуск 746' },
-      { id: '90954124_456245237', duration: 2794, title: 'Галилео. Выпуск 747' },
-      { id: '90954124_456245238', duration: 2786, title: 'Галилео. Выпуск 748' },
-      { id: '90954124_456245219', duration: 2799, title: 'Галилео. Выпуск 749' },
-      { id: '90954124_456245220', duration: 2757, title: 'Галилео. Выпуск 750' },
-      { id: '90954124_456245221', duration: 2941, title: 'Галилео. Выпуск 751' },
-      { id: '90954124_456245222', duration: 2866, title: 'Галилео. Выпуск 752' },
-      { id: '90954124_456245223', duration: 2818, title: 'Галилео. Выпуск 753' },
-      { id: '90954124_456245224', duration: 2770, title: 'Галилео. Выпуск 754' },
-      { id: '90954124_456245225', duration: 2789, title: 'Галилео. Выпуск 755' },
-      { id: '90954124_456245226', duration: 2794, title: 'Галилео. Выпуск 756' },
-      { id: '90954124_456245227', duration: 2885, title: 'Галилео. Выпуск 757' },
-      { id: '90954124_456245228', duration: 2884, title: 'Галилео. Выпуск 758' },
-      { id: '90954124_456245207', duration: 2839, title: 'Галилео. Выпуск 759' },
-      { id: '90954124_456245208', duration: 2734, title: 'Галилео. Выпуск 760' },
-      { id: '90954124_456245209', duration: 2861, title: 'Галилео. Выпуск 761' },
-      { id: '90954124_456245210', duration: 2756, title: 'Галилео. Выпуск 762' },
-      { id: '90954124_456245211', duration: 2875, title: 'Галилео. Выпуск 763' },
-      { id: '90954124_456245212', duration: 2829, title: 'Галилео. Выпуск 764' },
-      { id: '90954124_456245213', duration: 2881, title: 'Галилео. Выпуск 765' },
-      { id: '90954124_456245214', duration: 2779, title: 'Галилео. Выпуск 766' },
-      { id: '90954124_456245215', duration: 2725, title: 'Галилео. Выпуск 767' },
-      { id: '90954124_456245216', duration: 2833, title: 'Галилео. Выпуск 768' },
-      { id: '90954124_456245217', duration: 2766, title: 'Галилео. Выпуск 769' },
-      { id: '90954124_456245218', duration: 2950, title: 'Галилео. Выпуск 770' },
-      { id: '90954124_456245198', duration: 2743, title: 'Галилео. Выпуск 771' },
-      { id: '90954124_456245199', duration: 2851, title: 'Галилео. Выпуск 772' },
-      { id: '90954124_456245200', duration: 2812, title: 'Галилео. Выпуск 773' },
-      { id: '90954124_456245201', duration: 2807, title: 'Галилео. Выпуск 774' },
-      { id: '90954124_456245202', duration: 2850, title: 'Галилео. Выпуск 775' },
-      { id: '90954124_456245203', duration: 2833, title: 'Галилео. Выпуск 776' },
-      { id: '90954124_456245204', duration: 2786, title: 'Галилео. Выпуск 777' },
-      { id: '90954124_456245205', duration: 2794, title: 'Галилео. Выпуск 778' },
-      { id: '90954124_456245206', duration: 2794, title: 'Галилео. Выпуск 779' },
-      { id: '90954124_456245188', duration: 2777, title: 'Галилео. Выпуск 780' },
-      { id: '90954124_456245189', duration: 2809, title: 'Галилео. Выпуск 781' },
-      { id: '90954124_456245190', duration: 2862, title: 'Галилео. Выпуск 782' },
-      { id: '90954124_456245191', duration: 2840, title: 'Галилео. Выпуск 783' },
-      { id: '90954124_456245192', duration: 2880, title: 'Галилео. Выпуск 784' },
-      { id: '90954124_456245193', duration: 2840, title: 'Галилео. Выпуск 785' },
-      { id: '90954124_456245194', duration: 2814, title: 'Галилео. Выпуск 786' },
-      { id: '90954124_456245195', duration: 2871, title: 'Галилео. Выпуск 787' },
-      { id: '90954124_456245196', duration: 2852, title: 'Галилео. Выпуск 788' },
-      { id: '90954124_456245197', duration: 2812, title: 'Галилео. Выпуск 789' },
-      { id: '90954124_456245178', duration: 2805, title: 'Галилео. Выпуск 790' },
-      { id: '90954124_456245179', duration: 2886, title: 'Галилео. Выпуск 791' },
-      { id: '90954124_456245180', duration: 2876, title: 'Галилео. Выпуск 792' },
-      { id: '90954124_456245181', duration: 2860, title: 'Галилео. Выпуск 793' },
-      { id: '90954124_456245182', duration: 2834, title: 'Галилео. Выпуск 794' },
-      { id: '90954124_456245183', duration: 2873, title: 'Галилео. Выпуск 795' },
-      { id: '90954124_456245184', duration: 2806, title: 'Галилео. Выпуск 796' },
-      { id: '90954124_456245185', duration: 2841, title: 'Галилео. Выпуск 797' },
-      { id: '90954124_456245186', duration: 2806, title: 'Галилео. Выпуск 798' },
-      { id: '90954124_456245187', duration: 2807, title: 'Галилео. Выпуск 799' },
-      { id: '90954124_456245168', duration: 2833, title: 'Галилео. Выпуск 800' },
-      { id: '90954124_456245169', duration: 2849, title: 'Галилео. Выпуск 801' },
-      { id: '90954124_456245170', duration: 2853, title: 'Галилео. Выпуск 802' },
-      { id: '90954124_456245171', duration: 2823, title: 'Галилео. Выпуск 803' },
-      { id: '90954124_456245172', duration: 2762, title: 'Галилео. Выпуск 804' },
-      { id: '90954124_456245173', duration: 2854, title: 'Галилео. Выпуск 805' },
-      { id: '90954124_456245174', duration: 2770, title: 'Галилео. Выпуск 806' },
-      { id: '90954124_456245175', duration: 2815, title: 'Галилео. Выпуск 807' },
-      { id: '90954124_456245176', duration: 2771, title: 'Галилео. Выпуск 808' },
-      { id: '90954124_456245177', duration: 2792, title: 'Галилео. Выпуск 809' },
-      { id: '90954124_456245158', duration: 2892, title: 'Галилео. Выпуск 810' },
-      { id: '90954124_456245159', duration: 2804, title: 'Галилео. Выпуск 811' },
-      { id: '90954124_456245160', duration: 2842, title: 'Галилео. Выпуск 812' },
-      { id: '90954124_456245161', duration: 2837, title: 'Галилео. Выпуск 813' },
-      { id: '90954124_456245162', duration: 2828, title: 'Галилео. Выпуск 814' },
-      { id: '90954124_456245163', duration: 2876, title: 'Галилео. Выпуск 815' },
-      { id: '90954124_456245164', duration: 2856, title: 'Галилео. Выпуск 816' },
-      { id: '90954124_456245165', duration: 2820, title: 'Галилео. Выпуск 817' },
-      { id: '90954124_456245166', duration: 2784, title: 'Галилео. Выпуск 818' },
-      { id: '90954124_456245167', duration: 2854, title: 'Галилео. Выпуск 819' },
-      { id: '90954124_456245148', duration: 2800, title: 'Галилео. Выпуск 820' },
-      { id: '90954124_456245149', duration: 2828, title: 'Галилео. Выпуск 821' },
-      { id: '90954124_456245150', duration: 2730, title: 'Галилео. Выпуск 822' },
-      { id: '90954124_456245151', duration: 2859, title: 'Галилео. Выпуск 823' },
-      { id: '90954124_456245152', duration: 2843, title: 'Галилео. Выпуск 824' },
-      { id: '90954124_456245153', duration: 2852, title: 'Галилео. Выпуск 825' },
-      { id: '90954124_456245154', duration: 2749, title: 'Галилео. Выпуск 826' },
-      { id: '90954124_456245155', duration: 2799, title: 'Галилео. Выпуск 827' },
-      { id: '90954124_456245156', duration: 2854, title: 'Галилео. Выпуск 828' },
-      { id: '90954124_456245157', duration: 2887, title: 'Галилео. Выпуск 829' },
-      { id: '90954124_456245138', duration: 2859, title: 'Галилео. Выпуск 830' },
-      { id: '90954124_456245139', duration: 2797, title: 'Галилео. Выпуск 831' },
-      { id: '90954124_456245140', duration: 2746, title: 'Галилео. Выпуск 832' },
-      { id: '90954124_456245141', duration: 2825, title: 'Галилео. Выпуск 833' },
-      { id: '90954124_456245142', duration: 2738, title: 'Галилео. Выпуск 834' },
-      { id: '90954124_456245143', duration: 2878, title: 'Галилео. Выпуск 835' },
-      { id: '90954124_456245144', duration: 2800, title: 'Галилео. Выпуск 836' },
-      { id: '90954124_456245145', duration: 2838, title: 'Галилео. Выпуск 837' },
-      { id: '90954124_456245146', duration: 2829, title: 'Галилео. Выпуск 838' },
-      { id: '90954124_456245147', duration: 2898, title: 'Галилео. Выпуск 839' },
-      { id: '90954124_456245128', duration: 2784, title: 'Галилео. Выпуск 840' },
-      { id: '90954124_456245129', duration: 2851, title: 'Галилео. Выпуск 841' },
-      { id: '90954124_456245130', duration: 2740, title: 'Галилео. Выпуск 842' },
-      { id: '90954124_456245131', duration: 2833, title: 'Галилео. Выпуск 843' },
-      { id: '90954124_456245132', duration: 2903, title: 'Галилео. Выпуск 844' },
-      { id: '90954124_456245133', duration: 2829, title: 'Галилео. Выпуск 845' },
-      { id: '90954124_456245134', duration: 2879, title: 'Галилео. Выпуск 846' },
-      { id: '90954124_456245135', duration: 2916, title: 'Галилео. Выпуск 847' },
-      { id: '90954124_456245136', duration: 2887, title: 'Галилео. Выпуск 848' },
-      { id: '90954124_456245137', duration: 2877, title: 'Галилео. Выпуск 849' },
-      { id: '90954124_456245119', duration: 2895, title: 'Галилео. Выпуск 850' },
-      { id: '90954124_456245120', duration: 2875, title: 'Галилео. Выпуск 851' },
-      { id: '90954124_456245121', duration: 2882, title: 'Галилео. Выпуск 852' },
-      { id: '90954124_456245122', duration: 2900, title: 'Галилео. Выпуск 853' },
-      { id: '90954124_456245123', duration: 2828, title: 'Галилео. Выпуск 854' },
-      { id: '90954124_456245124', duration: 2889, title: 'Галилео. Выпуск 855' },
-      { id: '90954124_456245125', duration: 2850, title: 'Галилео. Выпуск 856' },
-      { id: '90954124_456245126', duration: 2805, title: 'Галилео. Выпуск 857' },
-      { id: '90954124_456245127', duration: 2856, title: 'Галилео. Выпуск 858' },
-      { id: '90954124_456245118', duration: 2824, title: 'Галилео. Выпуск 859' },
-      { id: '90954124_456245109', duration: 2828, title: 'Галилео. Выпуск 860' },
-      { id: '90954124_456245110', duration: 2804, title: 'Галилео. Выпуск 861' },
-      { id: '90954124_456245111', duration: 2823, title: 'Галилео. Выпуск 862' },
-      { id: '90954124_456245112', duration: 2816, title: 'Галилео. Выпуск 863' },
-      { id: '90954124_456245113', duration: 2843, title: 'Галилео. Выпуск 864' },
-      { id: '90954124_456245114', duration: 2816, title: 'Галилео. Выпуск 865' },
-      { id: '90954124_456245115', duration: 2862, title: 'Галилео. Выпуск 866' },
-      { id: '90954124_456245116', duration: 2766, title: 'Галилео. Выпуск 867' },
-      { id: '90954124_456245117', duration: 2819, title: 'Галилео. Выпуск 868' },
-      { id: '90954124_456245091', duration: 2867, title: 'Галилео. Выпуск 869' },
-      { id: '90954124_456245092', duration: 2887, title: 'Галилео. Выпуск 870' },
-      { id: '90954124_456245107', duration: 2870, title: 'Галилео. Выпуск 871' },
-      { id: '90954124_456245094', duration: 2842, title: 'Галилео. Выпуск 872' },
-      { id: '90954124_456245095', duration: 2873, title: 'Галилео. Выпуск 873' },
-      { id: '90954124_456245102', duration: 2845, title: 'Галилео. Выпуск 874' },
-      { id: '90954124_456245103', duration: 2863, title: 'Галилео. Выпуск 875' },
-      { id: '90954124_456245104', duration: 2901, title: 'Галилео. Выпуск 876' },
-      { id: '90954124_456245105', duration: 2797, title: 'Галилео. Выпуск 877' },
-      { id: '90954124_456245106', duration: 2838, title: 'Галилео. Выпуск 878' },
-      { id: '90954124_456245081', duration: 2802, title: 'Галилео. Выпуск 879' },
-      { id: '90954124_456245082', duration: 2865, title: 'Галилео. Выпуск 880' },
-      { id: '90954124_456245083', duration: 2855, title: 'Галилео. Выпуск 881' },
-      { id: '90954124_456245084', duration: 2860, title: 'Галилео. Выпуск 882' },
-      { id: '90954124_456245085', duration: 2832, title: 'Галилео. Выпуск 883' },
-      { id: '90954124_456245086', duration: 2812, title: 'Галилео. Выпуск 884' },
-      { id: '90954124_456245087', duration: 2854, title: 'Галилео. Выпуск 885' },
-      { id: '90954124_456245088', duration: 2873, title: 'Галилео. Выпуск 886' },
-      { id: '90954124_456245089', duration: 2830, title: 'Галилео. Выпуск 887' },
-      { id: '90954124_456245090', duration: 2865, title: 'Галилео. Выпуск 888' },
-      { id: '90954124_456245070', duration: 2875, title: 'Галилео. Выпуск 889' },
-      { id: '90954124_456245071', duration: 2808, title: 'Галилео. Выпуск 890' },
-      { id: '90954124_456245072', duration: 2883, title: 'Галилео. Выпуск 891' },
-      { id: '90954124_456245073', duration: 2827, title: 'Галилео. Выпуск 892' },
-      { id: '90954124_456245074', duration: 2880, title: 'Галилео. Выпуск 893' },
-      { id: '90954124_456245075', duration: 2866, title: 'Галилео. Выпуск 894' },
-      { id: '90954124_456245076', duration: 2816, title: 'Галилео. Выпуск 895' },
-      { id: '90954124_456245077', duration: 2812, title: 'Галилео. Выпуск 896' },
-      { id: '90954124_456245078', duration: 2808, title: 'Галилео. Выпуск 897' },
-      { id: '90954124_456245080', duration: 2838, title: 'Галилео. Выпуск 898' },
-      { id: '90954124_456245060', duration: 2790, title: 'Галилео. Выпуск 899' },
-      { id: '90954124_456245061', duration: 2753, title: 'Галилео. Выпуск 900' },
-      { id: '90954124_456245062', duration: 2813, title: 'Галилео. Выпуск 901' },
-      { id: '90954124_456245063', duration: 2834, title: 'Галилео. Выпуск 902' },
-      { id: '90954124_456245064', duration: 2844, title: 'Галилео. Выпуск 903' },
-      { id: '90954124_456245065', duration: 2848, title: 'Галилео. Выпуск 904' },
-      { id: '90954124_456245066', duration: 2848, title: 'Галилео. Выпуск 905' },
-      { id: '90954124_456245067', duration: 2825, title: 'Галилео. Выпуск 906' },
-      { id: '90954124_456245068', duration: 2792, title: 'Галилео. Выпуск 907' },
-      { id: '90954124_456245069', duration: 2840, title: 'Галилео. Выпуск 908' },
-      { id: '90954124_456245050', duration: 2791, title: 'Галилео. Выпуск 909' },
-      { id: '90954124_456245051', duration: 2872, title: 'Галилео. Выпуск 910' },
-      { id: '90954124_456245052', duration: 2774, title: 'Галилео. Выпуск 911' },
-      { id: '90954124_456245053', duration: 2869, title: 'Галилео. Выпуск 912' },
-      { id: '90954124_456245054', duration: 2803, title: 'Галилео. Выпуск 913' },
-      { id: '90954124_456245055', duration: 2841, title: 'Галилео. Выпуск 914' },
-      { id: '90954124_456245056', duration: 2808, title: 'Галилео. Выпуск 915' },
-      { id: '90954124_456245057', duration: 2872, title: 'Галилео. Выпуск 916' },
-      { id: '90954124_456245058', duration: 2838, title: 'Галилео. Выпуск 917' },
-      { id: '90954124_456245059', duration: 2758, title: 'Галилео. Выпуск 918' },
-      { id: '90954124_456245040', duration: 2835, title: 'Галилео. Выпуск 919' },
-      { id: '90954124_456245041', duration: 2804, title: 'Галилео. Выпуск 920' },
-      { id: '90954124_456245042', duration: 2808, title: 'Галилео. Выпуск 921' },
-      { id: '90954124_456245043', duration: 2766, title: 'Галилео. Выпуск 922' },
-      { id: '90954124_456245044', duration: 2754, title: 'Галилео. Выпуск 923' },
-      { id: '90954124_456245045', duration: 2770, title: 'Галилео. Выпуск 924' },
-      { id: '90954124_456245046', duration: 2818, title: 'Галилео. Выпуск 925' },
-      { id: '90954124_456245047', duration: 2849, title: 'Галилео. Выпуск 926' },
-      { id: '90954124_456245048', duration: 2828, title: 'Галилео. Выпуск 927' },
-      { id: '90954124_456245049', duration: 2831, title: 'Галилео. Выпуск 928' },
-      { id: '90954124_456245030', duration: 2858, title: 'Галилео. Выпуск 929' },
-      { id: '90954124_456245031', duration: 2778, title: 'Галилео. Выпуск 930' },
-      { id: '90954124_456245032', duration: 2839, title: 'Галилео. Выпуск 931' },
-      { id: '90954124_456245033', duration: 2799, title: 'Галилео. Выпуск 932' },
-      { id: '90954124_456245034', duration: 2811, title: 'Галилео. Выпуск 933' },
-      { id: '90954124_456245035', duration: 2846, title: 'Галилео. Выпуск 934' },
-      { id: '90954124_456245036', duration: 2807, title: 'Галилео. Выпуск 935' },
-      { id: '90954124_456245037', duration: 2845, title: 'Галилео. Выпуск 936' },
-      { id: '90954124_456245038', duration: 2739, title: 'Галилео. Выпуск 937' },
-      { id: '90954124_456245039', duration: 2829, title: 'Галилео. Выпуск 938' },
-      { id: '90954124_456245018', duration: 2862, title: 'Галилео. Выпуск 939' },
-      { id: '90954124_456245019', duration: 2845, title: 'Галилео. Выпуск 940' },
-      { id: '90954124_456245020', duration: 2871, title: 'Галилео. Выпуск 941' },
-      { id: '90954124_456245021', duration: 2848, title: 'Галилео. Выпуск 942' },
-      { id: '90954124_456245022', duration: 2805, title: 'Галилео. Выпуск 943' },
-      { id: '90954124_456245029', duration: 2812, title: 'Галилео. Выпуск 944' },
-      { id: '90954124_456245024', duration: 2776, title: 'Галилео. Выпуск 945' },
-      { id: '90954124_456245025', duration: 2856, title: 'Галилео. Выпуск 946' },
-      { id: '90954124_456245026', duration: 2811, title: 'Галилео. Выпуск 947' },
-      { id: '90954124_456245027', duration: 2857, title: 'Галилео. Выпуск 948' },
-      { id: '90954124_456245028', duration: 2880, title: 'Галилео. Выпуск 949' },
-      { id: '90954124_456245009', duration: 2805, title: 'Галилео. Выпуск 950' },
-      { id: '90954124_456245010', duration: 2810, title: 'Галилео. Выпуск 951' },
-      { id: '90954124_456245011', duration: 2766, title: 'Галилео. Выпуск 952' },
-      { id: '90954124_456245012', duration: 2866, title: 'Галилео. Выпуск 953' },
-      { id: '90954124_456245013', duration: 2837, title: 'Галилео. Выпуск 954' },
-      { id: '90954124_456245014', duration: 2795, title: 'Галилео. Выпуск 955' },
-      { id: '90954124_456245015', duration: 2810, title: 'Галилео. Выпуск 956' },
-      { id: '90954124_456245016', duration: 2801, title: 'Галилео. Выпуск 957' },
-      { id: '90954124_456245017', duration: 2859, title: 'Галилео. Выпуск 958' },
-      { id: '90954124_456244999', duration: 2859, title: 'Галилео. Выпуск 959' },
-      { id: '90954124_456245000', duration: 2786, title: 'Галилео. Выпуск 960' },
-      { id: '90954124_456245001', duration: 2812, title: 'Галилео. Выпуск 961' },
-      { id: '90954124_456245002', duration: 2803, title: 'Галилео. Выпуск 962' },
-      { id: '90954124_456245003', duration: 2781, title: 'Галилео. Выпуск 963' },
-      { id: '90954124_456245004', duration: 2812, title: 'Галилео. Выпуск 964' },
-      { id: '90954124_456245005', duration: 2782, title: 'Галилео. Выпуск 965' },
-      { id: '174145214_163785138', duration: 2846, title: 'Галилео. Выпуск 966' },
-      { id: '90954124_456245007', duration: 2814, title: 'Галилео. Выпуск 967' },
-      { id: '90954124_456245008', duration: 2898, title: 'Галилео. Выпуск 968' },
-      { id: '90954124_456244989', duration: 2837, title: 'Галилео. Выпуск 969' },
-      { id: '90954124_456244990', duration: 2881, title: 'Галилео. Выпуск 970' },
-      { id: '90954124_456244991', duration: 2718, title: 'Галилео. Выпуск 971' },
-      { id: '90954124_456244992', duration: 2853, title: 'Галилео. Выпуск 972' },
-      { id: '90954124_456244993', duration: 2832, title: 'Галилео. Выпуск 973' },
-      { id: '90954124_456244994', duration: 2740, title: 'Галилео. Выпуск 974' },
-      { id: '90954124_456244995', duration: 2789, title: 'Галилео. Выпуск 975' },
-      { id: '90954124_456244996', duration: 2768, title: 'Галилео. Выпуск 976' },
-      { id: '90954124_456244997', duration: 2794, title: 'Галилео. Выпуск 977' },
-      { id: '90954124_456244998', duration: 2753, title: 'Галилео. Выпуск 978' },
-      { id: '90954124_456244979', duration: 2869, title: 'Галилео. Выпуск 979' },
-      { id: '90954124_456244980', duration: 2889, title: 'Галилео. Выпуск 980' },
-      { id: '90954124_456244981', duration: 2812, title: 'Галилео. Выпуск 981' },
-      { id: '90954124_456244982', duration: 2887, title: 'Галилео. Выпуск 982' },
-      { id: '90954124_456244983', duration: 2816, title: 'Галилео. Выпуск 983' },
-      { id: '90954124_456244984', duration: 2830, title: 'Галилео. Выпуск 984' },
-      { id: '90954124_456244985', duration: 2890, title: 'Галилео. Выпуск 985' },
-      { id: '90954124_456244986', duration: 2798, title: 'Галилео. Выпуск 986' },
-      { id: '90954124_456244987', duration: 2862, title: 'Галилео. Выпуск 987' },
-      { id: '90954124_456244988', duration: 2792, title: 'Галилео. Выпуск 988' },
-      { id: '90954124_456244969', duration: 2868, title: 'Галилео. Выпуск 989' },
-      { id: '90954124_456244970', duration: 2818, title: 'Галилео. Выпуск 990' },
-      { id: '90954124_456244971', duration: 2847, title: 'Галилео. Выпуск 991' },
-      { id: '90954124_456244972', duration: 2875, title: 'Галилео. Выпуск 992' },
-      { id: '90954124_456244973', duration: 2818, title: 'Галилео. Выпуск 993' },
-      { id: '90954124_456244974', duration: 2783, title: 'Галилео. Выпуск 994' },
-      { id: '90954124_456244975', duration: 2840, title: 'Галилео. Выпуск 995' },
-      { id: '90954124_456244976', duration: 2900, title: 'Галилео. Выпуск 996' },
-      { id: '90954124_456244977', duration: 2870, title: 'Галилео. Выпуск 997' },
-      { id: '90954124_456244978', duration: 2834, title: 'Галилео. Выпуск 998' },
-      { id: '90954124_456244959', duration: 2784, title: 'Галилео. Выпуск 999' },
-      { id: '90954124_456244960', duration: 2754, title: 'Галилео. Выпуск 1000' },
-      { id: '90954124_456244961', duration: 2849, title: 'Галилео. Выпуск 1001' },
-      { id: '90954124_456244962', duration: 2807, title: 'Галилео. Выпуск 1002' },
-      { id: '90954124_456244963', duration: 2794, title: 'Галилео. Выпуск 1003' },
-      { id: '90954124_456244964', duration: 2794, title: 'Галилео. Выпуск 1004' },
-      { id: '90954124_456244965', duration: 2785, title: 'Галилео. Выпуск 1005' },
-      { id: '90954124_456244966', duration: 2731, title: 'Галилео. Выпуск 1006' },
-      { id: '90954124_456244967', duration: 2812, title: 'Галилео. Выпуск 1007' },
-      { id: '90954124_456244968', duration: 2810, title: 'Галилео. Выпуск 1008' },
-      { id: '90954124_456244950', duration: 2775, title: 'Галилео. Выпуск 1009' },
-      { id: '90954124_456244951', duration: 2740, title: 'Галилео. Выпуск 1010' },
-      { id: '90954124_456244952', duration: 2778, title: 'Галилео. Выпуск 1011' },
-      { id: '90954124_456244957', duration: 2824, title: 'Галилео. Выпуск 1012' },
-      { id: '90954124_456244954', duration: 2916, title: 'Галилео. Выпуск 1013' },
-      { id: '90954124_456244958', duration: 2894, title: 'Галилео. Выпуск 1014' },
-      { id: '90954124_456244956', duration: 196, title: 'Галилео. Выпуск 1015' },
-      { id: '90954124_456244941', duration: 2902, title: 'Галилео. Выпуск 1016' },
-      { id: '90954124_456244942', duration: 2848, title: 'Галилео. Выпуск 1017' },
-      { id: '90954124_456244943', duration: 2907, title: 'Галилео. Выпуск 1018' },
-      { id: '90954124_456244944', duration: 2853, title: 'Галилео. Выпуск 1019' },
-      { id: '90954124_456244945', duration: 2840, title: 'Галилео. Выпуск 1020' },
-      { id: '90954124_456244946', duration: 2834, title: 'Галилео. Выпуск 1021' },
-      { id: '90954124_456244947', duration: 2814, title: 'Галилео. Выпуск 1022' },
-      { id: '90954124_456244948', duration: 2876, title: 'Галилео. Выпуск 1023' },
-      { id: '90954124_456244949', duration: 2899, title: 'Галилео. Выпуск 1024' },
-      { id: '90954124_456244931', duration: 2777, title: 'Галилео. Выпуск 1025' },
-      { id: '90954124_456244932', duration: 2776, title: 'Галилео. Выпуск 1026' },
-      { id: '90954124_456244933', duration: 2918, title: 'Галилео. Выпуск 1027' },
-      { id: '90954124_456244934', duration: 2887, title: 'Галилео. Выпуск 1028' },
-      { id: '90954124_456244935', duration: 2787, title: 'Галилео. Выпуск 1029' },
-      { id: '90954124_456244936', duration: 2854, title: 'Галилео. Выпуск 1030' },
-      { id: '90954124_456244937', duration: 2788, title: 'Галилео. Выпуск 1031' },
-      { id: '90954124_456244938', duration: 2741, title: 'Галилео. Выпуск 1032' },
-      { id: '90954124_456244939', duration: 2839, title: 'Галилео. Выпуск 1033' },
-      { id: '90954124_456244940', duration: 2776, title: 'Галилео. Выпуск 1034' },
-      { id: '90954124_456244921', duration: 2814, title: 'Галилео. Выпуск 1035' },
-      { id: '90954124_456244922', duration: 2909, title: 'Галилео. Выпуск 1036' },
-      { id: '90954124_456244923', duration: 2670, title: 'Галилео. Выпуск 1037' },
-      { id: '90954124_456244924', duration: 2843, title: 'Галилео. Выпуск 1038' },
-      { id: '90954124_456244925', duration: 2795, title: 'Галилео. Выпуск 1039' },
-      { id: '90954124_456244926', duration: 2789, title: 'Галилео. Выпуск 1040' },
-      { id: '90954124_456244927', duration: 2769, title: 'Галилео. Выпуск 1041' },
-      { id: '90954124_456244928', duration: 2707, title: 'Галилео. Выпуск 1042' },
-      { id: '90954124_456244929', duration: 2828, title: 'Галилео. Выпуск 1043' },
-      { id: '90954124_456244930', duration: 2798, title: 'Галилео. Выпуск 1044' },
-      { id: '90954124_456244911', duration: 2890, title: 'Галилео. Выпуск 1045' },
-      { id: '90954124_456244912', duration: 2863, title: 'Галилео. Выпуск 1046' },
-      { id: '90954124_456244913', duration: 2745, title: 'Галилео. Выпуск 1047' },
-      { id: '90954124_456244914', duration: 2825, title: 'Галилео. Выпуск 1048' },
-      { id: '90954124_456244915', duration: 2789, title: 'Галилео. Выпуск 1049' },
-      { id: '90954124_456244916', duration: 2761, title: 'Галилео. Выпуск 1050' },
-      { id: '90954124_456244917', duration: 2778, title: 'Галилео. Выпуск 1051' },
-      { id: '90954124_456244918', duration: 2808, title: 'Галилео. Выпуск 1052' },
-      { id: '90954124_456244919', duration: 2801, title: 'Галилео. Выпуск 1053' },
-      { id: '90954124_456244920', duration: 2817, title: 'Галилео. Выпуск 1054' },
-      { id: '90954124_456244901', duration: 2813, title: 'Галилео. Выпуск 1055' },
-      { id: '90954124_456244902', duration: 2785, title: 'Галилео. Выпуск 1056' },
-      { id: '90954124_456244903', duration: 2793, title: 'Галилео. Выпуск 1057' },
-      { id: '90954124_456244904', duration: 2832, title: 'Галилео. Выпуск 1058' },
-      { id: '90954124_456244905', duration: 2743, title: 'Галилео. Выпуск 1059' },
-      { id: '90954124_456244906', duration: 2802, title: 'Галилео. Выпуск 1060' },
-      { id: '90954124_456244907', duration: 2810, title: 'Галилео. Выпуск 1061' },
-      { id: '90954124_456244908', duration: 2705, title: 'Галилео. Выпуск 1062' },
-      { id: '90954124_456244909', duration: 2824, title: 'Галилео. Выпуск 1063' },
-      { id: '90954124_456244910', duration: 2732, title: 'Галилео. Выпуск 1064' },
-      { id: '90954124_456244891', duration: 2795, title: 'Галилео. Выпуск 1065' },
-      { id: '90954124_456244892', duration: 2719, title: 'Галилео. Выпуск 1066' },
-      { id: '90954124_456244893', duration: 2770, title: 'Галилео. Выпуск 1067' },
-      { id: '90954124_456244894', duration: 2775, title: 'Галилео. Выпуск 1068' },
-      { id: '90954124_456244895', duration: 2732, title: 'Галилео. Выпуск 1069' },
-      { id: '90954124_456244896', duration: 2849, title: 'Галилео. Выпуск 1070' },
-      { id: '90954124_456244897', duration: 2780, title: 'Галилео. Выпуск 1071' },
-      { id: '90954124_456244898', duration: 2753, title: 'Галилео. Выпуск 1072' },
-      { id: '90954124_456244899', duration: 2837, title: 'Галилео. Выпуск 1073' },
-      { id: '90954124_456244900', duration: 2763, title: 'Галилео. Выпуск 1074' },
-      { id: '90954124_456244881', duration: 2857, title: 'Галилео. Выпуск 1075' },
-      { id: '90954124_456244882', duration: 2921, title: 'Галилео. Выпуск 1076' },
-      { id: '90954124_456244883', duration: 2894, title: 'Галилео. Выпуск 1077' },
-      { id: '90954124_456244884', duration: 2801, title: 'Галилео. Выпуск 1078' },
-      { id: '90954124_456244885', duration: 2710, title: 'Галилео. Выпуск 1079' },
-      { id: '90954124_456244886', duration: 2811, title: 'Галилео. Выпуск 1080' },
-      { id: '90954124_456244887', duration: 2739, title: 'Галилео. Выпуск 1081' },
-      { id: '90954124_456244888', duration: 2724, title: 'Галилео. Выпуск 1082' },
-      { id: '90954124_456244889', duration: 2724, title: 'Галилео. Выпуск 1083' },
-      { id: '90954124_456244890', duration: 2826, title: 'Галилео. Выпуск 1084' }
+      { id: 'vZf1oXNFFG4', duration: 2596, title: 'Майнкрафт наизнанку: Суперсилы | 13+' },
+      { id: 'vZf1oXNFFG4', duration: '8:57', title: 'Майнкрафт наизнанку. Приключения AleKS`а: Начало | 13+' },
+      { id: 'vZf1oXNFFG4', duration: '9:06', title: 'Майнкрафт наизнанку. Приключения AleKS`а 2: Секретный проход | 13+' },
+      { id: 'lSYlSigNT-k', duration: 5094, title: 'Яндекс.Колонка с Алисой | 18+' },
+      { id: 'WULuYBNSNN8', duration: 623, title: 'Дети-супергерои. 1 сезон | 13+' },
+      { id: '2TMzfMRX7VQ', duration: 722, title: 'Дети-супергерои. 2 сезон | 13+' },
+      { id: 'HnvcJcKkRgI', duration: '9:43', title: 'Дети-супергерои. 3 сезон | 13+' },
+      { id: 'hHLk6fi0BCuE', duration: '13:48', title: 'Фрэгас | 11+' },
+      { id: 'IiyvR7k-oaQ', duration: 732, title: 'Кошки | 13+' },
+      { id: 'MWmcBlp1hdw', duration: 757, title: 'Кошки. Нападение мышей | 13+' },
+      { id: 'fdDof2tYAdA', duration: 732, title: 'Кошки. Битва за роутер | 13+' },
+      { id: 'zNlUjPth92s', duration: "39:40", title: 'Кошки. Фильм | 13+' },
+      { id: 'hxFqD7rFCHY', duration: "11:27", title: 'Кошки. Весенние приключения | 13+' },
+      { id: 'KOrXH4P2lYM', duration: "11:57", title: 'Кошки. Лапа помощи | 13+' },
+      { id: 'qzGM2tzbPZM', duration: "11:41", title: 'Кошки и хозяева | 13+' },
+      { id: 'M39ibSy85iw', duration: "12:09", title: 'Кошки. Ой, милота! | 13+' },
+      { id: 'YuWeWcgdiHU', duration: "11:52", title: 'Кошки. Шерстяные клубки | 13+' },
+      { id: '-s1wllkcJY8', duration: "13:08", title: 'Кошки. Веселые истории | 13+' },
+      { id: 'O0l7Obz5GDM', duration: "13:52", title: 'Кошки. Юбилейный сезон | 13+' },
+      { id: 'PGQz2tRlwbI', duration: '4:00', title: 'Кошки. 11 сезон: МАКСимально круто | 13+', premiere: true, from: '2026-12-06' },
+      { id: 'vvpYz6GNFbw', duration: "1:12:50", title: 'Специальная серия влогов | 13+' },
+      { id: 'yOdZ-eBnk5o', duration: "1:52:47", title: 'Специальная серия влогов. Питер | 13+' },
+      { id: 'TOeAkmS8j2s', duration: "39:04", title: 'НейроМузAleKS | 15+' },
+      { id: 'Gn2-lKghcO8', duration: "41:03", title: 'НейроМузAleKS. Новая волна | 15+' },
+      { id: 'X98laQopxX4', duration: "1:00:24", title: 'Приключения, Дачные приключения, Азбука Ютуберов, МультКлипы | 11+' },
+      { id: '9Pyr5Dfw1B0', duration: '31:57', title: 'Майнкрафт наизнанку | 13+' },
+      { id: 'ruiyqHyhqfM', duration: '31:57', title: 'Майнкрафт наизнанку 2. 1 сезон | 13+' },
+      { id: 'o1Pv19WZNOg', duration: '30:30', title: 'Майнкрафт наизнанку 2. 2 сезон. 1-5 серии | 13+' },
+      { id: 'Y2RQzntJ3rY', duration: '7:24', title: 'Майнкрафт наизнанку 2. 2 сезон. 6 серия | 13+' },
+      { id: 'nLlGqd7IddY', duration: 1246, title: 'Майнкрафт наизнанку: Последний перезапуск | 13+' },
+      { id: 'uBEY2TBJ4xo', duration: 1246, title: 'Майнкрафт наизнанку: Путешествие | 13+' },
+      { id: 'hBYW8uaiCDq0', duration: 1372, title: 'Майнкрафт наизнанку: Город | 13+' },
+      { id: 'rom5GpRXHJo', duration: 1247, title: 'Майнкрафт наизнанку: Новые приключения | 13+' },
     ]
-  }
-];
+  }];
 
 const CHANNELS = RAW_CHANNELS.map(c => ({
-  ...c,
-  schedule: c.schedule.map(i => ({
-    ...i,
-    source: detectSource(i),
-    duration: parseDuration(i.duration)
-  }))
+  ...c, schedule: c.schedule.map(i => ({ ...i, duration: parseDuration(i.duration) }))
 }));
 
-let curChan = 0, ytPlayer = null, ytReady = false, muted = true, curIdx = -1;
-let vkPlayer = null, vkSeekTo = 0, lastSeekAt = 0;
-const SYNC_TOLERANCE = 8;
-const SYNC_INTERVAL_MS = 5000;
-const SEEK_COOLDOWN_MS = 12000;
+let curChan = 0, player = null, playerReady = false, muted = true, curIdx = -1, lastLoadedKey = '';
 
-function withTimeout(pr, ms) {
-  return Promise.race([pr, new Promise(res => setTimeout(() => res(null), ms))]);
-}
-
-function initTicker() {
-  const track = document.getElementById('ticker-track');
-  const firstLink = track?.querySelector('.ticker-link');
-  if (!track || !firstLink) return;
-  const width = firstLink.getBoundingClientRect().width;
-  if (width > 0) {
-    const speedPxPerSec = 55;
-    const duration = Math.max(25, Math.round(width / speedPxPerSec));
-    track.style.setProperty('--ticker-duration', duration + 's');
-  }
+function isValidVideoId(id) {
+  return typeof id === 'string' && /^[a-zA-Z0-9_-]{11}$/.test(id);
 }
 
 function renderList() {
@@ -1337,16 +251,37 @@ function renderList() {
     </button>`).join('');
 }
 
-function getPos(sched) {
+const PREMIERE_DAYS = 7; // сколько дней идут премьерные показы
+
+function premiereRange(item) {
+  if (!item || !item.premiere) return null;
+  const start = new Date((item.from || '') + 'T00:00:00');
+  if (isNaN(start)) return null;
+  const days = item.premiereDays || PREMIERE_DAYS;
+  return { start, end: new Date(start.getTime() + days * 86400000) };
+}
+
+function premActive(item, now) {
+  const r = premiereRange(item);
+  return !!r && now >= r.start && now < r.end;
+}
+function nowTitleHTML(item, now) {
+  return item.title + (premActive(item, now) ? ' <span class="prem-badge">ПРЕМЬЕРА</span>' : '');
+}
+
+function getPos(schedAll) {
+  const now = new Date();
+  const sched = schedAll.filter(x => (!x.from || now >= new Date(x.from + 'T00:00:00')) && isValidVideoId(x.id));
   const total = sched.reduce((a, x) => a + x.duration, 0);
-  let t = Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 1000) % total;
-  if (t < 0) t += total;
+  if (!total) return { idx: 0, start: 0, sched: [] };
+  const exactSec = ((Date.now() - Date.UTC(2026, 0, 1)) / 1000) % total;
+  const t = exactSec < 0 ? exactSec + total : exactSec;
   let acc = 0;
   for (let i = 0; i < sched.length; i++) {
-    if (t < acc + sched[i].duration) return { idx: i, start: t - acc };
+    if (t < acc + sched[i].duration) return { idx: i, start: t - acc, sched };
     acc += sched[i].duration;
   }
-  return { idx: 0, start: 0 };
+  return { idx: 0, start: 0, sched };
 }
 
 function updateUI() {
@@ -1357,76 +292,49 @@ function updateUI() {
   document.getElementById('overlay-title').innerText = `Телеканал «${c.name}»`;
 }
 
-function destroyVkPlayer() {
-  if (!vkPlayer) return;
-  try { if (vkPlayer.destroy) vkPlayer.destroy(); } catch (_) {}
-  vkPlayer = null;
-}
-
-function applyVkMute(p) {
-  try { muted ? p.mute() : p.unmute(); } catch (_) {}
-}
-
-function mountVkIframe(item, startSeconds) {
-  const container = document.getElementById('video-container');
-  if (ytPlayer?.destroy) { ytPlayer.destroy(); ytPlayer = null; }
-  destroyVkPlayer();
-  vkSeekTo = startSeconds || 0;
-  lastSeekAt = Date.now();
-  container.innerHTML = '';
-  const iframe = document.createElement('iframe');
-  iframe.id = 'vk-player';
-  iframe.src = buildVkEmbedUrl(item, muted);
-  iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-  iframe.allowFullscreen = true;
-  container.appendChild(iframe);
-  initVkPlayer(iframe, 0);
-}
-
-function initVkPlayer(iframe, attempt) {
-  if (vkPlayer || !iframe.isConnected) return;
-  if (attempt > 25) return;
-  if (!window.VK || !VK.VideoPlayer) {
-    setTimeout(() => initVkPlayer(iframe, attempt + 1), 2000);
-    return;
-  }
-  let p;
-  try { p = new VK.VideoPlayer(iframe); } catch (_) {
-    setTimeout(() => initVkPlayer(iframe, attempt + 1), 1000);
-    return;
-  }
-  withTimeout(Promise.resolve().then(() => p.getCurrentTime()), 6000).then(t => {
-    if (t == null || vkPlayer || !iframe.isConnected) {
-      if (t == null) setTimeout(() => initVkPlayer(iframe, attempt + 1), 1000);
-      return;
-    }
-    vkPlayer = p;
-    applyVkMute(p);
-    try { p.play().catch(() => {}); } catch (_) {}
-    if (vkSeekTo > 1) {
-      try {
-        p.seek(Math.floor(vkSeekTo)).catch(() => {});
-        lastSeekAt = Date.now();
-      } catch (_) {}
-    }
+function loadLiveItem(item, startSec) {
+  if (!playerReady || !player?.loadVideoById || !item) return;
+  const key = `${curChan}:${item.id}:${item.title}`;
+  if (lastLoadedKey === key) return;
+  lastLoadedKey = key;
+  player.loadVideoById({
+    videoId: item.id,
+    startSeconds: Math.floor(startSec),
+    suggestedQuality: 'hd720'
   });
 }
 
-function mountYouTubePlayer(item, startSeconds) {
-  const container = document.getElementById('video-container');
-  destroyVkPlayer();
-  const sec = Math.floor(startSeconds);
+function switchChan(i) {
+  curChan = i;
+  curIdx = -1;
+  lastLoadedKey = '';
+  renderList();
+  updateUI();
+  tick();
+}
 
-  if (ytPlayer?.loadVideoById) {
-    ytPlayer.loadVideoById({ videoId: item.id, startSeconds: sec });
-    muted ? ytPlayer.mute() : ytPlayer.unMute();
-    return;
-  }
+function initImmediateUI() {
+  renderList();
+  updateUI();
+  tick();
+  setInterval(tick, 1000);
+}
 
-  container.innerHTML = '<div id="player"></div>';
-  if (!ytReady || !window.YT?.Player) return;
+initImmediateUI();
 
-  ytPlayer = new YT.Player('player', {
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+tag.async = true;
+document.head.appendChild(tag);
+
+function onYouTubeIframeAPIReady() {
+  const pos = getPos(CHANNELS[curChan].schedule);
+  const item = pos.sched[pos.idx];
+  if (!item) return;
+  curIdx = pos.idx;
+  lastLoadedKey = `${curChan}:${item.id}:${item.title}`;
+
+  player = new YT.Player('player', {
     videoId: item.id,
     playerVars: {
       autoplay: 1,
@@ -1435,127 +343,49 @@ function mountYouTubePlayer(item, startSeconds) {
       fs: 0,
       rel: 0,
       modestbranding: 1,
-      start: sec
+      playsinline: 1,
+      iv_load_policy: 3,
+      start: Math.floor(pos.start)
     },
     events: {
       onReady: e => {
-        muted ? e.target.mute() : e.target.unMute();
+        playerReady = true;
+        e.target.mute();
         e.target.playVideo();
+        const st = document.getElementById('stream-status');
+        if (st) st.innerText = 'Эфир готов к просмотру';
+      },
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) {
+          const st = document.getElementById('stream-status');
+          if (st) st.innerText = 'Поток синхронизирован';
+        }
+      },
+      onError: () => {
+        const st = document.getElementById('stream-status');
+        if (st) st.innerText = 'Переключение на резервный поток…';
       }
     }
   });
 }
 
-function playScheduleItem(item, startSeconds) {
-  document.getElementById('now-title').innerText = item.title;
-  if (item.source === 'vk') {
-    mountVkIframe(item, startSeconds);
-  } else {
-    mountYouTubePlayer(item, startSeconds);
-  }
-}
-
-function switchChan(i) {
-  curChan = i;
-  curIdx = -1;
-  renderList();
-  updateUI();
-  const pos = getPos(CHANNELS[curChan].schedule);
-  curIdx = pos.idx;
-  playScheduleItem(CHANNELS[curChan].schedule[pos.idx], pos.start);
-}
-
-function correctEphir(actual, expected, seek) {
-  if (typeof actual !== 'number' || isNaN(actual) || actual < 0) return;
-  const drift = actual - expected;
-  if (Math.abs(drift) <= SYNC_TOLERANCE) return;
-  seek(Math.max(0, Math.floor(expected)));
-  lastSeekAt = Date.now();
-}
-
-function syncCheck() {
-  if (document.hidden) return;
-  if (Date.now() - lastSeekAt < SEEK_COOLDOWN_MS) return;
-  const c = CHANNELS[curChan];
-  if (!c) return;
-  const pos = getPos(c.schedule);
-  if (pos.idx !== curIdx) return;
-  const item = c.schedule[pos.idx];
-  const expected = pos.start;
-
-  if (item.source === 'vk') {
-    if (!vkPlayer?.getCurrentTime) return;
-    withTimeout(Promise.resolve().then(() => vkPlayer.getCurrentTime()), 3000).then(t => {
-      if (!vkPlayer || t == null || typeof t !== 'number' || isNaN(t)) return;
-      correctEphir(t, expected, s => {
-        try { vkPlayer.seek(s).catch(() => {}); } catch (_) {}
-      });
-    });
-  } else if (ytPlayer?.getCurrentTime) {
-    const t = ytPlayer.getCurrentTime();
-    if (!isNaN(t) && t > 0) {
-      correctEphir(t, expected, s => { try { ytPlayer.seekTo(s, true); } catch (_) {} });
-    }
-  }
-}
-
-function bootChannel() {
-  const pos = getPos(CHANNELS[curChan].schedule);
-  curIdx = pos.idx;
-  playScheduleItem(CHANNELS[curChan].schedule[pos.idx], pos.start);
-}
-
-var tag = document.createElement('script');
-tag.src = "https://www.youtube.com/iframe_api";
-document.head.appendChild(tag);
-
-function onYouTubeIframeAPIReady() {
-  ytReady = true;
-  renderList();
-  updateUI();
-  const item = CHANNELS[curChan].schedule[curIdx];
-  if (!item || item.source !== 'vk') bootChannel();
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  renderList();
-  updateUI();
-  initTicker();
-  bootChannel();
-  if (!window._tvInterval) window._tvInterval = setInterval(tick, 1000);
-  if (!window._syncInterval) window._syncInterval = setInterval(syncCheck, SYNC_INTERVAL_MS);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) setTimeout(syncCheck, 1500);
-  });
-});
-
-window.addEventListener('resize', initTicker);
-
-function applyMuteState() {
-  document.getElementById('mute-btn').innerText = muted ? '🔇 Звук' : '🔊 Звук';
-  const item = CHANNELS[curChan]?.schedule[curIdx];
-  if (item?.source === 'vk') {
-    if (vkPlayer) applyVkMute(vkPlayer);
-    else {
-      const pos = getPos(CHANNELS[curChan].schedule);
-      mountVkIframe(item, pos.start);
-    }
-  } else if (ytPlayer) {
-    muted ? ytPlayer.mute() : (ytPlayer.unMute(), ytPlayer.setVolume(100));
-  }
-}
-
 function startTV() {
+  if (playerReady && player) {
+    player.unMute();
+    player.setVolume(100);
+    player.playVideo();
+  }
   muted = false;
+  document.getElementById('mute-btn').innerText = '🔊 Звук';
   document.getElementById('unmute-overlay').style.display = 'none';
   document.getElementById('watermark-logo-img').classList.add('visible');
-  applyMuteState();
-  setTimeout(syncCheck, 2000);
 }
 
 function toggleMute() {
+  if (!playerReady || !player) return;
   muted = !muted;
-  applyMuteState();
+  muted ? player.mute() : player.unMute();
+  document.getElementById('mute-btn').innerText = muted ? '🔇 Звук' : '🔊 Звук';
 }
 
 function fmt(s) {
@@ -1571,32 +401,116 @@ function tick() {
 
   const c = CHANNELS[curChan];
   const pos = getPos(c.schedule);
-  const item = c.schedule[pos.idx];
+  const item = pos.sched[pos.idx];
+  if (!item) return;
 
-  let curTime = pos.start;
-  if (item.source !== 'vk' && ytPlayer?.getCurrentTime) {
-    const t = ytPlayer.getCurrentTime();
-    if (!isNaN(t) && t > 0) curTime = t;
-  }
+  const liveTime = pos.start;
 
   if (curIdx !== pos.idx) {
     curIdx = pos.idx;
-    playScheduleItem(item, pos.start);
+    document.getElementById('now-title').innerHTML = nowTitleHTML(item, now);
+    loadLiveItem(item, liveTime);
+  } else if (playerReady && player?.getPlayerState?.() === YT.PlayerState.PLAYING) {
+    const pTime = player.getCurrentTime?.();
+    if (typeof pTime === 'number' && !isNaN(pTime) && Math.abs(pTime - liveTime) > 4) {
+      player.seekTo(Math.floor(liveTime), true);
+    }
   }
 
-  document.getElementById('prog').style.width = Math.min(100, (curTime / item.duration) * 100) + '%';
-  document.getElementById('elapsed').innerText = fmt(curTime);
-  document.getElementById('remain').innerText = 'осталось ' + fmt(item.duration - curTime);
+  const banner = document.getElementById('prem-banner');
+  if (premActive(item, now)) {
+    banner.innerText = '🏆 ПРЕМЬЕРА — «' + item.title.replace(' | 13+', '') + '» уже в эфире!';
+    banner.style.display = 'flex';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  document.getElementById('prog').style.width = Math.min(100, (liveTime / item.duration) * 100) + '%';
+  document.getElementById('elapsed').innerText = fmt(liveTime);
+  document.getElementById('remain').innerText = 'осталось ' + fmt(item.duration - liveTime);
 
   let html = '';
+  const live = pos.sched;
+  let offsetSec = item.duration - liveTime;
   for (let i = 1; i <= 3; i++) {
-    const nextItem = c.schedule[(pos.idx + i) % c.schedule.length];
-    let calc = (i === 1 ? item.duration - curTime : c.schedule[(pos.idx + i - 1) % c.schedule.length].duration);
-    const targetDate = new Date(Date.now() + calc * 1000);
-    html += `<div class="next-item"><span>${nextItem.title}</span><span class="when">~${String(targetDate.getHours()).padStart(2,'0')}:${String(targetDate.getMinutes()).padStart(2,'0')}</span></div>`;
+    const nextItem = live[(pos.idx + i) % live.length];
+    const targetDate = new Date(Date.now() + offsetSec * 1000);
+    const nb = premActive(nextItem, now) ? ' <span class="prem-badge">ПРЕМЬЕРА</span>' : '';
+    html += `<div class="next-item"><span>${nextItem.title}${nb}</span><span class="when">~${String(targetDate.getHours()).padStart(2,'0')}:${String(targetDate.getMinutes()).padStart(2,'0')}</span></div>`;
+    offsetSec += nextItem.duration;
   }
   document.getElementById('next-list').innerHTML = html;
 }
+</script>
+
+<script>
+(function () {
+  const pill = document.getElementById('cats11-pill');
+  const track = document.getElementById('cats11-track');
+  if (!pill || !track) return;
+
+  const PREMIERE_DAYS_TICKER = 7;
+  const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+
+  function fmtDate(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+  function fmtRange(start, end) {
+    const last = new Date(end.getTime() - 86400000); // последний день показов
+    return start.getMonth() === last.getMonth()
+      ? start.getDate() + '–' + last.getDate() + ' ' + MONTHS[start.getMonth()]
+      : fmtDate(start) + ' – ' + fmtDate(last);
+  }
+
+  const premieres = [];
+  CHANNELS.forEach(c => c.schedule.forEach(item => {
+    const from = new Date((item.from || '') + 'T00:00:00');
+    if (!item.premiere || isNaN(from)) return;
+    const days = item.premiereDays || PREMIERE_DAYS_TICKER;
+    const end = new Date(from.getTime() + days * 86400000);
+    premieres.push({ start: from, end, item });
+  }));
+  premieres.sort((a, b) => a.start - b.start);
+
+  function buildLoopText(msg) {
+    const sep = '   ✦   ';
+    const unit = msg + sep;
+    const minLen = 220;
+    let out = unit;
+    while (out.length < minLen) out += unit;
+    return out + out;
+  }
+
+  function cleanName(item) { return item.title.replace(/\s*\|.*$/, ''); }
+
+  let lastKey = null;
+  function renderPromo() {
+    const now = new Date();
+    const active = premieres.find(r => now >= r.start && now < r.end);
+    const future = premieres.find(r => r.start > now);
+
+    let key, pillText, msg;
+    if (active) {
+      key = 'act:' + active.item.title;
+      pillText = 'ПРЕМЬЕРА';
+      msg = 'Премьера «' + cleanName(active.item) + '»! Премьерные показы идут до ' + fmtRange(active.start, active.end) + ', а премьера остаётся в эфире навсегда';
+    } else if (future) {
+      key = 'soon:' + future.item.title;
+      pillText = 'СКОРО ПРЕМЬЕРА';
+      msg = 'Скоро премьера «' + cleanName(future.item) + '»! Старт ' + fmtDate(future.start) + ', премьерные показы ' + fmtRange(future.start, future.end);
+    } else {
+      key = 'air';
+      pillText = 'В ЭФИРЕ';
+      msg = 'Смотрите новинки канала в постоянном расписании!';
+    }
+
+    if (key === lastKey) return;
+    lastKey = key;
+    pill.textContent = pillText;
+    track.textContent = buildLoopText(msg);
+  }
+
+  renderPromo();
+  setInterval(renderPromo, 30000);
+})();
 </script>
 </body>
 </html>
