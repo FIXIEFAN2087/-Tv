@@ -1455,17 +1455,1522 @@ const SHOWS = [
     blocks: 20,
     description: 'Добрый мультсериал о повседневной жизни и весёлых приключениях любознательных котят — Коржика, Компота и Карамельки — которые с помощью фантазии и родительских советов решают любые бытовые задачи.'
   },
-   {
+  {
     title: 'Ми-ми-мишки',
     blocks: 20,
     description: 'Добрый медвежонок Кеша, рассудительный Белая Тучка, непоседливая Лисичка и цыплёнок Цыпа живут в лесу, изобретают, попадают в весёлые приключения и учатся дружбе и взаимовыручке.'
   },
-   {
+  {
     title: 'Аркадий Паровозов спешит на помощь',
     blocks: 38,
     description: 'Мультсериал о непоседах Саше и Маше, которые попадают в опасные ситуации, а супергерой Аркадий Паровозов прилетает с Луны, спасает их и учит правилам безопасности.'
   },
 ];
+
+// Вечерняя передача «Спокойной ночи, малыши!» (1 выпуск в день в 20:55 после окончания текущей серии)
+// Замените id и duration на нужные выпуски из YouTube при необходимости
+const GOODNIGHT_SHOW = {
+  title: 'Спокойной ночи, малыши!',
+  description: 'Вечерняя детская передача перед сном с любимыми героями — Хрюшей, Степашкой, Филей и Каркушей.',
+  episodes: [
+      { id: '67VGNfxaSK0', duration: 907, title: 'Спокойной ночи, малыши! Не говооите Каркуше' },
+      { id: 'KwvLDpVI3Oo', duration: 661, title: 'Спокойной ночи, малыши! Каркуша-победительница' },
+      { id: 'UArrZS-2ao4', duration: 679, title: 'Спокойной ночи, малыши! Гений' },
+      { id: 'HtdtJ8fXd7s', duration: 651, title: 'Спокойной ночи, малыши! Копуша и Тугодум' },
+      { id: 'gi2QZVTayCc', duration: 650, title: 'Спокойной ночи, малыши! Бабушка Хрюши' },
+      { id: 'Y5WgZhvpr58', duration: 587, title: 'Спокойной ночи, малыши! Поиграем в прятки' },
+      { id: 'D7UcRB5OGL4', duration: 677, title: 'Спокойной ночи, малыши! Непредвиденные обстоятельства' },
+      { id: 'rvfA7pPvz38', duration: 620, title: 'Спокойной ночи, малыши! Корова для Мура' },
+      { id: '3nw4vFr80KA', duration: 629, title: 'Спокойной ночи, малыши! Расширение бизнеса' },
+      { id: 'Ra5JZFdCKCU', duration: 705, title: 'Спокойной ночи, малыши! Безопасность' },
+      { id: 'LYV_-U4jlI4', duration: 620, title: 'Спокойной ночи, малыши! Контроль накоплений' },
+      { id: 'sT5PMGrrlvg', duration: 546, title: 'Спокойной ночи, малыши! Пенсии' },
+      { id: 'Uq2MfK0ej3A', duration: 700, title: 'Спокойной ночи, малыши! Как устроен банк' },
+      { id: 'Wgtgn4cXyQU', duration: 633, title: 'Спокойной ночи, малыши! Вторая жизнь старых вещей' },
+      { id: 'ISjTNkkZ2NA', duration: 679, title: 'Спокойной ночи, малыши! Мошенники на маркетплейсах' },
+      { id: 'iRNsUgMupps', duration: 571, title: 'Спокойной ночи, малыши! Лучший друг для Хрюши' },
+      { id: 'VNSq8FhkwAQ', duration: 585, title: 'Спокойной ночи, малыши! Ветреная Каркуша' },
+      { id: 'IMiP0HZFBPM', duration: 647, title: 'Спокойной ночи, малыши! Кораблик гусь' },
+      { id: 'aQOrqfoKDuk', duration: 561, title: 'Спокойной ночи, малыши! Интересные родственники' },
+      { id: 'qoDKHulo-FU', duration: 728, title: 'Спокойной ночи, малыши! Каркуша-яга' },
+      { id: '7smly4zQBzg', duration: 610, title: 'Спокойной ночи, малыши! Ушастый родственник' },
+      { id: 'BWQLwGEx0DM', duration: 589, title: 'Спокойной ночи, малыши! Друзья-соперники' },
+      { id: 'tOZ4ccTLJxI', duration: 556, title: 'Спокойной ночи, малыши! Про куклу и машинку' },
+      { id: 'qOCFcjSUm4M', duration: 858, title: 'Спокойной ночи, малыши! За кем гонялся Хрюша' },
+      { id: 'c_SynLy6h2Q', duration: 843, title: 'Спокойной ночи, малыши! 9 мая' },
+      { id: 'h1PWihDxZ8o', duration: 1065, title: 'Спокойной ночи, малыши! Стихи Победы' },
+      { id: 'kRlgNWlSi_Q', duration: 912, title: 'Спокойной ночи, малыши! Георгиевская лента' },
+      { id: 'Gu-r-7M7V7E', duration: 854, title: 'Спокойной ночи, малыши! Стихи Победы' },
+      { id: 'AgswerSo3DA', duration: 855, title: 'Спокойной ночи, малыши! Жук-носорог' },
+      { id: 'PXy9DbHGtMs', duration: 847, title: 'Спокойной ночи, малыши! Четвероногие герои' },
+      { id: 'DGSZ3rcalPw', duration: 803, title: 'Спокойной ночи, малыши! Дружные парочки' },
+      { id: 'w2nddzH4Q0g', duration: 874, title: 'Спокойной ночи, малыши! Паразиты и сорняки' },
+      { id: 'Yte1IPyHPZs', duration: 814, title: 'Спокойной ночи, малыши! Выставка чудес' },
+      { id: 'WB2ZY172GE4', duration: 822, title: 'Спокойной ночи, малыши! Чемпионы просто так' },
+      { id: 'VmdhVys8uC4', duration: 849, title: 'Спокойной ночи, малыши! Царь-птица' },
+      { id: 'iZZrMGlGbG0', duration: 759, title: 'Спокойной ночи, малыши! Сигнал' },
+      { id: 'TrvEzCczr6s', duration: 817, title: 'Спокойной ночи, малыши! Чужие ошибки' },
+      { id: 'B9fXR9Nta3c', duration: 843, title: 'Спокойной ночи, малыши! Уроки оптимизма' },
+      { id: 'duIILTcG3HQ', duration: 854, title: 'Спокойной ночи, малыши! Птичьи таланты' },
+      { id: 'n0vr1CMcblA', duration: 825, title: 'Спокойной ночи, малыши! Победитель чемпиона' },
+      { id: 'ckpm0jwDedI', duration: 867, title: 'Спокойной ночи, малыши! Уколы от насморка' },
+      { id: 'Y2XnuYmWQ90', duration: 847, title: 'Спокойной ночи, малыши! Народное творчество' },
+      { id: '0BPDsWsxFr8', duration: 739, title: 'Спокойной ночи, малыши! Искусственный интеллект' },
+      { id: 'HNYfT-2VR-8', duration: 701, title: 'Спокойной ночи, малыши! Банковская карта' },
+      { id: '5aMjx_mAuqs', duration: 681, title: 'Спокойной ночи, малыши! Страхование имущества' },
+      { id: 'oUWFqo3sz6w', duration: 643, title: 'Спокойной ночи, малыши! Как ставить цели' },
+      { id: 'eYcB64rIFsI', duration: 656, title: 'Спокойной ночи, малыши! Сортировка мусора' },
+      { id: 'TVw2P1xSUzg', duration: 650, title: 'Спокойной ночи, малыши! Креативность' },
+      { id: '0B5LK5co4OU', duration: 690, title: 'Спокойной ночи, малыши! Космические профессии' },
+      { id: 'pyIrR0I8Z4c', duration: 670, title: 'Спокойной ночи, малыши! Украденный телефон' },
+      { id: '_XoBzcdgor8', duration: 804, title: 'Спокойной ночи, малыши! Печь - царица избы' },
+      { id: 'bzzMYsxgXPs', duration: 776, title: 'Спокойной ночи, малыши! Проигрыш  победа' },
+      { id: '8zWByDIIT44', duration: 833, title: 'Спокойной ночи, малыши! Ну и похвалил' },
+      { id: 'CFx8nA8Ttac', duration: 879, title: 'Спокойной ночи, малыши! История для конкурса' },
+      { id: 'nNTxxJgfNCk', duration: 799, title: 'Спокойной ночи, малыши! Один за всех' },
+      { id: '2e9HASKxOmI', duration: 766, title: 'Спокойной ночи, малыши! Хрюшины ошибки' },
+      { id: 'VTBBb8-IyJU', duration: 793, title: 'Спокойной ночи, малыши! Пустышка' },
+      { id: 'S_Y1NZ8Aouw', duration: 799, title: 'Спокойной ночи, малыши! Поиграй и отдай' },
+      { id: '7G8J4HTDSVE', duration: 828, title: 'Спокойной ночи, малыши! А дружба останется' },
+      { id: 'whgsYp0eTZU', duration: 875, title: 'Спокойной ночи, малыши! Лесовички' },
+      { id: 'zhEHsOXDKHk', duration: 923, title: 'Спокойной ночи, малыши! Про весну и поэтов' },
+      { id: 'tE8zZ13FHIA', duration: 798, title: 'Спокойной ночи, малыши! Семечко' },
+      { id: 'yVcy4cazRck', duration: 839, title: 'Спокойной ночи, малыши! Болельщик для всех' },
+      { id: 'rkxVCm5jvUo', duration: 826, title: 'Спокойной ночи, малыши! Сказка про Котоваську' },
+      { id: 'dKX8sTuy1Jk', duration: 786, title: 'Спокойной ночи, малыши! Игре время' },
+      { id: 'NaM4fr7RuBE', duration: 846, title: 'Спокойной ночи, малыши! Загадки из зоопарка' },
+      { id: 'ivZRN66BF6o', duration: 777, title: 'Спокойной ночи, малыши! Машинально' },
+      { id: 'VhnpBYLq8dw', duration: 801, title: 'Спокойной ночи, малыши! Готовимся к 8 марта' },
+      { id: 'GYhQwmcwc7Q', duration: 844, title: 'Спокойной ночи, малыши! Перед соревнованием' },
+      { id: 'iKPJr8IDhek', duration: 797, title: 'Спокойной ночи, малыши! Грозный Степашка' },
+      { id: 'v8v6s7N8rJo', duration: 848, title: 'Спокойной ночи, малыши! Капитан Мур' },
+      { id: 'hOb7bi3TMRI', duration: 779, title: 'Спокойной ночи, малыши! Подрисовал' },
+      { id: '1wQJ_LEK8bI', duration: 770, title: 'Спокойной ночи, малыши! Загадки профессии' },
+      { id: '4PrCPORwsAs', duration: 760, title: 'Спокойной ночи, малыши! Билет на одно лицо' },
+      { id: 'H2H7xWfwvZA', duration: 812, title: 'Спокойной ночи, малыши! Два грузовика' },
+      { id: '8rTI9oCbOLk', duration: 788, title: 'Спокойной ночи, малыши! С днем рождения, дядя Дима!' },
+      { id: 'k0_86LRVrOs', duration: 840, title: 'Спокойной ночи, малыши! Начальник станции' },
+      { id: 'Kbr1FA6OmmY', duration: 815, title: 'Спокойной ночи, малыши! Зелёные уши' },
+      { id: 'I8Y8Nq9cfMQ', duration: 649, title: 'Спокойной ночи, малыши! Переутомился' },
+      { id: 'nRUwnPYDtb4', duration: 646, title: 'Спокойной ночи, малыши! Эмблема' },
+      { id: '6xwfJG0zQOg', duration: 633, title: 'Спокойной ночи, малыши! В сказках все в порядке' },
+      { id: '1uHiFpKI8Kw', duration: 587, title: 'Спокойной ночи, малыши! Каркуша загрустила' },
+      { id: 'aLZLSqfBKkE', duration: 634, title: 'Спокойной ночи, малыши! О - трудная буква' },
+      { id: 'FCoskE_S-9A', duration: 706, title: 'Спокойной ночи, малыши! Лесные загадки' },
+      { id: 'NCuKfLtWXlo', duration: 646, title: 'Спокойной ночи, малыши! Лыжная палка' },
+      { id: 'MZVApIjf7nw', duration: 698, title: 'Спокойной ночи, малыши! Это вам не леденцы' },
+      { id: 'yaitxex6Ye8', duration: 639, title: 'Спокойной ночи, малыши! Недоверчивая Каркуша' },
+      { id: 's1qC6pXI6hw', duration: 757, title: 'Спокойной ночи, малыши! Взгляд художника' },
+      { id: 'CggCuYjDJPE', duration: 667, title: 'Спокойной ночи, малыши! Звуки стройки' },
+      { id: 'Q1MiUcM7b6w', duration: 588, title: 'Спокойной ночи, малыши! О чем рассказал снег' },
+      { id: 'nYiJ5XBHnE0', duration: 636, title: 'Спокойной ночи, малыши! Пеняй на себя' },
+      { id: 'wN0qAx-qC5M', duration: 614, title: 'Спокойной ночи, малыши! Кря-кря-кря' },
+      { id: 'BMgaRIxxc6Q', duration: 614, title: 'Спокойной ночи, малыши! Шарфик и морковка' },
+      { id: 'mJUU7LlKDMk', duration: 616, title: 'Спокойной ночи, малыши! Морозоустойчивый Мур' },
+      { id: '3RlBdfd73M0', duration: 628, title: 'Спокойной ночи, малыши! Необычные сюрпризы' },
+      { id: 'R7HP5WHWFMA', duration: 668, title: 'Спокойной ночи, малыши! Квартирный вопрос' },
+      { id: '1XahuhgAoyU', duration: 739, title: 'Спокойной ночи, малыши! Зимний пейзаж' },
+      { id: '4hC68fKORYg', duration: 732, title: 'Спокойной ночи, малыши! Волшебная сила искусства' },
+      { id: '9f6ENe6uVj4', duration: 626, title: 'Спокойной ночи, малыши! Деньги и стоимость' },
+      { id: 'atNdtMzxpKc', duration: 688, title: 'Спокойной ночи, малыши! Бюджет - расходы' },
+      { id: 'A7J3JksYass', duration: 640, title: 'Спокойной ночи, малыши! Больничный лист' },
+      { id: 'Qrk7UQh1800', duration: 662, title: 'Спокойной ночи, малыши! Бюджет' },
+      { id: 'wU-QYjjr3JI', duration: 681, title: 'Спокойной ночи, малыши! Звонок мошенника' },
+      { id: '4L8Mm_3fs-o', duration: 724, title: 'Спокойной ночи, малыши! Сдача' },
+      { id: 'MxGLDEL-Uu0', duration: 616, title: 'Спокойной ночи, малыши! Предприниматель' },
+      { id: 'Yxj5EtHLWB8', duration: 661, title: 'Спокойной ночи, малыши! Коммуникативные навыки' },
+      { id: '5OXKuyrF4sE', duration: 523, title: 'Спокойной ночи, малыши! Подушка безопасности' },
+      { id: 'kM4eJkRA19s', duration: 568, title: 'Спокойной ночи, малыши! Искусственный интеллект' },
+      { id: 'yiWwpHXEDg0', duration: 609, title: 'Спокойной ночи, малыши! Цель для накоплений' },
+      { id: 'a0iMqnIiAGk', duration: 698, title: 'Спокойной ночи, малыши! Подарки Деду Морозу' },
+      { id: '2bDMR82Q4FI', duration: 663, title: 'Спокойной ночи, малыши! Три ёлочки' },
+      { id: '6Nb6SEuy4as', duration: 726, title: 'Спокойной ночи, малыши! Веселые шарики' },
+      { id: '66oNGuyyoUQ', duration: 937, title: 'Спокойной ночи, малыши! Новогоднее угощение' },
+      { id: 'GlY2wpoj4kw', duration: 798, title: 'Спокойной ночи, малыши! День ососбенный' },
+      { id: 'D7sW4j5TAkQ', duration: 715, title: 'Спокойной ночи, малыши! Снежная шуба' },
+      { id: 'b5Ofd7gKi9U', duration: 630, title: 'Спокойной ночи, малыши! Кто только не идёт' },
+      { id: 'WIpQl1jh8Nk', duration: 728, title: 'Спокойной ночи, малыши! Сказочный гость' },
+      { id: '6r005TJe6Io', duration: 708, title: 'Спокойной ночи, малыши! Муху жалко' },
+      { id: 'b7EugqHpoxk', duration: 670, title: 'Спокойной ночи, малыши! Снегокат сломался' },
+      { id: 'cDn0wCBq5qs', duration: 593, title: 'Спокойной ночи, малыши! Ну, я ему покажу' },
+      { id: 'Mw9Snf5yJuY', duration: 686, title: 'Спокойной ночи, малыши! Я бы этого не говорил' },
+      { id: 'g5ZiQJTcNWQ', duration: 621, title: 'Спокойной ночи, малыши! Лёд' },
+      { id: '4j5TpsBviuU', duration: 704, title: 'Спокойной ночи, малыши! Загадки про транспорт' },
+      { id: 'aXDdo11aGrY', duration: 523, title: 'Спокойной ночи, малыши! Пение птиц' },
+      { id: 'YSHKSYqHpvA', duration: 683, title: 'Спокойной ночи, малыши! Неправильная загадка' },
+      { id: 'pLstIHveT4c', duration: 186, title: 'Спокойной ночи, малыши! Песня Спокушки' },
+      { id: '3Fk-eOFYekg', duration: 926, title: 'Спокойной ночи, малыши! Кто съел пирожное' },
+      { id: 'H0m1CZ5vNiA', duration: 542, title: 'Спокойной ночи, малыши! Вредная привычка' },
+      { id: 'ACcCHeL4POI', duration: 656, title: 'Спокойной ночи, малыши! Напоминалки' },
+      { id: 'RnxmQrG12zY', duration: 662, title: 'Спокойной ночи, малыши! В гостях Марина Кравец' },
+      { id: 'znQcuUnDj5M', duration: 582, title: 'Спокойной ночи, малыши! Ловкие медведи' },
+      { id: 'GIvs8RiV88M', duration: 596, title: 'Спокойной ночи, малыши! Итоги года' },
+      { id: 'u4gC_EYtRpo', duration: 679, title: 'Спокойной ночи, малыши! Приключения Хрюшетино' },
+      { id: 'Lh6FFKDkbT4', duration: 461, title: 'Спокойной ночи, малыши! Приглашаю на компрмисс' },
+      { id: 'Bh2g5gsFkIo', duration: 559, title: 'Спокойной ночи, малыши! Куда пропала память' },
+      { id: 'Krn6x4F-k3Q', duration: 492, title: 'Спокойной ночи, малыши! Друг телефон' },
+      { id: 'Ii_rAjfnFVM', duration: 602, title: 'Спокойной ночи, малыши! Ходячая пальма' },
+      { id: 'pPPO1esoBf8', duration: 606, title: 'Спокойной ночи, малыши! Каркуша в тренде' },
+      { id: 'snVv6ZPYTAk', duration: 551, title: 'Спокойной ночи, малыши! Отвлечь внимание' },
+      { id: 'QK3PlGwxN3g', duration: 595, title: 'Спокойной ночи, малыши! Попутного ветра' },
+      { id: 'e4og3PCuU_s', duration: 576, title: 'Спокойной ночи, малыши! Каркуша премудрая' },
+      { id: 'cSE2KRrk6zE', duration: 421, title: 'Спокойной ночи, малыши! Осень - пришла или наступила' },
+      { id: 'bux4PTHWUuk', duration: 640, title: 'Спокойной ночи, малыши! Золотая Каркуша' },
+      { id: 'ZymdcAZmSeE', duration: 154, title: 'Спокойной ночи, малыши! Караоке «Новогодняя»' },
+      { id: 'Fzw_SsVJh0o', duration: 187, title: 'Спокойной ночи, малыши! Караоке «Спокушки»' },
+      { id: 'VDKFdUrW1Js', duration: 637, title: 'Спокойной ночи, малыши! Обмен' },
+      { id: 'rmzto3TYQGU', duration: 641, title: 'Спокойной ночи, малыши! Банковская карта' },
+      { id: 'IAFXoJ9fYaI', duration: 583, title: 'Спокойной ночи, малыши! Викторина - бюджет' },
+      { id: 'xnmTWbEqFHQ', duration: 659, title: 'Спокойной ночи, малыши! Что приносит доход?' },
+      { id: '7cPDXNGWYjs', duration: 649, title: 'Спокойной ночи, малыши! Викторина финбезопасность' },
+      { id: 'lI0qf9RfYbg', duration: 187, title: 'Спокойной ночи, малыши! Песня Спокушки' },
+      { id: 'N2exYgd9iBU', duration: 570, title: 'Спокойной ночи, малыши! Обмен монет' },
+      { id: 'Gdlaserq0cE', duration: 621, title: 'Спокойной ночи, малыши! Готовим Хрюшу к школе' },
+      { id: 'K-WaLaxmh7Y', duration: 673, title: 'Спокойной ночи, малыши! Ловись, рыбка' },
+      { id: 'T1njTsgIceA', duration: 662, title: 'Спокойной ночи, малыши! Позавидовал' },
+      { id: 'kWVjrRQxL_w', duration: 159, title: 'Спокойной ночи, малыши! Новогодняя песня' },
+      { id: '-eFdCjh7sQs', duration: 152, title: 'Спокойной ночи, малыши! Волшебники двора - Песня Новогодняя' },
+      { id: 'LgDZ-BTbUsE', duration: 222, title: 'Спокойной ночи, малыши! Песня Спокушки' },
+      { id: 'IzXkFPxPhb0', duration: 722, title: 'Спокойной ночи, малыши! Почти детективная история' },
+      { id: 'wahCr-0WVhs', duration: 714, title: 'Спокойной ночи, малыши! Кто любит сказки' },
+      { id: 'JT6D55B4N-o', duration: 972, title: 'Спокойной ночи, малыши! В гостях Тина Канделаки' },
+      { id: 'RBncTsfYBPg', duration: 676, title: 'Спокойной ночи, малыши! В гостях Рузиль' },
+      { id: 'DAvUPCN7vVg', duration: 639, title: 'Спокойной ночи, малыши! Запоминалка' },
+      { id: 'PbY3RrtVl_o', duration: 636, title: 'Спокойной ночи, малыши! Дело в шляпе' },
+      { id: '74Le_aY9w5w', duration: 754, title: 'Спокойной ночи, малыши! Коллеги' },
+      { id: 'gLvWvxIiYJw', duration: 701, title: 'Спокойной ночи, малыши! Интервью' },
+      { id: 'zH5SQb_BzjQ', duration: 680, title: 'Спокойной ночи, малыши! Сюрприз для Фили' },
+      { id: 'nT8O-ZTJcOY', duration: 615, title: 'Спокойной ночи, малыши! Дипфейк' },
+      { id: 'w8A6bDp4Yc8', duration: 528, title: 'Спокойной ночи, малыши! Штраф и пени' },
+      { id: 'HAG18vzhAt8', duration: 594, title: 'Спокойной ночи, малыши! Викторина - Банкомат' },
+      { id: 'tUSkupJiK0w', duration: 649, title: 'Спокойной ночи, малыши! Викторина' },
+      { id: 'fFWEGrMfpb0', duration: 605, title: 'Спокойной ночи, малыши! Франшиза' },
+      { id: 'W8h8sBaBfYk', duration: 625, title: 'Спокойной ночи, малыши! Рубль' },
+      { id: '5qO0AFugbcs', duration: 644, title: 'Спокойной ночи, малыши! Биометрия' },
+      { id: 'oQtdKCY242w', duration: 518, title: 'Спокойной ночи, малыши! Подушка безопасности' },
+      { id: 'Td90xAbJemk', duration: 601, title: 'Спокойной ночи, малыши! День Айтишника' },
+      { id: 'Z8pwe0VDxoQ', duration: 659, title: 'Спокойной ночи, малыши! Гость программы' },
+      { id: 'Qf4XXm0bSaA', duration: 718, title: 'Спокойной ночи, малыши! В гостях Виктория Исакова' },
+      { id: 'rWidnAEv3ik', duration: 733, title: 'Спокойной ночи, малыши! Просто Дядя Юра' },
+      { id: 'dvjsUPLLWC8', duration: 840, title: 'Спокойной ночи, малыши! В гостях Камила' },
+      { id: 'Nvqi4Kj_e8c', duration: 697, title: 'Спокойной ночи, малыши! Взрослым тоже разрешается' },
+      { id: 'teITaeAE5Pc', duration: 739, title: 'Спокойной ночи, малыши! Досуг с тётей Линой' },
+      { id: 'Mhtjc4ytZfo', duration: 744, title: 'Спокойной ночи, малыши! Гость Агата' },
+      { id: 'DHUMDKzlKEc', duration: 732, title: 'Спокойной ночи, малыши! Сказочный вечер с тётей Таней' },
+      { id: '89V7ZK6nizo', duration: 866, title: 'Спокойной ночи, малыши! 60 лет Спокойной ночи, малыши!' },
+      { id: 'rKJPxGvX758', duration: 790, title: 'Спокойной ночи, малыши! Не про жадность' },
+      { id: 'XjtCBov_3Eo', duration: 769, title: 'Спокойной ночи, малыши! Вреднее Бабы Яги' },
+      { id: 'Jp84089J9M8', duration: 853, title: 'Спокойной ночи, малыши! Любимый уголок природы' },
+      { id: 'DlQ7qLzNNPw', duration: 920, title: 'Спокойной ночи, малыши! Мудрая бабушка' },
+      { id: 'T1ORzuyq_vU', duration: 851, title: 'Спокойной ночи, малыши! Волшебная морковка' },
+      { id: '3ZDPjnFrt5s', duration: 554, title: 'Спокойной ночи, малыши! Викторина "Государство"' },
+      { id: 'OJG-vZxt14U', duration: 537, title: 'Спокойной ночи, малыши! Денежный долг' },
+      { id: 'rOUvs76dLEw', duration: 526, title: 'Спокойной ночи, малыши! Государственные выплаты' },
+      { id: 'FDr2dTdFujw', duration: 570, title: 'Спокойной ночи, малыши! Предприниматель' },
+      { id: '0KLVPUC7WqE', duration: 586, title: 'Спокойной ночи, малыши! Льготы' },
+      { id: 'jQKX_GMExPE', duration: 588, title: 'Спокойной ночи, малыши! Фишинг' },
+      { id: 'Lfaz8yuh8o4', duration: 606, title: 'Спокойной ночи, малыши! Семейный бюджет' },
+      { id: 'YSUigl4iZ_E', duration: 614, title: 'Спокойной ночи, малыши! Навыки - Викторина' },
+      { id: 'srz6_r1tBoQ', duration: 807, title: 'Спокойной ночи, малыши! Кто живет в дупле?' },
+      { id: 'Oat6E9OGw7U', duration: 959, title: 'Спокойной ночи, малыши! Пирожные исчезли' },
+      { id: 'gDBTwHYo4oc', duration: 979, title: 'Спокойной ночи, малыши! Нет слов' },
+      { id: '8J6iSHAVl9g', duration: 801, title: 'Спокойной ночи, малыши! Малыши' },
+      { id: 'ESM-IlnKIbI', duration: 885, title: 'Спокойной ночи, малыши! Водоворот' },
+      { id: 'tVWnlAQVxik', duration: 858, title: 'Спокойной ночи, малыши! Письмо из пустыни' },
+      { id: 'NAFnH5C_hq8', duration: 731, title: 'Спокойной ночи, малыши! Этого не может быть' },
+      { id: 'rmWxoLB4-fU', duration: 743, title: 'Спокойной ночи, малыши! Хрюша и солнце' },
+      { id: 'PegWKmkY5fI', duration: 863, title: 'Спокойной ночи, малыши! Фотообманщик' },
+      { id: 'yjs5R47NeUo', duration: 744, title: 'Спокойной ночи, малыши! Мульткроссворд' },
+      { id: 'kUIIzGmUE0Y', duration: 567, title: 'Спокойной ночи, малыши! Цифровой этикет' },
+      { id: 'yQS46BpU1BA', duration: 646, title: 'Спокойной ночи, малыши! Конкуренция' },
+      { id: 'RKbC5GuOhOQ', duration: 581, title: 'Спокойной ночи, малыши! Налоги' },
+      { id: 'Cs5Ng3s5C2M', duration: 739, title: 'Спокойной ночи, малыши! Куст смородины' },
+      { id: 'UyssxT-9fCw', duration: 798, title: 'Спокойной ночи, малыши! Жабы не лягушки' },
+      { id: 'Jksq8pe2mCQ', duration: 863, title: 'Спокойной ночи, малыши! Сбежавший телефон' },
+      { id: 'rs886JGX8eY', duration: 771, title: 'Спокойной ночи, малыши! Сгустил краски' },
+      { id: 'neTcYZQxEaw', duration: 867, title: 'Спокойной ночи, малыши! Угадай богатыря' },
+      { id: 'zL1gZeqY0pE', duration: 760, title: 'Спокойной ночи, малыши! Мяч и пирог' },
+      { id: 'qalHP45A4D8', duration: 966, title: 'Спокойной ночи, малыши! Оба правы' },
+      { id: '1m6EBm8592w', duration: 912, title: 'Спокойной ночи, малыши! Вороний глаз' },
+      { id: 'yxK6JWaZtLU', duration: 822, title: 'Спокойной ночи, малыши! Друг пришел на помощь' },
+      { id: 's7_KwMmh8oI', duration: 792, title: 'Спокойной ночи, малыши! Цветы и бабочки' },
+      { id: 'dGO2vJn0yyI', duration: 695, title: 'Спокойной ночи, малыши! Трудные буквы' },
+      { id: 'YG4ijl3gsWA', duration: 830, title: 'Спокойной ночи, малыши! Мишуткин сон' },
+      { id: '4gxIvsDQNXw', duration: 722, title: 'Спокойной ночи, малыши! Кто самый смелый' },
+      { id: 'mf8d2r-S8aE', duration: 736, title: 'Спокойной ночи, малыши! Вредные секреты' },
+      { id: '6lW3mZllIsY', duration: 794, title: 'Спокойной ночи, малыши! Лучший из лучших' },
+      { id: '2d5Pv6_VKqI', duration: 738, title: 'Спокойной ночи, малыши! Получилось' },
+      { id: 'uOv_fnzJkl8', duration: 912, title: 'Спокойной ночи, малыши! Разбудить темперамент' },
+      { id: 'fmUDRacOSVc', duration: 671, title: 'Спокойной ночи, малыши! Проверяем накопления' },
+      { id: 'r45uNkmPw80', duration: 634, title: 'Спокойной ночи, малыши! Страхование - Викторина' },
+      { id: 'kCj4Xs3eH9k', duration: 657, title: 'Спокойной ночи, малыши! Страхование авто' },
+      { id: 'fntlTnRtxQ0', duration: 663, title: 'Спокойной ночи, малыши! Цифровая гигиена' },
+      { id: '9s76MjTBUq4', duration: 635, title: 'Спокойной ночи, малыши! Экоидеи для магазина' },
+      { id: 'nhLbEiqtQSE', duration: 655, title: 'Спокойной ночи, малыши! Ради спора' },
+      { id: 'qNkEOgL6-Ws', duration: 675, title: 'Спокойной ночи, малыши! Обжегся' },
+      { id: '0cmB8m6WW28', duration: 600, title: 'Спокойной ночи, малыши! Необычный теремок' },
+      { id: 'RewcFqTpj-Y', duration: 678, title: 'Спокойной ночи, малыши! Фантазия или обман' },
+      { id: 'xeTJuvFB2RY', duration: 665, title: 'Спокойной ночи, малыши! Кто самый смелый' },
+      { id: 'XBO4unudgl8', duration: 704, title: 'Спокойной ночи, малыши! Странствия Хрюши' },
+      { id: 'pLA4p84cS5o', duration: 669, title: 'Спокойной ночи, малыши! Почти заблудились' },
+      { id: 'mIIhcdHC2Ac', duration: 589, title: 'Спокойной ночи, малыши! Креативность' },
+      { id: 'ZbqtJ3gZAEk', duration: 639, title: 'Спокойной ночи, малыши! Викторина' },
+      { id: 'jGU0Zz-T0vk', duration: 581, title: 'Спокойной ночи, малыши! Финансовые ловушки' },
+      { id: '-en6U2GcPTo', duration: 598, title: 'Спокойной ночи, малыши! Аренда' },
+      { id: 'e3lrDY8-uu8', duration: 634, title: 'Спокойной ночи, малыши! Роботы не заменят' },
+      { id: 'Tg3Hg7k0lP0', duration: 616, title: 'Спокойной ночи, малыши! Старый грузовичок' },
+      { id: 'poVijrAQBO0', duration: 660, title: 'Спокойной ночи, малыши! Потеря памяти' },
+      { id: 'fa8n8sC7shA', duration: 687, title: 'Спокойной ночи, малыши! Цветоводы' },
+      { id: '-ymdX3XWpOc', duration: 635, title: 'Спокойной ночи, малыши! Придумай загадку' },
+      { id: 'mQ83e1mGMHE', duration: 649, title: 'Спокойной ночи, малыши! Незаслуженная слава' },
+      { id: 'FEqMW7EIoLk', duration: 605, title: 'Спокойной ночи, малыши! На рыбалку' },
+      { id: 'WHqBkf-P8hc', duration: 675, title: 'Спокойной ночи, малыши! Фантазия помогла' },
+      { id: 'gRKrpewovnI', duration: 648, title: 'Спокойной ночи, малыши! Игра есть игра' },
+      { id: '2gYu3MDTTC8', duration: 606, title: 'Спокойной ночи, малыши! Словесные прятки' },
+      { id: '6G18ZQtRLm8', duration: 650, title: 'Спокойной ночи, малыши! Веселый день' },
+      { id: 'vgN5zY5hUtw', duration: 653, title: 'Спокойной ночи, малыши! Хрюшин остров' },
+      { id: 'j4QzgB1zFJo', duration: 681, title: 'Спокойной ночи, малыши! Строгая Каркуша' },
+      { id: 'TvALFHeXVJg', duration: 699, title: 'Спокойной ночи, малыши! Перепутал' },
+      { id: 'z8Plrfi2qf4', duration: 658, title: 'Спокойной ночи, малыши! Велосипедная прогулка' },
+      { id: 'QiiW3JzeyzY', duration: 674, title: 'Спокойной ночи, малыши! Не похож' },
+      { id: 'wqkQJQ8i-fc', duration: 726, title: 'Спокойной ночи, малыши! Самопортрет Хрюши' },
+      { id: '1oLmznz2NjU', duration: 680, title: 'Спокойной ночи, малыши! Признавайся, что натворил' },
+      { id: 'nv-nsES5uyI', duration: 687, title: 'Спокойной ночи, малыши! Праздник кактуса' },
+      { id: 'yzXhnnNot9E', duration: 653, title: 'Спокойной ночи, малыши! Вошла в роль' },
+      { id: 'LQNzIO4lUio', duration: 691, title: 'Спокойной ночи, малыши! Велосипедная проверка' },
+      { id: 'FJYg74-ErOY', duration: 700, title: 'Спокойной ночи, малыши! Навредничали' },
+      { id: 'X99URWlCl84', duration: 656, title: 'Спокойной ночи, малыши! Синий фломастер' },
+      { id: 'jSrO5XN80uQ', duration: 745, title: 'Спокойной ночи, малыши! Разные интересы' },
+      { id: 'Uzi_C-AO11M', duration: 694, title: 'Спокойной ночи, малыши! Напрасная обида' },
+      { id: 'SaEJr8vLbmg', duration: 704, title: 'Спокойной ночи, малыши! Инопланетяне' },
+      { id: 'AqCqnMuvX2Y', duration: 604, title: 'Спокойной ночи, малыши! Замкнутый круг' },
+      { id: '0CdvH2-4_tE', duration: 694, title: 'Спокойной ночи, малыши! Добрые дела' },
+      { id: 'Cs6HnAN7NFE', duration: 624, title: 'Спокойной ночи, малыши! Общий рисунок' },
+      { id: 'd8_S0K1ePiQ', duration: 635, title: 'Спокойной ночи, малыши! Ждать или не ждать' },
+      { id: 'Vu0YuHbSwmQ', duration: 616, title: 'Спокойной ночи, малыши! Воспитательная коробка' },
+      { id: 'OJZyj72Vc8E', duration: 656, title: 'Спокойной ночи, малыши! Вредный Хрюша' },
+      { id: 'HFrveMiwVq0', duration: 682, title: 'Спокойной ночи, малыши! Народная мудрость' },
+      { id: 'dGEwyAtaisc', duration: 644, title: 'Спокойной ночи, малыши! Скряга' },
+      { id: 'ruQC7p1_doc', duration: 728, title: 'Спокойной ночи, малыши! Поиграй и отдай' },
+      { id: 'qqDsq29HqSU', duration: 610, title: 'Спокойной ночи, малыши! Быстрее не значит лучше' },
+      { id: 'kEaoF_voB6I', duration: 644, title: 'Спокойной ночи, малыши! День космонавтики' },
+      { id: 'pMLKUMneW08', duration: 656, title: 'Спокойной ночи, малыши! Рассмешилка' },
+      { id: 'W8DvVB8932Q', duration: 625, title: 'Спокойной ночи, малыши! Ничего интересного' },
+      { id: 'WHjkZlO5x5g', duration: 660, title: 'Спокойной ночи, малыши! Кто такие грызуны' },
+      { id: 'DwdiEqUoWuw', duration: 746, title: 'Спокойной ночи, малыши! День анимации' },
+      { id: 'eE2Kf9CsUQc', duration: 690, title: 'Спокойной ночи, малыши! Поспешишь - людей насмешишь' },
+      { id: 'c1whsMqvBo0', duration: 605, title: 'Спокойной ночи, малыши! Пара' },
+      { id: 'AkDcfUV5axQ', duration: 673, title: 'Спокойной ночи, малыши! Шарфик и рекорд' },
+      { id: 'Td45n-u_PUk', duration: 649, title: 'Спокойной ночи, малыши! День детской книги' },
+      { id: 'uOWTa4i8F_U', duration: 700, title: 'Спокойной ночи, малыши! С днем птиц' },
+      { id: 'BeMtkyPFudE', duration: 657, title: 'Спокойной ночи, малыши! Как найти потерю' },
+      { id: 'E0iYLk8K5vY', duration: 678, title: 'Спокойной ночи, малыши! Робот электронный' },
+      { id: 'rg6a1JBvcqE', duration: 593, title: 'Спокойной ночи, малыши! С секретом веселее' },
+      { id: 'Zy__S0rhde0', duration: 626, title: 'Спокойной ночи, малыши! Сонное царство' },
+      { id: 'bT6R0GQTVSk', duration: 695, title: 'Спокойной ночи, малыши! Сама себя обидела' },
+      { id: 'oIL_OFTTE5w', duration: 925, title: 'Спокойной ночи, малыши! В гостях Анита' },
+      { id: 'hmOq86dckzw', duration: 692, title: 'Спокойной ночи, малыши! Муравей - царь зверей' },
+      { id: '_zwdVinsCFI', duration: 712, title: 'Спокойной ночи, малыши! Не только птицы' },
+      { id: '7xVttr5X1QY', duration: 684, title: 'Спокойной ночи, малыши! Находчивый хрюша' },
+      { id: 'MdNL3hhPCXQ', duration: 684, title: 'Спокойной ночи, малыши! Урок уже идет' },
+      { id: 'pG7JmAiwp-A', duration: 608, title: 'Спокойной ночи, малыши! Обознались' },
+      { id: '-Ql70FirhMk', duration: 901, title: 'Спокойной ночи, малыши! В гостях Даша' },
+      { id: 'MgqTi8rZrik', duration: 634, title: 'Спокойной ночи, малыши! Роботы-помощники' },
+      { id: 'ziCjfFvxdnA', duration: 598, title: 'Спокойной ночи, малыши! Аренда' },
+      { id: '7cQ4pf0qp70', duration: 596, title: 'Спокойной ночи, малыши! Личные данные' },
+      { id: 'pcLLYVfLisI', duration: 576, title: 'Спокойной ночи, малыши! Деньги - викторина' },
+      { id: '4jEo9H-B2cI', duration: 546, title: 'Спокойной ночи, малыши! Онлайн банкинг' },
+      { id: 'PLxSLORF_Ks', duration: 560, title: 'Спокойной ночи, малыши! Мошенничество с лотереей' },
+      { id: 'mkGFS-qhVVU', duration: 678, title: 'Спокойной ночи, малыши! Березовый сок' },
+      { id: 'ecpt39rzk2U', duration: 630, title: 'Спокойной ночи, малыши! Берегиня' },
+      { id: 'SjXB2sDmWmw', duration: 705, title: 'Спокойной ночи, малыши! Стихи для хорошего настроения' },
+      { id: 'ew0DNR4gKAs', duration: 632, title: 'Спокойной ночи, малыши! Изобретатель' },
+      { id: 'xm8RRza4XaM', duration: 597, title: 'Спокойной ночи, малыши! Хрюша вырабатывает характер' },
+      { id: 'oQjnNdsOgHY', duration: 600, title: 'Спокойной ночи, малыши! И когда на море качка' },
+      { id: 'K1mwJJbAKfo', duration: 656, title: 'Спокойной ночи, малыши! Подарок лесу' },
+      { id: '26mfENJbWGc', duration: 615, title: 'Спокойной ночи, малыши! Дружеская помощь' },
+      { id: 'qr2p7ivI5vY', duration: 650, title: 'Спокойной ночи, малыши! Хрюша заигрался' },
+      { id: 'dsdzEpEbYUI', duration: 677, title: 'Спокойной ночи, малыши! Каркуша - птица певчая' },
+      { id: '-T1zsGgzS4k', duration: 561, title: 'Спокойной ночи, малыши! Навыки, ценность опыта' },
+      { id: 'XrqTBiXel8M', duration: 575, title: 'Спокойной ночи, малыши! Что такое валюта?' },
+      { id: '-USZKjSNF8A', duration: 559, title: 'Спокойной ночи, малыши! Имущество' },
+      { id: 'M5ZofcjP83g', duration: 526, title: 'Спокойной ночи, малыши! Вайфай в ТЦ' },
+      { id: '60Sr4liL_qE', duration: 538, title: 'Спокойной ночи, малыши! Электронные деньги' },
+      { id: 'N68HBu54BV8', duration: 607, title: 'Спокойной ночи, малыши! Эковикторина' },
+      { id: 'XvmfH6KEbqg', duration: 575, title: 'Спокойной ночи, малыши! Экомагазин Хрюши' },
+      { id: 'IUiezlxuu_o', duration: 728, title: 'Спокойной ночи, малыши! Кто как разговаривает' },
+      { id: 'jfMke3gK69s', duration: 632, title: 'Спокойной ночи, малыши! Общая цель' },
+      { id: '7xAeb-OQMJc', duration: 717, title: 'Спокойной ночи, малыши! Невыполнимое желание' },
+      { id: 'aFmsSsGvS5U', duration: 741, title: 'Спокойной ночи, малыши! Друзья-соперники' },
+      { id: 'EG84vsFIcEw', duration: 730, title: 'Спокойной ночи, малыши! Жар-птица' },
+      { id: 'z0jMVyi0vd4', duration: 723, title: 'Спокойной ночи, малыши! Самый большой бант' },
+      { id: 'rQvvUqyvMlc', duration: 774, title: 'Спокойной ночи, малыши! Защита' },
+      { id: '5EbzmcSxg9g', duration: 742, title: 'Спокойной ночи, малыши! Картина' },
+      { id: 'QNsr7bU-5tI', duration: 748, title: 'Спокойной ночи, малыши! Настоящие богатыри' },
+      { id: 't6vILHO0cQA', duration: 752, title: 'Спокойной ночи, малыши! Иду на рекорд' },
+      { id: '0D0wcD6L2wU', duration: 747, title: 'Спокойной ночи, малыши! Свежий воздух' },
+      { id: 'P0IlC5_MTEs', duration: 689, title: 'Спокойной ночи, малыши! Сила убеждения' },
+      { id: '2r42ogoGlLI', duration: 731, title: 'Спокойной ночи, малыши! Веселая гирлянда' },
+      { id: '29O7-cSSexg', duration: 723, title: 'Спокойной ночи, малыши! Ну, артист' },
+      { id: 'VSR-CPxOwxE', duration: 776, title: 'Спокойной ночи, малыши! Две сказки' },
+      { id: '7M366_1zHik', duration: 740, title: 'Спокойной ночи, малыши! Обратная игра' },
+      { id: 'MZfyz9mkzdg', duration: 743, title: 'Спокойной ночи, малыши! Воспитатель' },
+      { id: 'Y66B9xCx6jI', duration: 769, title: 'Спокойной ночи, малыши! Не буди лихо' },
+      { id: 'n1gTq6KSE9M', duration: 717, title: 'Спокойной ночи, малыши! Какой будет сюрприз' },
+      { id: 'l8Xc7ndQ2qk', duration: 688, title: 'Спокойной ночи, малыши! Непрошенная помощь' },
+      { id: 'f78UNg3hekc', duration: 713, title: 'Спокойной ночи, малыши! Мастер боевых мскусств' },
+      { id: 'PcvT_TTyaNc', duration: 648, title: 'Спокойной ночи, малыши! Счастливый шнурочек' },
+      { id: 'GB34nnP1sRk', duration: 721, title: 'Спокойной ночи, малыши! Полезные сигналы' },
+      { id: 'ezagOqYh864', duration: 729, title: 'Спокойной ночи, малыши! Дальний родственник' },
+      { id: 'mzD8yiQCQKw', duration: 705, title: 'Спокойной ночи, малыши! Положил на место' },
+      { id: 'RSCCExvdQ9M', duration: 741, title: 'Спокойной ночи, малыши! Мур, ау!' },
+      { id: 'PWL5Wr_GAqk', duration: 737, title: 'Спокойной ночи, малыши! Поддержка' },
+      { id: 'EYDcYmWI6rQ', duration: 587, title: 'Спокойной ночи, малыши! Договор' },
+      { id: 'TPN8JdVnc7k', duration: 663, title: 'Спокойной ночи, малыши! Загадки двух поэтов' },
+      { id: 'v6ZfeK8KZFk', duration: 594, title: 'Спокойной ночи, малыши! Зимняя история' },
+      { id: 'q3zj9MiuP_Q', duration: 567, title: 'Спокойной ночи, малыши! Белая ворона' },
+      { id: 'AeScxsAsdwc', duration: 563, title: 'Спокойной ночи, малыши! Как же я устал' },
+      { id: 'mxjwblUUQnM', duration: 541, title: 'Спокойной ночи, малыши! Разноцветная зима' },
+      { id: 'e56wmfYyT5M', duration: 521, title: 'Спокойной ночи, малыши! Филина мечта' },
+      { id: 'ptJiSbP6Buw', duration: 518, title: 'Спокойной ночи, малыши! Снеговик' },
+      { id: 'zgxoVKNvNXs', duration: 523, title: 'Спокойной ночи, малыши! Неправильно посадили' },
+      { id: 'Ohalg6xsbYw', duration: 733, title: 'Спокойной ночи, малыши! Заколдованный Дед Мороз' },
+      { id: 'n9H6fOOJQV4', duration: 636, title: 'Спокойной ночи, малыши! Новогоднее настроение' },
+      { id: 'vZ2xAWhxAKg', duration: 609, title: 'Спокойной ночи, малыши! День рождения канала "Карусель"' },
+      { id: '79lBQdFWF6w', duration: 547, title: 'Спокойной ночи, малыши! Новогодний возврат' },
+      { id: 'ispisy3SHDQ', duration: 607, title: 'Спокойной ночи, малыши! Чем порадовать гостей' },
+      { id: 'NpQHpYcFXGY', duration: 540, title: 'Спокойной ночи, малыши! Ёлка с сюрпризом' },
+      { id: 'RXCfXu3ckwk', duration: 597, title: 'Спокойной ночи, малыши! Волшебные очки' },
+      { id: 'V_Ah2nkEDHM', duration: 582, title: 'Спокойной ночи, малыши! Как перехитрить мороз?' },
+      { id: '9akXbklTYjg', duration: 539, title: 'Спокойной ночи, малыши! Снеговик не лепится' },
+      { id: 'dQq6XGMjvSE', duration: 498, title: 'Спокойной ночи, малыши! Авария со снеговиком' },
+      { id: 'xTHTJ7QPxos', duration: 505, title: 'Спокойной ночи, малыши! Вот и сани прилетели' },
+      { id: 'V4YTuvkExrU', duration: 573, title: 'Спокойной ночи, малыши! Эх, прокачусь!' },
+      { id: 'd8N6sOGzdy8', duration: 536, title: 'Спокойной ночи, малыши! Фотография с кубком' },
+      { id: 'ntexa43dcxE', duration: 513, title: 'Спокойной ночи, малыши! Варежки и снежки' },
+      { id: 'uer6MIMLIqM', duration: 546, title: 'Спокойной ночи, малыши! Великий сочинитель' },
+      { id: 'SSL_l5FtUNc', duration: 625, title: 'Спокойной ночи, малыши! Без закладки' },
+      { id: 't-aciK2SB18', duration: 580, title: 'Спокойной ночи, малыши! Для дела не жалко' },
+      { id: '6Fl84WzIFWo', duration: 598, title: 'Спокойной ночи, малыши! Секретный пароль' },
+      { id: 'EOi_8OUITsE', duration: 522, title: 'Спокойной ночи, малыши! Мур-невидимка' },
+      { id: '12e-_aErsWM', duration: 566, title: 'Спокойной ночи, малыши! За шкирку' },
+      { id: 'r5eOpKNpi9k', duration: 646, title: 'Спокойной ночи, малыши! Шутка' },
+      { id: 'c-VyG--1LwE', duration: 531, title: 'Спокойной ночи, малыши! будем квиты' },
+      { id: 'oX4pvdzWtCI', duration: 586, title: 'Спокойной ночи, малыши! День матери' },
+      { id: '4tKs3zV2fog', duration: 606, title: 'Спокойной ночи, малыши! Найти противоположность' },
+      { id: '9zkXKqju-l0', duration: 876, title: 'Спокойной ночи, малыши! Найти и потерять' },
+      { id: 'vGvpWQOdW0Y', duration: 858, title: 'Спокойной ночи, малыши! Семь раз отмерь-один раз съешь' },
+      { id: 'mINs-_9rPQ4', duration: 881, title: 'Спокойной ночи, малыши! Сладкая сказка' },
+      { id: 'n1E2r5kzOmg', duration: 862, title: 'Спокойной ночи, малыши! Перепутанные сказки' },
+      { id: 'svY9ppeuF9g', duration: 879, title: 'Спокойной ночи, малыши! Создатели настроения' },
+      { id: 'YgFUnrOW0GU', duration: 576, title: 'Спокойной ночи, малыши! Финансовая азбука - Подведение итогов' },
+      { id: 'mSKhdMLYQ8s', duration: 950, title: 'Спокойной ночи, малыши! Алиса!' },
+      { id: 'tQTBL3FlOMs', duration: 576, title: 'Спокойной ночи, малыши! Финансовая азбука - Викторина' },
+      { id: '_P_wlxB2vBQ', duration: 498, title: 'Спокойной ночи, малыши! Финансовая азбука - Цифровой интеллект' },
+      { id: 'BBhFVR_YA8U', duration: 507, title: 'Спокойной ночи, малыши! Финансовая азбука - Снифферинг' },
+      { id: '-NifJ1v_9yQ', duration: 550, title: 'Спокойной ночи, малыши! Финансовая азбука - Цифровой след' },
+      { id: 'jXnN77LRrHk', duration: 535, title: 'Спокойной ночи, малыши! Финансовая азбука - Биометрия' },
+      { id: 'UuoqA_X2aT0', duration: 508, title: 'Спокойной ночи, малыши! Финансовая азбука - Вирусы' },
+      { id: 'hoZOmJ6IZLQ', duration: 563, title: 'Спокойной ночи, малыши! Финансовая азбука - Переработка' },
+      { id: 'b7MhFQZXv1g', duration: 590, title: 'Спокойной ночи, малыши! Финансовая азбука - Страхование имущества' },
+      { id: '9w84pjHA_FQ', duration: 578, title: 'Спокойной ночи, малыши! Финансовая азбука - Звонок мошенников' },
+      { id: 'ExP56Jztqyg', duration: 654, title: 'Спокойной ночи, малыши! Финансовая азбука - Тест по экономии' },
+      { id: 'XsGdletKcrw', duration: 522, title: 'Спокойной ночи, малыши! Финансовая азбука - Надежный пароль' },
+      { id: 'ubb2APYg4Io', duration: 596, title: 'Спокойной ночи, малыши! Финансовая азбука - Экономия денег' },
+      { id: '4gbmcqX8FRY', duration: 573, title: 'Спокойной ночи, малыши! Финансовая азбука - Семейный бюджет' },
+      { id: 'x4MhHSDtebw', duration: 614, title: 'Спокойной ночи, малыши! Финансовая азбука - Экономия, список продуктов' },
+      { id: '0gHJLVi3wFY', duration: 605, title: 'Спокойной ночи, малыши! Финансовая азбука - Что такое банк?' },
+      { id: 'FpsFNfD8Kgk', duration: 624, title: 'Спокойной ночи, малыши! Финансовая азбука - Тест на мягкие навыки' },
+      { id: 'TK3lm55qVvs', duration: 572, title: 'Спокойной ночи, малыши! Финансовая азбука - Пассивный доход - Вклады' },
+      { id: 'NU98kCxI3rc', duration: 625, title: 'Спокойной ночи, малыши! Финансовая азбука - Как правильно ставить цели' },
+      { id: 'PZSqgCfxz4U', duration: 504, title: 'Спокойной ночи, малыши! Финансовая азбука - Аккаунт взломан' },
+      { id: '8jkvMxmdME0', duration: 514, title: 'Спокойной ночи, малыши! Финансовая азбука - Критическое мышление' },
+      { id: '0NCkCv89poA', duration: 592, title: 'Спокойной ночи, малыши! Финансовая азбука - Проверка знаний' },
+      { id: 'NJB-4Pzhmhg', duration: 601, title: 'Спокойной ночи, малыши! Финансовая азбука - Карта' },
+      { id: '3iL-W-5J7mw', duration: 624, title: 'Спокойной ночи, малыши! Финансовая азбука - Креативность' },
+      { id: 'DusRsC3AHWU', duration: 558, title: 'Спокойной ночи, малыши! Финансовая азбука - Профессии будущего' },
+      { id: 'TtgWYIH8sBs', duration: 548, title: 'Спокойной ночи, малыши! Финансовая азбука - Командная работа' },
+      { id: 'tJocd2adYKk', duration: 661, title: 'Спокойной ночи, малыши! Финансовая азбука - Коммуникация' },
+      { id: '73ENYzg-jQU', duration: 600, title: 'Спокойной ночи, малыши! Финансовая азбука - Касса самообслуживания' },
+      { id: 'kY3Yy-TyJ-o', duration: 625, title: 'Спокойной ночи, малыши! Финансовая азбука - Зарплата' },
+      { id: 'k1W5gIamp5E', duration: 599, title: 'Спокойной ночи, малыши! Финансовая азбука - История денег' },
+      { id: 'G5qWhLrW49s', duration: 643, title: 'Спокойной ночи, малыши! Финансовая азбука - Больничный лист' },
+      { id: '7c0kOIGIxRk', duration: 633, title: 'Спокойной ночи, малыши! Финансовая азбука - Подушка безопасности' },
+      { id: 'XiGc3odYY18', duration: 509, title: 'Спокойной ночи, малыши! Финансовая азбука - Доходы-расходы' },
+      { id: 'Pf8zNV5QEnU', duration: 602, title: 'Спокойной ночи, малыши! Финансовая азбука - Обязательные и необязательные расходы' },
+      { id: 'xGKdbMQpNlo', duration: 640, title: 'Спокойной ночи, малыши! Финансовая азбука - Процент - Где хранить деньги?' },
+      { id: 'o80AMWdE_v4', duration: 1201, title: 'Спокойной ночи, малыши! Как звери готовятся к зиме?' },
+      { id: 'bK3A8pGzCQI', duration: 1118, title: 'Спокойной ночи, малыши! Хрюшу подменили' },
+      { id: 'EqAFKQ9g9P8', duration: 832, title: 'Спокойной ночи, малыши! Кто копуша?' },
+      { id: 'qB-rNWsXJmE', duration: 672, title: 'Спокойной ночи, малыши! Капризный Мишутка' },
+      { id: 'meEGUWo_1Hw', duration: 638, title: 'Спокойной ночи, малыши! Дежурное извинение' },
+      { id: 'sDdzXfFE45o', duration: 630, title: 'Спокойной ночи, малыши! Взрослин' },
+      { id: 'V-lA0DxSPXQ', duration: 594, title: 'Спокойной ночи, малыши! Два козлика' },
+      { id: 'k-V5PBC4hKs', duration: 569, title: 'Спокойной ночи, малыши! Нестрашная история' },
+      { id: 'ArSB_b8yAE4', duration: 715, title: 'Спокойной ночи, малыши! Сонный Мур' },
+      { id: 'mwsYsmT0ReU', duration: 841, title: 'Спокойной ночи, малыши! Дядя Хрюша' },
+      { id: '9tR7B6z-S4E', duration: 820, title: 'Спокойной ночи, малыши! Три медали' },
+      { id: 'MB9uIJXPmHs', duration: 687, title: 'Спокойной ночи, малыши! Сладкая уловка' },
+      { id: '7oX7OAYmDFg', duration: 695, title: 'Спокойной ночи, малыши! Свистящие и рычащие' },
+      { id: 'yD1_lo3yc3c', duration: 639, title: 'Спокойной ночи, малыши! Неуклюжие' },
+      { id: 'EQUfWFftaUY', duration: 612, title: 'Спокойной ночи, малыши! Командиры погоды' },
+      { id: 'H1PPog5L3L8', duration: 739, title: 'Спокойной ночи, малыши! Домоседы и странники' },
+      { id: '1m2q17MEKKE', duration: 655, title: 'Спокойной ночи, малыши! Волшебник Сулейман' },
+      { id: 'xvgvv9yFBpU', duration: 621, title: 'Спокойной ночи, малыши! Сломанная удочка' },
+      { id: 'nfBLYcF7Ec4', duration: 630, title: 'Спокойной ночи, малыши! Мисс Эндрю' },
+      { id: 'KZcN6I04RWk', duration: 619, title: 'Спокойной ночи, малыши! Золотая осень' },
+      { id: 'EBWiVeg-EoM', duration: 650, title: 'Спокойной ночи, малыши! Любимые игрушки' },
+      { id: 'RJ7oo5Z2Puc', duration: 939, title: 'Спокойной ночи, малыши! Страшная стая' },
+      { id: 'tdWmOD1MssM', duration: 605, title: 'Спокойной ночи, малыши! От солнца и дождя' },
+      { id: 'x2E1T0s3xEE', duration: 585, title: 'Спокойной ночи, малыши! Зеленый Хрюша' },
+      { id: '1yY7ltcTiw0', duration: 597, title: 'Спокойной ночи, малыши! Без волшебства' },
+      { id: 'U8n6xbl-x4Q', duration: 533, title: 'Спокойной ночи, малыши! Подслушанный разговор' },
+      { id: 'ciQVecf3wQI', duration: 593, title: 'Спокойной ночи, малыши! Капуста в мскусстве' },
+      { id: 'KUBVdKjtYaw', duration: 553, title: 'Спокойной ночи, малыши! Роботы и пожарные' },
+      { id: '5AjbHxJegD0', duration: 519, title: 'Спокойной ночи, малыши! Мы с тобой одной крови' },
+      { id: 'w_TVmnMtw8c', duration: 558, title: 'Спокойной ночи, малыши! Спасательная операция' },
+      { id: 'n9jhibPjoEU', duration: 541, title: 'Спокойной ночи, малыши! Чай с тортом' },
+      { id: 'Nrx_R6zNI5c', duration: 608, title: 'Спокойной ночи, малыши! Сказка про зайца' },
+      { id: 'XtZjM2i52Z4', duration: 585, title: 'Спокойной ночи, малыши! Правильно и внятно' },
+      { id: 'lo2O8kVQa-M', duration: 586, title: 'Спокойной ночи, малыши! Масло и акварель' },
+      { id: '8L-foxAaMCg', duration: 555, title: 'Спокойной ночи, малыши! Лев-помощник' },
+      { id: 'hRovCGx4vdI', duration: 507, title: 'Спокойной ночи, малыши! Дорожные указатели' },
+      { id: '1eSajqcORRk', duration: 516, title: 'Спокойной ночи, малыши! Где моя машинка?' },
+      { id: 'EPo3kdcQhRs', duration: 633, title: 'Спокойной ночи, малыши! Жажда знаний' },
+      { id: 'vk9JP1L2RXk', duration: 653, title: 'Спокойной ночи, малыши! Спасибо-пожалуйста' },
+      { id: 'rNp2SyMYHAk', duration: 636, title: 'Спокойной ночи, малыши! Чистота - залог здоровья' },
+      { id: 'jGWf7FUxBlc', duration: 580, title: 'Спокойной ночи, малыши! Лучший среди равных' },
+      { id: 'LPTVYsnries', duration: 590, title: 'Спокойной ночи, малыши! Не хочу играть в робота' },
+      { id: '1-c7MnkpFCE', duration: 576, title: 'Спокойной ночи, малыши! Страшная месть' },
+      { id: 'GCnx3AyJKYQ', duration: 540, title: 'Спокойной ночи, малыши! Полезные батарейки' },
+      { id: '-zFVIpm7qZA', duration: 582, title: 'Спокойной ночи, малыши! Профессия водолаз' },
+      { id: 'h7u5CDVXx3Q', duration: 592, title: 'Спокойной ночи, малыши! Ах, лето' },
+      { id: 'HRahNJHoh0s', duration: 572, title: 'Спокойной ночи, малыши! Бесполезные-полезные вещи' },
+      { id: 'abOvplEXMxc', duration: 597, title: 'Спокойной ночи, малыши! Каркушины следы' },
+      { id: 'tJL5cHKyUYU', duration: 554, title: 'Спокойной ночи, малыши! Подшутили' },
+      { id: 'owo47wQnnj0', duration: 585, title: 'Спокойной ночи, малыши! Человеческий капитал' },
+      { id: 'Lk7_iVuJ_rU', duration: 622, title: 'Спокойной ночи, малыши! От истока до устья' },
+      { id: 'dThHei9NTPo', duration: 600, title: 'Спокойной ночи, малыши! Рыбка-вратарь' },
+      { id: 'dPCCEmjMkWk', duration: 626, title: 'Спокойной ночи, малыши! Морской заяц' },
+      { id: 'dyg1xs_6jJc', duration: 677, title: 'Спокойной ночи, малыши! Лидер' },
+      { id: 's8LVBqjo4tg', duration: 639, title: 'Спокойной ночи, малыши! Филя проиграл' },
+      { id: 'O2Vdz7UajsY', duration: 628, title: 'Спокойной ночи, малыши! Потерялкин' },
+      { id: 'XCTfp03POuU', duration: 572, title: 'Спокойной ночи, малыши! Попутного ветра' },
+      { id: '3w9LJt7TLo4', duration: 585, title: 'Спокойной ночи, малыши! Возвращение героев' },
+      { id: 'XL4xOLGXreU', duration: 601, title: 'Спокойной ночи, малыши! День дружбы' },
+      { id: 'tpCfNnDWkfg', duration: 682, title: 'Спокойной ночи, малыши! Кто как разговаривает' },
+      { id: 'C5Iv4S0ldJ0', duration: 565, title: 'Спокойной ночи, малыши! Страна Велосипедия' },
+      { id: 'TfQIYn6Bi-0', duration: 530, title: 'Спокойной ночи, малыши! Стрелки' },
+      { id: '92eQO3Ca0uU', duration: 603, title: 'Спокойной ночи, малыши! Опять забыл' },
+      { id: 'E0WwrByl8GA', duration: 591, title: 'Спокойной ночи, малыши! Под жгучим солнцем' },
+      { id: 'P8bXaK56xp4', duration: 592, title: 'Спокойной ночи, малыши! Сумчатый тигренок' },
+      { id: 't8_kw6aRn90', duration: 581, title: 'Спокойной ночи, малыши! Домик мышки' },
+      { id: 'x4UcU95k5EQ', duration: 571, title: 'Спокойной ночи, малыши! Хвосты' },
+      { id: 'LbU7GzOF-wU', duration: 569, title: 'Спокойной ночи, малыши! Жгучие листья' },
+      { id: 'lhllAunoWWc', duration: 563, title: 'Спокойной ночи, малыши! На высоте' },
+      { id: 'XadaoMkXZR8', duration: 596, title: 'Спокойной ночи, малыши! Мур перегрелся' },
+      { id: 'HnSfT4RjnDU', duration: 683, title: 'Спокойной ночи, малыши! День семьи' },
+      { id: 'TS642ooY6BY', duration: 874, title: 'Спокойной ночи, малыши! Мур-мур-мур' },
+      { id: 'J3wb8AIPTyE', duration: 710, title: 'Спокойной ночи, малыши! Не по правилам' },
+      { id: 'UeowqOs1ktk', duration: 733, title: 'Спокойной ночи, малыши! Спортивные перчатки' },
+      { id: 'whSf7DovEzs', duration: 876, title: 'Спокойной ночи, малыши! Энтомологи' },
+      { id: 'jZE5OPV9LUc', duration: 724, title: 'Спокойной ночи, малыши! Мозаика из сухофруктов' },
+      { id: 'aTwloAZ_9mk', duration: 611, title: 'Спокойной ночи, малыши! На месте другого' },
+      { id: '2QlMdsX3gXs', duration: 810, title: 'Спокойной ночи, малыши! Ягодная пора' },
+      { id: '45rLviCda3E', duration: 764, title: 'Спокойной ночи, малыши! Лесная лечебница' },
+      { id: '8zQGzuB02p8', duration: 722, title: 'Спокойной ночи, малыши! Полезные колючки' },
+      { id: 'QMYNYY_j2Aw', duration: 655, title: 'Спокойной ночи, малыши! Домохозяин' },
+      { id: 'PYJZF4IZUFA', duration: 652, title: 'Спокойной ночи, малыши! Плохой пример' },
+      { id: 'i5OmHyBhYGs', duration: 661, title: 'Спокойной ночи, малыши! Список' },
+      { id: 'MaXop4HJFjY', duration: 631, title: 'Спокойной ночи, малыши! В засаде' },
+      { id: 'hrWjeMQESew', duration: 610, title: 'Спокойной ночи, малыши! Мишуткина услуга' },
+      { id: 'EjIw3Kwgp-o', duration: 679, title: 'Спокойной ночи, малыши! Чудеса природы' },
+      { id: 'OnJCHgukJ1U', duration: 658, title: 'Спокойной ночи, малыши! Морские звезды' },
+      { id: 'PKDYtDp3cYM', duration: 624, title: 'Спокойной ночи, малыши! Неизвестная птица' },
+      { id: 'cFrB5bjbghY', duration: 778, title: 'Спокойной ночи, малыши! День рождения Пушкина' },
+      { id: 'GNLNzzYrD0s', duration: 618, title: 'Спокойной ночи, малыши! Кубик раздора' },
+      { id: 'matiwU7raN0', duration: 646, title: 'Спокойной ночи, малыши! Сюрприз-загадка' },
+      { id: 'VBWiW3al-kc', duration: 663, title: 'Спокойной ночи, малыши! Маринист' },
+      { id: 'q753JzGn3nA', duration: 639, title: 'Спокойной ночи, малыши! Прыгскок' },
+      { id: 'o2lnQicmH3M', duration: 655, title: 'Спокойной ночи, малыши! Закладка' },
+      { id: 'wFOIm5eg8wE', duration: 659, title: 'Спокойной ночи, малыши! Остров недоразумения' },
+      { id: 'stBKVyKzcS4', duration: 634, title: 'Спокойной ночи, малыши! Опасный зонтик' },
+      { id: 'C_C9-pk7zV0', duration: 648, title: 'Спокойной ночи, малыши! Записка' },
+      { id: '1PZIIvO6UDM', duration: 583, title: 'Спокойной ночи, малыши! Как мухомор' },
+      { id: 'egBYQ43a1ug', duration: 766, title: 'Спокойной ночи, малыши! Профессор Михаил' },
+      { id: 'uI2tPCakQDI', duration: 566, title: 'Спокойной ночи, малыши! Большое озеро' },
+      { id: 'Im26QmBCSTg', duration: 758, title: 'Спокойной ночи, малыши! Не домолчал' },
+      { id: 'E_PlxMRZinM', duration: 653, title: 'Спокойной ночи, малыши! Скорей-быстрей' },
+      { id: '2d0gtmBzQ0E', duration: 617, title: 'Спокойной ночи, малыши! День Победы' },
+      { id: 'lhugYmD2S6M', duration: 718, title: 'Спокойной ночи, малыши! Какие бывают рога' },
+      { id: 'WwEE0CM34EQ', duration: 716, title: 'Спокойной ночи, малыши! Сказочный тигренок' },
+      { id: 'EKNNVfwQgz0', duration: 824, title: 'Спокойной ночи, малыши! Дом для зайца' },
+      { id: 'QetONDp8m0A', duration: 609, title: 'Спокойной ночи, малыши! Кто медленнее' },
+      { id: 'HxFIwZU3_Zs', duration: 659, title: 'Спокойной ночи, малыши! Хрюша Холмс' },
+      { id: 'J8DuZnrZ2bE', duration: 769, title: 'Спокойной ночи, малыши! Кефир и лисичкин хлеб' },
+      { id: 'RBP8ep0jCYA', duration: 785, title: 'Спокойной ночи, малыши! Книжкин день' },
+      { id: 'DyWpS5cy00s', duration: 640, title: 'Спокойной ночи, малыши! Шарик лопнул' },
+      { id: '8dW1w5GonwA', duration: 694, title: 'Спокойной ночи, малыши! Добрые дела' },
+      { id: 'D2T8fWrzZXA', duration: 641, title: 'Спокойной ночи, малыши! Крокодил в шкафу' },
+      { id: 'Mkliv2Xb07c', duration: 669, title: 'Спокойной ночи, малыши! Чаепитие друзей' },
+      { id: '2PelJBm1ZZE', duration: 632, title: 'Спокойной ночи, малыши! Хрюшин грузовичок' },
+      { id: 'mGBKSfooJdQ', duration: 664, title: 'Спокойной ночи, малыши! Звери тоже разговаривают' },
+      { id: 'wvbqVgBTSUI', duration: 680, title: 'Спокойной ночи, малыши! Портрет зайца' },
+      { id: 'WRFLdSVETcY', duration: 608, title: 'Спокойной ночи, малыши! Память подвела' },
+      { id: 'geoKPhcwy0E', duration: 757, title: 'Спокойной ночи, малыши! Разбитый аквариум' },
+      { id: '6Sw9YUQn7Hk', duration: 754, title: 'Спокойной ночи, малыши! Жуки рогатые' },
+      { id: '8BjRX4Vu2vU', duration: 765, title: 'Спокойной ночи, малыши! Размечтался' },
+      { id: 'V626gvCH7Rk', duration: 829, title: 'Спокойной ночи, малыши! Рассеянный' },
+      { id: 'e3HdWzgFsb0', duration: 782, title: 'Спокойной ночи, малыши! Правила Мура' },
+      { id: 'qyFFWHfxP2A', duration: 745, title: 'Спокойной ночи, малыши! Обман зрения' },
+      { id: 'qrgJ7xtbjUk', duration: 750, title: 'Спокойной ночи, малыши! Московские холмы' },
+      { id: '0p9SNDniaJQ', duration: 801, title: 'Спокойной ночи, малыши! Рисунок под диктовку' },
+      { id: '3mHm-UpoJvU', duration: 778, title: 'Спокойной ночи, малыши! Путешественники' },
+      { id: '7lcEcRE6QCM', duration: 725, title: 'Спокойной ночи, малыши! Показательные выступления' },
+      { id: 'foVbBiua418', duration: 794, title: 'Спокойной ночи, малыши! Заколдованные конфеты' },
+      { id: '-Z_CP369bbE', duration: 773, title: 'Спокойной ночи, малыши! С днем рождения, Мимимишки!' },
+      { id: 'mPAoFywt0Y8', duration: 833, title: 'Спокойной ночи, малыши! Загадочные стихи' },
+      { id: 'IGPLsMpcAIc', duration: 840, title: 'Спокойной ночи, малыши! Хрюшина уловка' },
+      { id: '9Q7S2Yrfens', duration: 819, title: 'Спокойной ночи, малыши! Спелеолог' },
+      { id: 'nzHvz5hxCjI', duration: 790, title: 'Спокойной ночи, малыши! Веселый пиратский урок' },
+      { id: '28z9mvZ4P8c', duration: 861, title: 'Спокойной ночи, малыши! У каждого свои недостатки' },
+      { id: 'UKj35WuXkJw', duration: 865, title: 'Спокойной ночи, малыши! Цветик-комплиментик' },
+      { id: 'B6Db_iYIq1c', duration: 797, title: 'Спокойной ночи, малыши! Для моей пользы' },
+      { id: 'NABrmju3jr4', duration: 716, title: 'Спокойной ночи, малыши! Готовимся к 8му марта' },
+      { id: 'thy9AV0mP7o', duration: 780, title: 'Спокойной ночи, малыши! Дерево с секретом' },
+      { id: '5vfwqvYqjpg', duration: 767, title: 'Спокойной ночи, малыши! Ненастоящий дедушка' },
+      { id: 'Y2PPBw1FQkU', duration: 756, title: 'Спокойной ночи, малыши! Лучший результат' },
+      { id: 'YEwCdgutYEU', duration: 890, title: 'Спокойной ночи, малыши! Чудо-юдо' },
+      { id: 'u6Hg4jfYJXE', duration: 734, title: 'Спокойной ночи, малыши! Ученье свет!' },
+      { id: 'klfYla1bq8Q', duration: 744, title: 'Спокойной ночи, малыши! Необычный пациент' },
+      { id: '6H5tFskC5e0', duration: 803, title: 'Спокойной ночи, малыши! Обконфетился' },
+      { id: 'DLXvbed-tkM', duration: 748, title: 'Спокойной ночи, малыши! Вредные прятки' },
+      { id: '2HvTDWh6KMU', duration: 915, title: 'Спокойной ночи, малыши! Неэлектронная почта' },
+      { id: 'fS7wEHQDV0I', duration: 768, title: 'Спокойной ночи, малыши! Звездочет' },
+      { id: 'b76RNvi3BCQ', duration: 938, title: 'Спокойной ночи, малыши! Перчатка' },
+      { id: '1FwfOxuJkfo', duration: 807, title: 'Спокойной ночи, малыши! Зачем нужны сказки' },
+      { id: 'qnciMZHWSgk', duration: 735, title: 'Спокойной ночи, малыши! Непохожие портреты' },
+      { id: 'ziUhvNTngkU', duration: 892, title: 'Спокойной ночи, малыши! Исполнение желаний' },
+      { id: 'GXnn--tQnsk', duration: 755, title: 'Спокойной ночи, малыши! Не повод для ссоры' },
+      { id: 'QFA4y-xTSOc', duration: 823, title: 'Спокойной ночи, малыши! Бегемот вместо слона' },
+      { id: 'mr0D9b9AeHE', duration: 827, title: 'Спокойной ночи, малыши! Путешествие Мура' },
+      { id: 'S1ATqCXYSV4', duration: 800, title: 'Спокойной ночи, малыши! Вслед за паром' },
+      { id: 'W7wiOZRG2jw', duration: 827, title: 'Спокойной ночи, малыши! Вверх и вниз' },
+      { id: '9tbEz3tckN0', duration: 787, title: 'Спокойной ночи, малыши! Как развеселить Степашку' },
+      { id: '2wI2I2MB5UA', duration: 753, title: 'Спокойной ночи, малыши! Хочу быть моржом' },
+      { id: 'gWWapaJKUl0', duration: 794, title: 'Спокойной ночи, малыши! Пустой стакан' },
+      { id: 'luwK1BI1YwY', duration: 878, title: 'Спокойной ночи, малыши! Мойдодыр' },
+      { id: 'EYuX82qrlK0', duration: 885, title: 'Спокойной ночи, малыши! Простой карандаш' },
+      { id: 'pF4crel5JV0', duration: 876, title: 'Спокойной ночи, малыши! Скользко' },
+      { id: 'U2OC3MBld9c', duration: 893, title: 'Спокойной ночи, малыши! Каркушина игра' },
+      { id: 'lu6z6Q7JynQ', duration: 772, title: 'Спокойной ночи, малыши! От кого убежал Филя' },
+      { id: 'qREtqMFdB1I', duration: 900, title: 'Спокойной ночи, малыши! Сосульки' },
+      { id: 'ZkonnYblFBw', duration: 597, title: 'Спокойной ночи, малыши! 100 лет анимации' },
+      { id: '721VYRnZlfQ', duration: 771, title: 'Спокойной ночи, малыши! Это не я' },
+      { id: 'h4c7VItqyu8', duration: 873, title: 'Спокойной ночи, малыши! Весёлые гадания' },
+      { id: 'L86DgcP-V78', duration: 932, title: 'Спокойной ночи, малыши! Читать или считать' },
+      { id: 'nhC4C8U-Pa8', duration: 816, title: 'Спокойной ночи, малыши! Лыжи или коньки' },
+      { id: 'BZGYsv3S9sA', duration: 777, title: 'Спокойной ночи, малыши! Праздник ледяных фигур' },
+      { id: '983QkjvcXlU', duration: 720, title: 'Спокойной ночи, малыши! Мелкие пакости' },
+      { id: 'ZVg1GOU8VZA', duration: 816, title: 'Спокойной ночи, малыши! Загадки' },
+      { id: 'cUn1FDvYBlw', duration: 843, title: 'Спокойной ночи, малыши! Хрюшина мечта' },
+      { id: 'hrCL3ROMJkU', duration: 869, title: 'Спокойной ночи, малыши! Волшебство для пирата' },
+      { id: 'Ixd_W_vtl78', duration: 955, title: 'Спокойной ночи, малыши! Тайное всегда становится явным' },
+      { id: 'pL9CZnmEUAE', duration: 665, title: 'Спокойной ночи, малыши! Волшебная сумочка' },
+      { id: '1Tl3-mKwhPQ', duration: 961, title: 'Спокойной ночи, малыши! Прадед Мороз' },
+      { id: 'oZ8LZPAqU0k', duration: 715, title: 'Спокойной ночи, малыши! Говорить или нет?' },
+      { id: 'Z7nXH5_soY0', duration: 1129, title: 'Спокойной ночи, малыши! Странные подарки' },
+      { id: 'KiehtKik5Qo', duration: 437, title: 'Спокойной ночи, малыши! Распродажа' },
+      { id: 'vk9ECN3jjic', duration: 446, title: 'Спокойной ночи, малыши! Викторина' },
+      { id: 'ROoKao0TiXs', duration: 403, title: 'Спокойной ночи, малыши! Страхование от мошенничества' },
+      { id: 'V8uhwsZVi8I', duration: 468, title: 'Спокойной ночи, малыши! Предпринимательство' },
+      { id: '5lmt8m1kICA', duration: 444, title: 'Спокойной ночи, малыши! Теория и практика' },
+      { id: 'BFqE5LElzLg', duration: 413, title: 'Спокойной ночи, малыши! Критическое мышление' },
+      { id: 'tD8z6FuV4zg', duration: 351, title: 'Спокойной ночи, малыши! Все яйца в одну корзину' },
+      { id: 'Ugn8dDsmbkQ', duration: 404, title: 'Спокойной ночи, малыши! Разная цена' },
+      { id: 'bf-racqATDM', duration: 414, title: 'Спокойной ночи, малыши! Предоплата' },
+      { id: 'YIKaETwhiS0', duration: 413, title: 'Спокойной ночи, малыши! Абонемент' },
+      { id: 'Djxqp8qe6EQ', duration: 378, title: 'Спокойной ночи, малыши! Все пошло не по плану' },
+      { id: 'S10jlJTpaQI', duration: 1103, title: 'Спокойной ночи, малыши! Тарелочка-сторож' },
+      { id: 'CiYOVHVWmuo', duration: 703, title: 'Спокойной ночи, малыши! Правда или нет?' },
+      { id: 'CpFjEZzGrUo', duration: 903, title: 'Спокойной ночи, малыши! Неправильное угощение' },
+      { id: '-ACOgxyhgco', duration: 955, title: 'Спокойной ночи, малыши! Чечетка и другие птицы' },
+      { id: 'QyouHwKK08E', duration: 660, title: 'Спокойной ночи, малыши! Вернул, но не вовремя' },
+      { id: '7DxkOYOvP1g', duration: 677, title: 'Спокойной ночи, малыши! Давай мириться' },
+      { id: 'N5Ryan9l4oQ', duration: 667, title: 'Спокойной ночи, малыши! Часы с кукушкой' },
+      { id: 'EWMeSSmpEwE', duration: 693, title: 'Спокойной ночи, малыши! Общая сказка' },
+      { id: 'kgWI-NaDXLo', duration: 741, title: 'Спокойной ночи, малыши! Белая ворона' },
+      { id: 'BC0rfX-VQx4', duration: 700, title: 'Спокойной ночи, малыши! Спорт или искусство' },
+      { id: 'BF3bxCUfJcI', duration: 584, title: 'Спокойной ночи, малыши! Мутабор' },
+      { id: 'DuhnuK_Z3zc', duration: 614, title: 'Спокойной ночи, малыши! Быть в форме' },
+      { id: 'YrueLa0dnqA', duration: 661, title: 'Спокойной ночи, малыши! Загадки друг для друга' },
+      { id: 'GzEVjaCJgdU', duration: 665, title: 'Спокойной ночи, малыши! Листопад' },
+      { id: 'u8lf7oCoQ2k', duration: 589, title: 'Спокойной ночи, малыши! Чёрное море' },
+      { id: 'eNO68guxFck', duration: 587, title: 'Спокойной ночи, малыши! История пазлов' },
+      { id: '2uafRa6yqEU', duration: 952, title: 'Спокойной ночи, малыши! Искатели' },
+      { id: 'Cj2XXh84v_0', duration: 638, title: 'Спокойной ночи, малыши! Очей очарованье' },
+      { id: 'YP7uNAfayts', duration: 623, title: 'Спокойной ночи, малыши! А мы тут плюшками балуемся' },
+      { id: 'dcPY-ZrUoF4', duration: 617, title: 'Спокойной ночи, малыши! В одну строку' },
+      { id: 'XRaFwyL_2jI', duration: 685, title: 'Спокойной ночи, малыши! Мишутка и Федора' },
+      { id: '6sklPzO6XOs', duration: 519, title: 'Спокойной ночи, малыши! Волшебные слова не работают' },
+      { id: 'r29zaeslhfc', duration: 683, title: 'Спокойной ночи, малыши! Мишутка Беспорядкин' },
+      { id: 'qSLFVPq02mU', duration: 566, title: 'Спокойной ночи, малыши! Злюша' },
+      { id: 'K4nmZJ7WMe8', duration: 435, title: 'Спокойной ночи, малыши! Приглашение на пробы' },
+      { id: 'QDHqO29y69E', duration: 456, title: 'Спокойной ночи, малыши! Странная болезнь' },
+      { id: 'CQ60uV--JzE', duration: 459, title: 'Спокойной ночи, малыши! Самое удивительное животное' },
+      { id: 'm6FcQNZptTw', duration: 520, title: 'Спокойной ночи, малыши! Пуганная ворона' },
+      { id: 'CqggQnxUffE', duration: 581, title: 'Спокойной ночи, малыши! Спасибо мышке' },
+      { id: 'OnlRT1QC1Ho', duration: 533, title: 'Спокойной ночи, малыши! Только не об этом!' },
+      { id: 'PWoKx6D1pPE', duration: 544, title: 'Спокойной ночи, малыши! Волшебная шишка' },
+      { id: 'He9JyF1vWhQ', duration: 616, title: 'Спокойной ночи, малыши! Лесной царь' },
+      { id: 'qOUZeepKcag', duration: 370, title: 'Спокойной ночи, малыши! Яблоко и груша' },
+      { id: 'Z8SeQ8qnMaM', duration: 449, title: 'Спокойной ночи, малыши! Кто сорвал соревнования?' },
+      { id: '0woLfon5mOk', duration: 577, title: 'Спокойной ночи, малыши! Ну, держись у меня' },
+      { id: 'OiGP--v4ahc', duration: 568, title: 'Спокойной ночи, малыши! Волшебный зонтик' },
+      { id: 'UQto3PHBu5c', duration: 629, title: 'Спокойной ночи, малыши! Угадай сказку' },
+      { id: 'Y1S1HpiHpFM', duration: 669, title: 'Спокойной ночи, малыши! Анималист' },
+      { id: 'mow7hYBsZLU', duration: 653, title: 'Спокойной ночи, малыши! Мишуткомер' },
+      { id: 'OWcI7cfog4U', duration: 643, title: 'Спокойной ночи, малыши! Ненайденный клад' },
+      { id: 'LLZWyI3Cjy4', duration: 584, title: 'Спокойной ночи, малыши! Не расстраивайся по пустякам' },
+      { id: 'RfPLCKoY0rU', duration: 634, title: 'Спокойной ночи, малыши! Загадочный сюрприз' },
+      { id: '_SaIyAkugfM', duration: 647, title: 'Спокойной ночи, малыши! Если кого-то обидел' },
+      { id: 'VYyVGlPuWE8', duration: 658, title: 'Спокойной ночи, малыши! Общие интересы' },
+      { id: 'vEWNQYS4Rqc', duration: 581, title: 'Спокойной ночи, малыши! Веселые рифмы' },
+      { id: '_Kq7DhyQ9ls', duration: 539, title: 'Спокойной ночи, малыши! Как тут не ругаться!' },
+      { id: 'HxQoG_IMj6Y', duration: 533, title: 'Спокойной ночи, малыши! Поэтический зоопарк' },
+      { id: 'T57NEwOIUBA', duration: 587, title: 'Спокойной ночи, малыши! Огневушка-поскакушка' },
+      { id: '34kbEXSBzCU', duration: 654, title: 'Спокойной ночи, малыши! Везучий степашка!' },
+      { id: 'VVS9ihTPgTA', duration: 671, title: 'Спокойной ночи, малыши! Нехорошо получилось' },
+      { id: 'vNNAog699yg', duration: 682, title: 'Спокойной ночи, малыши! Географические названия' },
+      { id: 'qiS8jXh3NZs', duration: 656, title: 'Спокойной ночи, малыши! Сказки в шкатулке' },
+      { id: 'uwx-RrbvCyE', duration: 594, title: 'Спокойной ночи, малыши! Каркуша на отдыхе' },
+      { id: 'wQGbE_c1T9s', duration: 591, title: 'Спокойной ночи, малыши! Памятники' },
+      { id: 'o4l7phnzCcY', duration: 637, title: 'Спокойной ночи, малыши! Пресная вода' },
+      { id: 'GLkC0ekEsUo', duration: 659, title: 'Спокойной ночи, малыши! Фокусник' },
+      { id: 'aJ-veOQKEY0', duration: 604, title: 'Спокойной ночи, малыши! Утконос' },
+      { id: 'ASY8IhVCFuU', duration: 554, title: 'Спокойной ночи, малыши! Зависть' },
+      { id: '4uMKmC9SZYs', duration: 617, title: 'Спокойной ночи, малыши! Акулы!' },
+      { id: 'UFy7NS6WRVc', duration: 577, title: 'Спокойной ночи, малыши! Зелёный друг' },
+      { id: 'oGBYLpZz1GM', duration: 381, title: 'Спокойной ночи, малыши! Все в одном месте' },
+      { id: 'JrrCMAvn4rI', duration: 396, title: 'Спокойной ночи, малыши! Инвестиции' },
+      { id: '4R5hfZB4CC4', duration: 382, title: 'Спокойной ночи, малыши! Памятка грамотного покупателя' },
+      { id: 'bb-5FfYgfM0', duration: 378, title: 'Спокойной ночи, малыши! Правила рекламы' },
+      { id: 'plx3tUXaWEs', duration: 397, title: 'Спокойной ночи, малыши! Чему учат в школе?' },
+      { id: 'U0f_eWKNxOQ', duration: 380, title: 'Спокойной ночи, малыши! Неопознанные деньги' },
+      { id: '5y5n_wbKHS8', duration: 367, title: 'Спокойной ночи, малыши! Клад и Вклад' },
+      { id: 'AXr2kADjj7o', duration: 404, title: 'Спокойной ночи, малыши! Реклама' },
+      { id: '4tt4XOr4tIk', duration: 404, title: 'Спокойной ночи, малыши! Пассивный доход и пенсия' },
+      { id: 'dvuvIB1-w7M', duration: 432, title: 'Спокойной ночи, малыши! Мотивация' },
+      { id: '8EWQP2Rsgpw', duration: 403, title: 'Спокойной ночи, малыши! Франшиза' },
+      { id: 'J5hSB2y_pLk', duration: 529, title: 'Спокойной ночи, малыши! Багаж' },
+      { id: 'vO9HYgsX7Mw', duration: 486, title: 'Спокойной ночи, малыши! Генеральная уборка' },
+      { id: 'lX46zzj8NBs', duration: 511, title: 'Спокойной ночи, малыши! Сказочная шляпа' },
+      { id: '_7Xt32HTNKQ', duration: 548, title: 'Спокойной ночи, малыши! Не шути на реке' },
+      { id: 'sh8dUp2p6ZA', duration: 684, title: 'Спокойной ночи, малыши! Лесные правила' },
+      { id: 'aEf7cfpRm1U', duration: 659, title: 'Спокойной ночи, малыши! Ель' },
+      { id: 'NR_6MQzQ34Q', duration: 635, title: 'Спокойной ночи, малыши! Самая веселая планета' },
+      { id: 'R1-TeyWy8tk', duration: 587, title: 'Спокойной ночи, малыши! Хрюшины правила' },
+      { id: 'dVeteEhfgNs', duration: 547, title: 'Спокойной ночи, малыши! Волшебные кубики' },
+      { id: '4I5U41HnTAU', duration: 577, title: 'Спокойной ночи, малыши! Велогонка' },
+      { id: 'v56WAUXyTjs', duration: 593, title: 'Спокойной ночи, малыши! Жабы и лягушки' },
+      { id: 'G6N0KQcpD-o', duration: 483, title: 'Спокойной ночи, малыши! Бабочка-морковница' },
+      { id: 'p4jbXGD45tg', duration: 553, title: 'Спокойной ночи, малыши! Доброжелательность' },
+      { id: 'iQsTBAtQ3yc', duration: 528, title: 'Спокойной ночи, малыши! Полярники' },
+      { id: '4i09EQy-Mgk', duration: 420, title: 'Спокойной ночи, малыши! Долг платежом красен' },
+      { id: 'h9LCVpYZ1Mg', duration: 427, title: 'Спокойной ночи, малыши! Упорство и труд' },
+      { id: 'wCW99NCBNJE', duration: 424, title: 'Спокойной ночи, малыши! Льгота' },
+      { id: 'Urjvcgv3plM', duration: 405, title: 'Спокойной ночи, малыши! Кибер-безопасность' },
+      { id: 'FdH0ll79lI0', duration: 384, title: 'Спокойной ночи, малыши! Как вести бюджет?' },
+      { id: 'Q-74mWlcN88', duration: 536, title: 'Спокойной ночи, малыши! Палочка-выручалочка' },
+      { id: 'NeNOn1Fa9II', duration: 547, title: 'Спокойной ночи, малыши! Кувшинки' },
+      { id: 'cRgLdkGYjW0', duration: 583, title: 'Спокойной ночи, малыши! День бабочек' },
+      { id: 'cmBK_ifp8Y4', duration: 494, title: 'Спокойной ночи, малыши! Богатырская сила' },
+      { id: '95262kWtgMA', duration: 489, title: 'Спокойной ночи, малыши! Викторина про животных' },
+      { id: 'PFGFJNq8cG4', duration: 612, title: 'Спокойной ночи, малыши! В лесу' },
+      { id: 'l9MZE93Qse0', duration: 588, title: 'Спокойной ночи, малыши! Пугало Хрюша' },
+      { id: 'AIo0Q4MNpy0', duration: 636, title: 'Спокойной ночи, малыши! Загадочный вечер' },
+      { id: 'FoQgbEmSdlk', duration: 605, title: 'Спокойной ночи, малыши! Спортивные любители' },
+      { id: 'PtKI4wFtep8', duration: 595, title: 'Спокойной ночи, малыши! Зелёная свежесть' },
+      { id: 'z-F5q60SIzA', duration: 620, title: 'Спокойной ночи, малыши! Цветок папоротника' },
+      { id: 'wix63tt41Ow', duration: 507, title: 'Спокойной ночи, малыши! Бумажный кораблик' },
+      { id: '1ZMCCB-ZxNQ', duration: 676, title: 'Спокойной ночи, малыши! Муха-цокотуха' },
+      { id: '08kymuHO5-U', duration: 619, title: 'Спокойной ночи, малыши! Мур-инструктор' },
+      { id: 'JzlJtTxTGoM', duration: 599, title: 'Спокойной ночи, малыши! Таблетки от жадности' },
+      { id: '9SZZw6VixO0', duration: 642, title: 'Спокойной ночи, малыши! Кто-то виноват' },
+      { id: 'kWIEjFm5MCY', duration: 621, title: 'Спокойной ночи, малыши! Как помочь Деду Морозу' },
+      { id: 'tPxciBQ-18Q', duration: 507, title: 'Спокойной ночи, малыши! Уступите бабушке место' },
+      { id: 'ZoxP3Em6jkA', duration: 564, title: 'Спокойной ночи, малыши! Все тайное становится явным' },
+      { id: '1HsPkL4HLMw', duration: 570, title: 'Спокойной ночи, малыши! Загадки' },
+      { id: 'Iv8G-UUg1m8', duration: 397, title: 'Спокойной ночи, малыши! Как обезопасить себя' },
+      { id: '64NgMCHoVVE', duration: 444, title: 'Спокойной ночи, малыши! Медицинское страхование' },
+      { id: '2KuEM6V0j3Y', duration: 420, title: 'Спокойной ночи, малыши! Финансовая пирамида' },
+      { id: 'yZWoagLP8Io', duration: 379, title: 'Спокойной ночи, малыши! Штраф' },
+      { id: 'gBVa42O5jZA', duration: 392, title: 'Спокойной ночи, малыши! Бренд' },
+      { id: 'JmQe0JcQf-w', duration: 368, title: 'Спокойной ночи, малыши! Права покупателей' },
+      { id: '7RSxhqvdaZ8', duration: 384, title: 'Спокойной ночи, малыши! Прибыль' },
+      { id: '0QwtUYh5qW0', duration: 406, title: 'Спокойной ночи, малыши! Мошенники' },
+      { id: 'M7Ri8iTHLf0', duration: 406, title: 'Спокойной ночи, малыши! Конкуренция' },
+      { id: 'TcpXrJb-qMk', duration: 617, title: 'Спокойной ночи, малыши! Картина из деревни' },
+      { id: '-LxsmOnWS9Q', duration: 592, title: 'Спокойной ночи, малыши! Судья' },
+      { id: 'r2fUilVJQoY', duration: 564, title: 'Спокойной ночи, малыши! Орнамент' },
+      { id: 'jFSOpsg5TNY', duration: 684, title: 'Спокойной ночи, малыши! Элексир "Вхрослин"' },
+      { id: 'AnZpAXGEnnM', duration: 657, title: 'Спокойной ночи, малыши! Про воробья' },
+      { id: 'zoQaFDVSGD0', duration: 714, title: 'Спокойной ночи, малыши! Без сладкого' },
+      { id: '6-8RXBE-8PI', duration: 735, title: 'Спокойной ночи, малыши! Фантазёр и сказочник' },
+      { id: 'M5FSK9ypyaI', duration: 758, title: 'Спокойной ночи, малыши! Все тайное становится явным' },
+      { id: '_l9fnpUoe6c', duration: 374, title: 'Спокойной ночи, малыши! ЗОЖкины - Важность физкультуры и спорта' },
+      { id: 'eDwiVvUUlqY', duration: 366, title: 'Спокойной ночи, малыши! ЗОЖкины - Здоровый образ жизни' },
+      { id: 'CBB7KWojIpU', duration: 281, title: 'Спокойной ночи, малыши! ЗОЖкины - Полезные и вредные привычки' },
+      { id: 'CeRA7j_drP0', duration: 399, title: 'Спокойной ночи, малыши! ЗОЖкины - Как помочь при инсульте?' },
+      { id: 'pwkQpUpRFQQ', duration: 442, title: 'Спокойной ночи, малыши! ЗОЖкины - Распорядок дня' },
+      { id: 'WiKl6OgHZV0', duration: 522, title: 'Спокойной ночи, малыши! ЗОЖкины - Почему важен сон' },
+      { id: 'pLs_fksjzT0', duration: 736, title: 'Спокойной ночи, малыши! Фурор!' },
+      { id: 'qKBMgD_5XQ0', duration: 761, title: 'Спокойной ночи, малыши! Где велосипед?' },
+      { id: 'zlW-2Q9vpfg', duration: 644, title: 'Спокойной ночи, малыши! День победы' },
+      { id: 'HTstxe2iFVo', duration: 340, title: 'Спокойной ночи, малыши! Игроблог - Распаковка Кукол Hairdorables' },
+      { id: '66JdPezZbbY', duration: 599, title: 'Спокойной ночи, малыши! Бескорыстная помощь' },
+      { id: 'XKE7BXOd-v4', duration: 686, title: 'Спокойной ночи, малыши! Агар-агар' },
+      { id: 'hS6RZHy0EFk', duration: 577, title: 'Спокойной ночи, малыши! Сказочный спасатель' },
+      { id: 'zuGvlBZAzgs', duration: 677, title: 'Спокойной ночи, малыши! Прыжок во времени' },
+      { id: 'kAWBbUJLibU', duration: 399, title: 'Спокойной ночи, малыши! Игроблог - Распаковка Super 10' },
+      { id: 'NFIQpdMl-uU', duration: 650, title: 'Спокойной ночи, малыши! Дырявая память' },
+      { id: 'sWL8jrQRyDs', duration: 648, title: 'Спокойной ночи, малыши! Сладкая гипотеза' },
+      { id: 'FECRw3s44JI', duration: 693, title: 'Спокойной ночи, малыши! Искусство перевоплощения' },
+      { id: 'RAC4BfE9P8E', duration: 711, title: 'Спокойной ночи, малыши! Корабль "Дружба"' },
+      { id: 'NDcyzhcQidY', duration: 651, title: 'Спокойной ночи, малыши! Загадка на внимание' },
+      { id: 'B8rOGKxVTVs', duration: 636, title: 'Спокойной ночи, малыши! Этичность' },
+      { id: 'D-gMAG8fBjM', duration: 678, title: 'Спокойной ночи, малыши! Корабль пустыни' },
+      { id: 'V8MquUAMHWI', duration: 613, title: 'Спокойной ночи, малыши! Черепаха или улитка?' },
+      { id: 'CMXruVkBPdE', duration: 730, title: 'Спокойной ночи, малыши! Инопланетяне' },
+      { id: 'ZZGYd-M04D8', duration: 560, title: 'Спокойной ночи, малыши! Волшебное зеркальце' },
+      { id: 'AFHI4gIELwc', duration: 724, title: 'Спокойной ночи, малыши! Бессонница' },
+      { id: 'wpM8pb7Aoco', duration: 725, title: 'Спокойной ночи, малыши! Подъемный кран' },
+      { id: 'w0uiDZhNABk', duration: 631, title: 'Спокойной ночи, малыши! Солнце и Луна' },
+      { id: 'J4MpZwPDMmM', duration: 776, title: 'Спокойной ночи, малыши! Грозный Мишутка' },
+      { id: '29Wor1t2dQY', duration: 690, title: 'Спокойной ночи, малыши! Маленький принц' },
+      { id: 'ReoGTDSHdS8', duration: 708, title: 'Спокойной ночи, малыши! Дыр-дыр' },
+      { id: 'p_rp4kgpJCk', duration: 670, title: 'Спокойной ночи, малыши! Шасси отломалось' },
+      { id: 'FzyJ-kG69KQ', duration: 645, title: 'Спокойной ночи, малыши! Полосатый альбом' },
+      { id: '_LIbq-8C_0w', duration: 638, title: 'Спокойной ночи, малыши! Золотая краска' },
+      { id: 'e62tUdo59JY', duration: 681, title: 'Спокойной ночи, малыши! Бармалей' },
+      { id: 'K57WjGCEj2w', duration: 669, title: 'Спокойной ночи, малыши! Изобретения' },
+      { id: 'HpG0jtIAEI4', duration: 581, title: 'Спокойной ночи, малыши! Кто лучше?' },
+      { id: 'iRhg8vU62JI', duration: 640, title: 'Спокойной ночи, малыши! Не мешай' },
+      { id: 'c96YrYdjHN4', duration: 651, title: 'Спокойной ночи, малыши! Каркушина сказка' },
+      { id: 'wOzu5EmHQEY', duration: 841, title: 'Спокойной ночи, малыши! Сказочные подарки' },
+      { id: 'XYQp6YGcONc', duration: 813, title: 'Спокойной ночи, малыши! Суфлер' },
+      { id: '-tWb9O0vkWc', duration: 738, title: 'Спокойной ночи, малыши! Замечания' },
+      { id: 'WdIXFR8kvjc', duration: 819, title: 'Спокойной ночи, малыши! Играть или не играть' },
+      { id: 'k81Ex1swnKk', duration: 916, title: 'Спокойной ночи, малыши! Неволшебный камень' },
+      { id: 'ClG-Bp23VTA', duration: 903, title: 'Спокойной ночи, малыши! Троекратный молодец' },
+      { id: 'ctloQggcIzI', duration: 808, title: 'Спокойной ночи, малыши! Ворона и ворон' },
+      { id: 'cj2c3FrXoMo', duration: 919, title: 'Спокойной ночи, малыши! Мечты сбываются' },
+      { id: 'm3TpwovahZw', duration: 887, title: 'Спокойной ночи, малыши! Больше не дам' },
+      { id: 'HQBAPypLlIo', duration: 420, title: 'Спокойной ночи, малыши! Долг' },
+      { id: 'hyB2ttjGk3w', duration: 367, title: 'Спокойной ночи, малыши! Кибербуллинг' },
+      { id: 'jHCpGEhrhx0', duration: 395, title: 'Спокойной ночи, малыши! Аренда' },
+      { id: 'ykQOluF1qx0', duration: 414, title: 'Спокойной ночи, малыши! Имущество' },
+      { id: 'LJXKqCeRRIs', duration: 394, title: 'Спокойной ночи, малыши! Фальшивые деньги' },
+      { id: '7bgTDt1JRAc', duration: 429, title: 'Спокойной ночи, малыши! Размен денег' },
+      { id: 'teybgvoAckw', duration: 357, title: 'Спокойной ночи, малыши! Управление временем' },
+      { id: 'sI_5Dzfo4uw', duration: 398, title: 'Спокойной ночи, малыши! Банк' },
+      { id: '7SskQxZt3r4', duration: 402, title: 'Спокойной ночи, малыши! Общая цель' },
+      { id: 'ImWwtWU6KXg', duration: 365, title: 'Спокойной ночи, малыши! Цена' },
+      { id: '98c3UDc46Xk', duration: 363, title: 'Спокойной ночи, малыши! Номинал' },
+      { id: 'TOGz_InJvko', duration: 352, title: 'Спокойной ночи, малыши! Скидки и критическое мышление' },
+      { id: 'LdPg9UckYOw', duration: 422, title: 'Спокойной ночи, малыши! Рубль' },
+      { id: 'D0_srCliSk0', duration: 361, title: 'Спокойной ночи, малыши! Валюта' },
+      { id: 'XTdHxUL5Uf8', duration: 1213, title: 'Спокойной ночи, малыши! Промолчала' },
+      { id: 'XYtcMTrWvpQ', duration: 1234, title: 'Спокойной ночи, малыши! Лыжный талант' },
+      { id: 'vemU6ltZWW4', duration: 1156, title: 'Спокойной ночи, малыши! Филя не морж' },
+      { id: '6DemYxs47-M', duration: 1203, title: 'Спокойной ночи, малыши! Маленькое расследование' },
+      { id: 'vntZf0rJZY4', duration: 1220, title: 'Спокойной ночи, малыши! Легкая профессия' },
+      { id: 'GZmLT_mvNYM', duration: 1094, title: 'Спокойной ночи, малыши! Карандашный портрет' },
+      { id: 'SSkbsVer7Pk', duration: 1097, title: 'Спокойной ночи, малыши! Форс мажор' },
+      { id: 'WDLCslPuTLs', duration: 1112, title: 'Спокойной ночи, малыши! Колючее и зеленое' },
+      { id: 'ZLusM4nvjYs', duration: 1179, title: 'Спокойной ночи, малыши! Перестарался' },
+      { id: 'idDi5j9-zAs', duration: 1112, title: 'Спокойной ночи, малыши! Сугроб' },
+      { id: 'j3ici-oyR_c', duration: 1100, title: 'Спокойной ночи, малыши! Мандарины из Морокко' },
+      { id: 'XBXTx8TLULo', duration: 1127, title: 'Спокойной ночи, малыши! Чистюля' },
+      { id: 'Hcfz9MfqCPI', duration: 1145, title: 'Спокойной ночи, малыши! Счетный материал' },
+      { id: 'QYS0Kir_xrM', duration: 1202, title: 'Спокойной ночи, малыши! Машинка нашлась' },
+      { id: 'Muw2v4ZFLFc', duration: 1206, title: 'Спокойной ночи, малыши! Царь зверей' },
+      { id: 'swAW-YJ_OVQ', duration: 1259, title: 'Спокойной ночи, малыши! Мур-архитектор' },
+      { id: 'U60fuNQn5E8', duration: 1195, title: 'Спокойной ночи, малыши! Похищенное ожерелье' },
+      { id: 'X_JGjEiIhe0', duration: 405, title: 'Спокойной ночи, малыши! Мечты сбылись' },
+      { id: 'eHAqBMzSL14', duration: 401, title: 'Спокойной ночи, малыши! 4 К' },
+      { id: 'FTdFBq1AhtI', duration: 372, title: 'Спокойной ночи, малыши! Предприниматель' },
+      { id: 'F0Rc15tlCbg', duration: 401, title: 'Спокойной ночи, малыши! Креативность' },
+      { id: 'AHzKI2_BP54', duration: 389, title: 'Спокойной ночи, малыши! Страхование: викторина' },
+      { id: 'jOHxGDG9NM8', duration: 1218, title: 'Спокойной ночи, малыши! Обманщик' },
+      { id: 'FJanSW3kp_g', duration: 1188, title: 'Спокойной ночи, малыши! Пираты' },
+      { id: 'Y-A7wbdh8BA', duration: 1176, title: 'Спокойной ночи, малыши! Раз в двенадцать лет' },
+      { id: 'fKexKLsA_nE', duration: 1200, title: 'Спокойной ночи, малыши! Победила черепаха' },
+      { id: 'g5ZLi9S66eg', duration: 1085, title: 'Спокойной ночи, малыши! Не в духе' },
+      { id: '3kvjUq8vZJI', duration: 1134, title: 'Спокойной ночи, малыши! Молодильные яблочки' },
+      { id: 'FLHO0sCPq7c', duration: 1222, title: 'Спокойной ночи, малыши! Победа с хитринкой' },
+      { id: 'S8vgQV2y7uQ', duration: 1245, title: 'Спокойной ночи, малыши! Кто это сделал?' },
+      { id: '0zcmCI64LKI', duration: 378, title: 'Спокойной ночи, малыши! Больничный лист' },
+      { id: '74p7wejOFmM', duration: 423, title: 'Спокойной ночи, малыши! План развития' },
+      { id: 'i7NoqE4ZQxw', duration: 383, title: 'Спокойной ночи, малыши! Викторина "Интернет Мошенничество"' },
+      { id: 'D4d2w24gJt4', duration: 357, title: 'Спокойной ночи, малыши! Профессии будущего' },
+      { id: 'vOKVTstin3c', duration: 330, title: 'Спокойной ночи, малыши! Цифровой интеллект' },
+      { id: 'DdRq6v9C1EY', duration: 342, title: 'Спокойной ночи, малыши! Банкомат' },
+      { id: 'MAGh4s_UcZc', duration: 1244, title: 'Спокойной ночи, малыши! Лыжные забавы' },
+      { id: 'icbVdlno7OQ', duration: 1235, title: 'Спокойной ночи, малыши! Под бой курантов' },
+      { id: 'gyGcQ61t7J4', duration: 1164, title: 'Спокойной ночи, малыши! Узоры на стекле' },
+      { id: '9WwU0CTY6iY', duration: 1186, title: 'Спокойной ночи, малыши! Новогодний проект' },
+      { id: '87Js8-e8yGA', duration: 1201, title: 'Спокойной ночи, малыши! Идея от Деда Мороза' },
+      { id: 'X1_tcSzTHlg', duration: 1135, title: 'Спокойной ночи, малыши! Мишутка-Мороз' },
+      { id: '4OI1K78J344', duration: 1177, title: 'Спокойной ночи, малыши! Варежки Деда Мороза' },
+      { id: 'oCt2GvC4g7s', duration: 1173, title: 'Спокойной ночи, малыши! Шаржи и магия' },
+      { id: 'CdVLfUmPz4g', duration: 408, title: 'Спокойной ночи, малыши! ОСАГО' },
+      { id: '0M7iSvhzagc', duration: 1155, title: 'Спокойной ночи, малыши! Ускользающая красота' },
+      { id: 'MVfxWySbEf4', duration: 1144, title: 'Спокойной ночи, малыши! Нарядили ёлку' },
+      { id: 'QSlgbIEG4L8', duration: 1159, title: 'Спокойной ночи, малыши! Подарок из Италии' },
+      { id: 'Bu6QAFpsKsY', duration: 1162, title: 'Спокойной ночи, малыши! Щелкунчик' },
+      { id: 'xcLUwqDH26E', duration: 1144, title: 'Спокойной ночи, малыши! Свитерочек' },
+      { id: 'wuV76wXWXfo', duration: 377, title: 'Спокойной ночи, малыши! Онлайн обучение' },
+      { id: 'ufOJRhGVLlk', duration: 1074, title: 'Спокойной ночи, малыши! Богатыри' },
+      { id: 'LvUHEttg4pI', duration: 379, title: 'Спокойной ночи, малыши! Командная работа' },
+      { id: 'IDn58sB9Rc4', duration: 1117, title: 'Спокойной ночи, малыши! Не доделал' },
+      { id: 'nfY1w7GJdhA', duration: 404, title: 'Спокойной ночи, малыши! Человеческий капитал' },
+      { id: 'k8HiGypVjVs', duration: 1152, title: 'Спокойной ночи, малыши! Не было бы счастья' },
+      { id: 'CCzu75BMQrc', duration: 378, title: 'Спокойной ночи, малыши! Деньги. Викторина' },
+      { id: 'A8MZSsRSeCU', duration: 359, title: 'Спокойной ночи, малыши! Ссылки на вирусы' },
+      { id: 'zfg7vmkdzbU', duration: 417, title: 'Спокойной ночи, малыши! Мечта Мишутки' },
+      { id: '_urdN3RrjyE', duration: 391, title: 'Спокойной ночи, малыши! Биометрия' },
+      { id: 'xEKwpss9MBA', duration: 1202, title: 'Спокойной ночи, малыши! Украшение' },
+      { id: 'OyHUgWHxjaA', duration: 331, title: 'Спокойной ночи, малыши! Оплата телефоном' },
+      { id: 'BLQ_x5gbEB4', duration: 1231, title: 'Спокойной ночи, малыши! Лучший сон' },
+      { id: 'flOY9nI3glo', duration: 1189, title: 'Спокойной ночи, малыши! Небоскреб' },
+      { id: 'jvX0FghOzaI', duration: 388, title: 'Спокойной ночи, малыши! Банковская карта. Викторина' },
+      { id: 'H4KTmnoeFjM', duration: 388, title: 'Спокойной ночи, малыши! Интернет' },
+      { id: '7xVf_9IYCz8', duration: 1231, title: 'Спокойной ночи, малыши! Посмеялся' },
+      { id: 's0hX6gK1z60', duration: 1233, title: 'Спокойной ночи, малыши! Персональный тренажер' },
+      { id: '-Z_7erDsBZs', duration: 1195, title: 'Спокойной ночи, малыши! Хрюшин блог' },
+      { id: 'd4h-7G1SADs', duration: 1223, title: 'Спокойной ночи, малыши! Чей домик?' },
+      { id: 'H1rwC4ZbLLA', duration: 1225, title: 'Спокойной ночи, малыши! Будничный подарок' },
+      { id: '45xhR7Bj9cU', duration: 1132, title: 'Спокойной ночи, малыши! Кто быстрее' },
+      { id: 'ixhdXHvKy8U', duration: 1160, title: 'Спокойной ночи, малыши! Новая машинка' },
+      { id: 'IRbRW64nmKU', duration: 1173, title: 'Спокойной ночи, малыши! Мушкетер и индеец' },
+      { id: 'W9PSCjRriMs', duration: 1208, title: 'Спокойной ночи, малыши! Место обитания' },
+      { id: 'isKcjmY9amI', duration: 1206, title: 'Спокойной ночи, малыши! Загадка на внимание' },
+      { id: 'vbNqQCeDyGM', duration: 1153, title: 'Спокойной ночи, малыши! Все не вовремя' },
+      { id: 'S1HJd3S6KSA', duration: 1159, title: 'Спокойной ночи, малыши! Не новая машина' },
+      { id: 'skzAJrn7r8E', duration: 1116, title: 'Спокойной ночи, малыши! Книжные приключения' },
+      { id: 'YQuCnMYsJgU', duration: 1265, title: 'Спокойной ночи, малыши! Инопланетяне' },
+      { id: 'zBJBHoHYLo0', duration: 1251, title: 'Спокойной ночи, малыши! Свой праздник' },
+      { id: 'GBXPlNQ4bbU', duration: 1276, title: 'Спокойной ночи, малыши! Хорошие манеры' },
+      { id: '9-EZxTacRYY', duration: 1270, title: 'Спокойной ночи, малыши! Совсем не тихий' },
+      { id: 'e8jhGHAmNt4', duration: 1122, title: 'Спокойной ночи, малыши! Степашка потерялся' },
+      { id: 'G_htyHHvDRI', duration: 1132, title: 'Спокойной ночи, малыши! Мишуткино счастье' },
+      { id: 'AaC_RAOVbjE', duration: 1073, title: 'Спокойной ночи, малыши! Как хорошо, что опоздал' },
+      { id: 'DqK9RjvCnkc', duration: 1138, title: 'Спокойной ночи, малыши! Плюсы и Минусы' },
+      { id: 'TqtUh3pIwEE', duration: 1145, title: 'Спокойной ночи, малыши! Сказочно и географично' },
+      { id: 'GnWPnGuS54E', duration: 1186, title: 'Спокойной ночи, малыши! Зонтик' },
+      { id: 'XXDRII7Ef50', duration: 1189, title: 'Спокойной ночи, малыши! Непослушный мяч' },
+      { id: 'tmYQC-FKcBk', duration: 1202, title: 'Спокойной ночи, малыши! Потерянный бантик' },
+      { id: '_vaXB9cpdLA', duration: 1214, title: 'Спокойной ночи, малыши! Разбор полетов' },
+      { id: 'dai7nfFOLko', duration: 1236, title: 'Спокойной ночи, малыши! Похвала' },
+      { id: 'YRT51Lfkf48', duration: 1309, title: 'Спокойной ночи, малыши! Куклы живые' },
+      { id: '3FbcJsIwzSU', duration: 1241, title: 'Спокойной ночи, малыши! Страусу можно' },
+      { id: 'KR25yKSW0yc', duration: 1252, title: 'Спокойной ночи, малыши! Кто пролил краску' },
+      { id: 'g4Fa73bymVQ', duration: 1225, title: 'Спокойной ночи, малыши! Необычный дар' },
+      { id: 'A83xEJQpNGI', duration: 1198, title: 'Спокойной ночи, малыши! Пуганная ворона' },
+      { id: 'AFm_2LvPVMA', duration: 1255, title: 'Спокойной ночи, малыши! Профессор сказочных наук' },
+      { id: 'aSvi2w6lkAo', duration: 1241, title: 'Спокойной ночи, малыши! Богатырский мастер-класс' },
+      { id: '1icCqaJcCrQ', duration: 1222, title: 'Спокойной ночи, малыши! Почему не падают облака' },
+      { id: 'sZMYRPLxouQ', duration: 1190, title: 'Спокойной ночи, малыши! Автограф' },
+      { id: 'SYa4cMNV7EU', duration: 1240, title: 'Спокойной ночи, малыши! Запасной' },
+      { id: 'HhMv8h_qBWw', duration: 1183, title: 'Спокойной ночи, малыши! Самый медленный Хрюша' },
+      { id: 'SnILvY5tEU4', duration: 1209, title: 'Спокойной ночи, малыши! Плохой-хороший' },
+      { id: 'MfYA_niHGXY', duration: 1204, title: 'Спокойной ночи, малыши! Вежливые пираты' },
+      { id: 'Fynayz5C0eI', duration: 1211, title: 'Спокойной ночи, малыши! А мяч-то и не заметил' },
+      { id: 'QcW4cIiA5b0', duration: 1255, title: 'Спокойной ночи, малыши! Напоминалка' },
+      { id: 'odDA2d8oZCI', duration: 1250, title: 'Спокойной ночи, малыши! Победитель страха' },
+      { id: 'HXG69nI-uxc', duration: 1153, title: 'Спокойной ночи, малыши! Портрет муравья' },
+      { id: 'iuHerMXlb48', duration: 1193, title: 'Спокойной ночи, малыши! Мяч и кисточка' },
+      { id: 'mNVvedh-etA', duration: 1172, title: 'Спокойной ночи, малыши! Грибы-притворщики' },
+      { id: 'IA3QiHVarE8', duration: 1193, title: 'Спокойной ночи, малыши! Случай в парке' },
+      { id: 'Td-zx7eFBAg', duration: 1184, title: 'Спокойной ночи, малыши! Чего нет у океана?' },
+      { id: 'yEhGEB4w3yA', duration: 1217, title: 'Спокойной ночи, малыши! Верю-не верю' },
+      { id: 'SCYuefpg9Ec', duration: 1243, title: 'Спокойной ночи, малыши! Не торопись с ответом' },
+      { id: '8duZ0w0AIoU', duration: 1256, title: 'Спокойной ночи, малыши! Бессмыслица' },
+      { id: 'LL9t-CEO_Uw', duration: 1254, title: 'Спокойной ночи, малыши! Кошки большие и малые' },
+      { id: 'VANgipIpUAw', duration: 1273, title: 'Спокойной ночи, малыши! Слоновая сказка' },
+      { id: 'FzIDNaGOy_s', duration: 1248, title: 'Спокойной ночи, малыши! Отгадывательная выставка' },
+      { id: 'uH793xtlwfY', duration: 1297, title: 'Спокойной ночи, малыши! Посмотри со стороны' },
+      { id: 'P21HjyNJNwM', duration: 1195, title: 'Спокойной ночи, малыши! Жалоба доктору' },
+      { id: 'PZcwbeZvbt0', duration: 1167, title: 'Спокойной ночи, малыши! Любопытные носы' },
+      { id: 'aunIhmr--fk', duration: 662, title: 'Спокойной ночи, малыши! Угадай, кто ты' },
+      { id: 'DPkqhqdsvDY', duration: 686, title: 'Спокойной ночи, малыши! Прыгучие слова' },
+      { id: 'PVRqZxoyo_o', duration: 672, title: 'Спокойной ночи, малыши! Бегемотик улетел' },
+      { id: 'B1dFDdk-SgQ', duration: 714, title: 'Спокойной ночи, малыши! Разные интересы' },
+      { id: 'BvcvOoc2qrI', duration: 687, title: 'Спокойной ночи, малыши! Сонный вратарь' },
+      { id: 'yWYcHUV_XxM', duration: 647, title: 'Спокойной ночи, малыши! Мастер считать ворон' },
+      { id: 'b4hNc4SeEA4', duration: 404, title: 'Спокойной ночи, малыши! Полезные правила' },
+      { id: '8rzggD1IvZ4', duration: 666, title: 'Спокойной ночи, малыши! Вертолетик улетел' },
+      { id: 'Wz7XHEW00LU', duration: 663, title: 'Спокойной ночи, малыши! Кто как разговаривает?' },
+      { id: '5LV_VM6DH84', duration: 725, title: 'Спокойной ночи, малыши! Чей мяч' },
+      { id: 'ddVMSfdVbHc', duration: 716, title: 'Спокойной ночи, малыши! Мечты' },
+      { id: 'J5zN7aZBWxc', duration: 716, title: 'Спокойной ночи, малыши! Эффект неожиданности' },
+      { id: 'X-TFZ32cgMA', duration: 333, title: 'Спокойной ночи, малыши! Соседи по планете' },
+      { id: 'dRmERMUlLDY', duration: 701, title: 'Спокойной ночи, малыши! Сказочный вечер' },
+      { id: 'qyXfqJ84DCg', duration: 666, title: 'Спокойной ночи, малыши! Поздравь меня!' },
+      { id: 'vW6hx57SN18', duration: 678, title: 'Спокойной ночи, малыши! Кроссворд про собак' },
+      { id: 'OshxtRJxCnc', duration: 668, title: 'Спокойной ночи, малыши! Два капитана' },
+      { id: 'yqhLn5o0mS4', duration: 661, title: 'Спокойной ночи, малыши! Сломанный цветочек' },
+      { id: 'efVx8QkrLNM', duration: 668, title: 'Спокойной ночи, малыши! Победитель Каркуша' },
+      { id: 'MvwY1XL8CLQ', duration: 633, title: 'Спокойной ночи, малыши! Рыбалка' },
+      { id: 'dKZe-VdOUyo', duration: 658, title: 'Спокойной ночи, малыши! Паром' },
+      { id: 'JxGKmoGURec', duration: 679, title: 'Спокойной ночи, малыши! Малинник и муравейник' },
+      { id: 'eu7WXUk_3RI', duration: 752, title: 'Спокойной ночи, малыши! Осторожно, крапива!' },
+      { id: 'svU8pQQnlpA', duration: 676, title: 'Спокойной ночи, малыши! Угадай, кто это?' },
+      { id: 'I_WC5D2X2QY', duration: 618, title: 'Спокойной ночи, малыши! Медовая песня' },
+      { id: 'Z--dbeFslR4', duration: 738, title: 'Спокойной ночи, малыши! Правила дорожного движения' },
+      { id: 'slcWmwlknZc', duration: 630, title: 'Спокойной ночи, малыши! Десерт' },
+      { id: 'PGwLOFTOHfM', duration: 681, title: 'Спокойной ночи, малыши! Необычная клумба' },
+      { id: 'Ldh2xN3AKFs', duration: 411, title: 'Спокойной ночи, малыши! Страхование здоровья' },
+      { id: 'M6A9QuUcjOI', duration: 374, title: 'Спокойной ночи, малыши! Семейный бюджет' },
+      { id: 'n2meCwyDihc', duration: 390, title: 'Спокойной ночи, малыши! Страхование' },
+      { id: 'HT6pUSmcQZM', duration: 431, title: 'Спокойной ночи, малыши! Пирамида потребностей' },
+      { id: 'XpIt2tVECDo', duration: 378, title: 'Спокойной ночи, малыши! Звонок мошенников' },
+      { id: '6P8sfYaZJv8', duration: 353, title: 'Спокойной ночи, малыши! Безналичный расчет' },
+      { id: 'V_luqesUYAs', duration: 355, title: 'Спокойной ночи, малыши! Копить не получается' },
+      { id: '7Xs9LdXIlQo', duration: 370, title: 'Спокойной ночи, малыши! Налоги' },
+      { id: 'qvwQRB1V84M', duration: 387, title: 'Спокойной ночи, малыши! Как составить пароль?' },
+      { id: 'dNZgSOjGd5k', duration: 341, title: 'Спокойной ночи, малыши! Критическое мышление' },
+      { id: 'APy8wOhmXbY', duration: 367, title: 'Спокойной ночи, малыши! Цифровые следы' },
+      { id: 'lvJ9yIdJLsw', duration: 355, title: 'Спокойной ночи, малыши! Касса самообслуживания' },
+      { id: 'Np3tgrpmtCk', duration: 349, title: 'Спокойной ночи, малыши! Снифферинг' },
+      { id: 'OdDJhy36nW4', duration: 358, title: 'Спокойной ночи, малыши! Робот. Знакомство' },
+      { id: 'dI9pvpt44a8', duration: 365, title: 'Спокойной ночи, малыши! Когда заканчивается детство?' },
+      { id: 'szHSD6pNCqY', duration: 393, title: 'Спокойной ночи, малыши! Управление временем' },
+      { id: '0SMjZ_rb5fI', duration: 402, title: 'Спокойной ночи, малыши! Навыки коммуникации' },
+      { id: 'VjLl8UWGm3Q', duration: 391, title: 'Спокойной ночи, малыши! Как правильно ставить цели?' },
+      { id: 'AIR8Y5-jz-k', duration: 331, title: 'Спокойной ночи, малыши! Как экономить?' },
+      { id: 'JhX7ikUPXiE', duration: 362, title: 'Спокойной ночи, малыши! Банковская карта' },
+      { id: 'M0T7NdFTNwo', duration: 325, title: 'Спокойной ночи, малыши! Подушка безопасности' },
+      { id: 'AH5snMc67m4', duration: 345, title: 'Спокойной ночи, малыши! Где хранить деньги?' },
+      { id: 'Ppg1n8M_p5o', duration: 389, title: 'Спокойной ночи, малыши! Расходы' },
+      { id: '1Kcn5o_4YWo', duration: 375, title: 'Спокойной ночи, малыши! Доход' },
+      { id: 'MtBznmgDzy0', duration: 394, title: 'Спокойной ночи, малыши! Копилка' },
+      { id: 'qWYyGcSSIes', duration: 324, title: 'Спокойной ночи, малыши! Потребности и желания' },
+      { id: 'TkWWEL50nOU', duration: 359, title: 'Спокойной ночи, малыши! Сдача' },
+      { id: 'QcSn4Q-6YN0', duration: 389, title: 'Спокойной ночи, малыши! Зачем нужны деньги?' },
+      { id: '-HNxl9gcMPA', duration: 737, title: 'Спокойной ночи, малыши! Колесо' },
+      { id: 'GC70PxO2wlo', duration: 632, title: 'Спокойной ночи, малыши! Спасательная операция' },
+      { id: 'QJECwu3s4FU', duration: 795, title: 'Спокойной ночи, малыши! Любимые герои' },
+      { id: 'RKHlIU91sU8', duration: 770, title: 'Спокойной ночи, малыши! Друг всегда друг' },
+      { id: 'TxQdiMCspy0', duration: 785, title: 'Спокойной ночи, малыши! Особенные птицы' },
+      { id: 'hmmrBCJQyJs', duration: 700, title: 'Спокойной ночи, малыши! Без обид' },
+      { id: 'xzW9aTP2pEY', duration: 662, title: 'Спокойной ночи, малыши! Старые игрушки' },
+      { id: 'mKyp3qcIvp4', duration: 701, title: 'Спокойной ночи, малыши! Волшебная математика' },
+      { id: 'eDtOzchy664', duration: 711, title: 'Спокойной ночи, малыши! Мур-сочинитель' },
+      { id: 'Vl-aM1TVIg0', duration: 701, title: 'Спокойной ночи, малыши! Вредный доктор' },
+      { id: 'uwJ0KDuawwo', duration: 730, title: 'Спокойной ночи, малыши! Делиться или нет' },
+      { id: 'AM2R0lSbgf4', duration: 673, title: 'Спокойной ночи, малыши! Сколько роешков' },
+      { id: 'G-RbmRXzZfc', duration: 648, title: 'Спокойной ночи, малыши! Мульткроссворд' },
+      { id: '8tP7Dlv3tzk', duration: 700, title: 'Спокойной ночи, малыши! Зачем ему колючки?' },
+      { id: '3vUylMEsNdY', duration: 663, title: 'Спокойной ночи, малыши! Больные зубы' },
+      { id: '8tiBawYzAcU', duration: 670, title: 'Спокойной ночи, малыши! Скомканная бумага' },
+      { id: 'YvOUY-4ZTpw', duration: 736, title: 'Спокойной ночи, малыши! Филю не обманешь' },
+      { id: 'sc-aBzLjNEg', duration: 690, title: 'Спокойной ночи, малыши! Хрюшин музей' },
+      { id: 'nJy0sas0RNA', duration: 626, title: 'Спокойной ночи, малыши! Фокусы' },
+      { id: 'jh_CvBHBaLA', duration: 636, title: 'Спокойной ночи, малыши! Почему листья желтеют?' },
+      { id: 'ZQBQ6S6_lkg', duration: 694, title: 'Спокойной ночи, малыши! Ай да молодец!' },
+      { id: 'ypbYhPniWKQ', duration: 673, title: 'Спокойной ночи, малыши! "Не хочу" бывает разным' },
+      { id: 'gJfedImE1n8', duration: 678, title: 'Спокойной ночи, малыши! Лужа' },
+      { id: 'pgipRcf70yA', duration: 644, title: 'Спокойной ночи, малыши! Вежливость' },
+      { id: 'dkAG1Rmt_RM', duration: 631, title: 'Спокойной ночи, малыши! Кто умеет летать?' },
+      { id: '8FHyGeHcIjY', duration: 662, title: 'Спокойной ночи, малыши! Совы и жаворонки' },
+      { id: '3Ru2w3C7es4', duration: 700, title: 'Спокойной ночи, малыши! Кукла Элеонора' },
+      { id: 'w2EBILnWzlI', duration: 689, title: 'Спокойной ночи, малыши! Отрицательная роль' },
+      { id: 'bxgWUyh6zsc', duration: 624, title: 'Спокойной ночи, малыши! Велогонщики' },
+      { id: '9tpCBukdNx4', duration: 687, title: 'Спокойной ночи, малыши! Детские мечты' },
+      { id: 'O8MU6TNZrAw', duration: 658, title: 'Спокойной ночи, малыши! Правила дорожного движения' },
+      { id: 'OXQoLOkbf54', duration: 692, title: 'Спокойной ночи, малыши! Необыкновенный дар' },
+      { id: 'y-IPBkFYW9M', duration: 696, title: 'Спокойной ночи, малыши! Остров сокровищ' },
+      { id: '2ccl7xjl4f8', duration: 708, title: 'Спокойной ночи, малыши! Почта' },
+      { id: 'tO3Rp3v119E', duration: 689, title: 'Спокойной ночи, малыши! Ленивый лентяй' },
+      { id: 'dZ6nMiqBYO8', duration: 652, title: 'Спокойной ночи, малыши! Кто сильнее' },
+      { id: 'B6TFT6fBGok', duration: 707, title: 'Спокойной ночи, малыши! Поединок' },
+      { id: 'asSmJ3ldbwI', duration: 726, title: 'Спокойной ночи, малыши! Артемон и другие' },
+      { id: 'cXvz7ahun9U', duration: 716, title: 'Спокойной ночи, малыши! Щи для Надюши' },
+      { id: '0F_jrzzvvPw', duration: 708, title: 'Спокойной ночи, малыши! Почему наступает осень?' },
+      { id: 'kjLOMYzT29U', duration: 735, title: 'Спокойной ночи, малыши! Удивительно' },
+      { id: 'M96YRmkmJp4', duration: 644, title: 'Спокойной ночи, малыши! Если потерялся' },
+      { id: 'vPvg8vglwgE', duration: 687, title: 'Спокойной ночи, малыши! Фотосессия' },
+      { id: 'GycRTZ8UtAM', duration: 685, title: 'Спокойной ночи, малыши! Время и часы' },
+      { id: 'P_P63kU-UHA', duration: 679, title: 'Спокойной ночи, малыши! Запасы на зиму' },
+      { id: 'YLnQBPsx8F0', duration: 662, title: 'Спокойной ночи, малыши! Планеты Солнечной системы' },
+      { id: 'yVY3uL05JJg', duration: 680, title: 'Спокойной ночи, малыши! Мур взял фотоаппарат без спроса' },
+      { id: 'kYnlSr1OXng', duration: 797, title: 'Спокойной ночи, малыши! Охота на щуку' },
+      { id: 'sjJYC6Vl5_M', duration: 731, title: 'Спокойной ночи, малыши! Сундук' },
+      { id: 'nAv-tlQHf8E', duration: 776, title: 'Спокойной ночи, малыши! День России' },
+      { id: 'p2X1iJo2bqA', duration: 727, title: 'Спокойной ночи, малыши! В плену у компьютера' },
+      { id: 'MV0iXoxl4e0', duration: 766, title: 'Спокойной ночи, малыши! Волк и семеро тигрят' },
+      { id: 'zBVyIQ5P1AY', duration: 772, title: 'Спокойной ночи, малыши! Новая игра в кубик' },
+      { id: 'yJfPpKJiOXs', duration: 708, title: 'Спокойной ночи, малыши! Хрюша и пружинка' },
+      { id: 'xuzK2FFQ7Ys', duration: 758, title: 'Спокойной ночи, малыши! Хрюша-волшебник' },
+      { id: 'gszc17ev278', duration: 680, title: 'Спокойной ночи, малыши! Без крыльев, а летает' },
+      { id: 'GE5-KK-bvEc', duration: 702, title: 'Спокойной ночи, малыши! Умей признать свои ошибки' },
+      { id: 'C2e1xLL3vv8', duration: 740, title: 'Спокойной ночи, малыши! Подарок другу' },
+      { id: 'kcQ3Y8UkC_0', duration: 781, title: 'Спокойной ночи, малыши! Волшебная палочка' },
+      { id: '4jx8R5q-BfQ', duration: 760, title: 'Спокойной ночи, малыши! День защиты детей' },
+      { id: 'FfKE4LTAo70', duration: 795, title: 'Спокойной ночи, малыши! Как вести себя в лесу' },
+      { id: 'stQcm0gKQPA', duration: 833, title: 'Спокойной ночи, малыши! Кого поймал Хрюша?' },
+      { id: '1mm5OPH7xQg', duration: 817, title: 'Спокойной ночи, малыши! Правила игры' },
+      { id: '21BDi_d-9cg', duration: 779, title: 'Спокойной ночи, малыши! Хрюша-тренер' },
+      { id: '02WvKrJ5Ezo', duration: 789, title: 'Спокойной ночи, малыши! Прокатились с ветерком' },
+      { id: 'AymtZ5UiESU', duration: 825, title: 'Спокойной ночи, малыши! Привидение' },
+      { id: 'PHWGJwqrz0Q', duration: 858, title: 'Спокойной ночи, малыши! По Щучьему велению' },
+      { id: '6X7SsN6BknM', duration: 842, title: 'Спокойной ночи, малыши! Урок русского языка' },
+      { id: 'Fd78PiPIBg8', duration: 805, title: 'Спокойной ночи, малыши! Где хранить гвозди?' },
+      { id: 'jj0taePHT0A', duration: 848, title: 'Спокойной ночи, малыши! Весенние цветы' },
+      { id: 'TczC-M11__E', duration: 807, title: 'Спокойной ночи, малыши! Розыск пропавших вещей' },
+      { id: 'TbqYfXFuJJQ', duration: 816, title: 'Спокойной ночи, малыши! Кружите меня' },
+      { id: 'RFsXLYqA7Aw', duration: 840, title: 'Спокойной ночи, малыши! Гром и молния' },
+      { id: 'Qt1MeJ5KgeI', duration: 761, title: 'Спокойной ночи, малыши! Новая игра' },
+      { id: '7gu1bsaY2ZQ', duration: 851, title: 'Спокойной ночи, малыши! Конфеты для лешего' },
+      { id: 'cgyuk2hLyuM', duration: 768, title: 'Спокойной ночи, малыши! Важные дела' },
+      { id: 'fedh5Ci72iw', duration: 747, title: 'Спокойной ночи, малыши! Маленькая неправда' },
+      { id: 'W4EF9o_QxuQ', duration: 758, title: 'Спокойной ночи, малыши! Кто виноват ?' },
+      { id: 'o0NwMR0vMnE', duration: 801, title: 'Спокойной ночи, малыши! Сим-сим, откройся!' },
+      { id: 'aBKoujIQd3E', duration: 859, title: 'Спокойной ночи, малыши! Отчего крылья вырастают?' },
+      { id: 'SlvZAfE3rDw', duration: 900, title: 'Спокойной ночи, малыши! Не просто платочек' },
+      { id: 'yCdriKm9RVU', duration: 843, title: 'Спокойной ночи, малыши! Лужемеры' },
+      { id: 'RA4aYqBj2E4', duration: 846, title: 'Спокойной ночи, малыши! Хвост для Каркуши' },
+      { id: 'FQumWtiZvhA', duration: 826, title: 'Спокойной ночи, малыши! Первомай' },
+      { id: 'kTxC8JSEDrY', duration: 829, title: 'Спокойной ночи, малыши! Желание' },
+      { id: 'mLz9v9vjVig', duration: 809, title: 'Спокойной ночи, малыши! Необычные гонки' },
+      { id: 'oY6AfLEuMaQ', duration: 806, title: 'Спокойной ночи, малыши! Подарок для настроения' },
+      { id: '_aSA4-qldHA', duration: 988, title: 'Спокойной ночи, малыши! День подснежника' },
+      { id: 'eJtBIe5aHVg', duration: 699, title: 'Спокойной ночи, малыши! Кто старое помянет' },
+      { id: 'Pol-ypD6S_o', duration: 733, title: 'Спокойной ночи, малыши! Червячок' },
+      { id: 'iU3WMJQsFIA', duration: 720, title: 'Спокойной ночи, малыши! Лучше вместе' },
+      { id: 'A6MYSatIYdw', duration: 927, title: 'Спокойной ночи, малыши! Невооружённым глазом' },
+      { id: 'TQQpPZIYNkI', duration: 754, title: 'Спокойной ночи, малыши! Неряхам в космосе не место' },
+      { id: 'ccGC-YiYnfs', duration: 874, title: 'Спокойной ночи, малыши! Шлем и каска' },
+      { id: 'Pi8i7CFz-R8', duration: 907, title: 'Спокойной ночи, малыши! Хитрина' },
+      { id: 'AE5rFEGJYA4', duration: 611, title: 'Спокойной ночи, малыши! Синее озеро' },
+      { id: 'mfIYilWXuiE', duration: 732, title: 'Спокойной ночи, малыши! Загадки про сказки' },
+      { id: 'Dd4gzS4ZkD4', duration: 734, title: 'Спокойной ночи, малыши! Чуть-чуть забыл' },
+      { id: 'bcA92cne9-g', duration: 639, title: 'Спокойной ночи, малыши! Путешествие с десертом' },
+      { id: 'BrREWI8PdhM', duration: 774, title: 'Спокойной ночи, малыши! С днём рождения, Андерсен!' },
+      { id: 'bZsqe_tU8vM', duration: 845, title: 'Спокойной ночи, малыши! Недокрасил или перекрасил' },
+      { id: 'Pwt9dwvcLXo', duration: 670, title: 'Спокойной ночи, малыши! Где находится центр?' },
+      { id: '-Cs8dcbkGDE', duration: 678, title: 'Спокойной ночи, малыши! Грачи прилетели' },
+      { id: '5do1usjt5H4', duration: 728, title: 'Спокойной ночи, малыши! Ни за что не буду' },
+      { id: 'j28ZZb_Oilw', duration: 757, title: 'Спокойной ночи, малыши! Какие гнёзда вьёт кукушка' },
+      { id: 'uNjpi6PRQzE', duration: 768, title: 'Спокойной ночи, малыши! Дом-машина' },
+      { id: '7mTNPDbC9Go', duration: 768, title: 'Спокойной ночи, малыши! Сказочные озёра' },
+      { id: 'If8tI0HMbq0', duration: 750, title: 'Спокойной ночи, малыши! Научи меня рычать' },
+      { id: '6_-JXQTl-Bo', duration: 768, title: 'Спокойной ночи, малыши! Снег - он какой?' },
+      { id: 'mnH9Sd-axwA', duration: 737, title: 'Спокойной ночи, малыши! Летает без крыльев' },
+      { id: 'G1SnmSX-RvA', duration: 777, title: 'Спокойной ночи, малыши! Рыцарский турнир - Поздравление на 8 Марта' },
+      { id: 'O_1jjoNFAz4', duration: 750, title: 'Спокойной ночи, малыши! Готовимся к 8 Марта' },
+      { id: '8qJCb78HZTo', duration: 695, title: 'Спокойной ночи, малыши! с Казбеком - Спутники' },
+      { id: 'TwY0w2iUces', duration: 723, title: 'Спокойной ночи, малыши! с Карамелькой - Игрушки для малышей' },
+      { id: 'CrYUe44h0hM', duration: 781, title: 'Спокойной ночи, малыши! Мираж' },
+      { id: '0EyEiNZv9VQ', duration: 739, title: 'Спокойной ночи, малыши! Вовсе не мусор' },
+      { id: 'R8X_Q4QMlxQ', duration: 1098, title: 'Спокойной ночи, малыши! Жирное пятно' },
+      { id: 'x5BTiNoMgyI', duration: 1038, title: 'Спокойной ночи, малыши! Сам не "ам" и другому не дам!' },
+      { id: 'JtRz8VuoXT8', duration: 1045, title: 'Спокойной ночи, малыши! Семь раз отмерь' },
+      { id: 'OrdzYtPC_Bw', duration: 1031, title: 'Спокойной ночи, малыши! Так себе машинка' },
+      { id: '7qF631oAsw8', duration: 1010, title: 'Спокойной ночи, малыши! Не бегать две недели' },
+      { id: 'UtqaeJST1Mo', duration: 1047, title: 'Спокойной ночи, малыши! Забытая профессия' },
+      { id: 'cgAoyfOwUtA', duration: 1021, title: 'Спокойной ночи, малыши! Кто украл тотем?' },
+      { id: 'Iz1hIwTxt7w', duration: 1018, title: 'Спокойной ночи, малыши! Непослушные сказки' },
+      { id: 'iK4eJwFP-Hg', duration: 1044, title: 'Спокойной ночи, малыши! Какой колокольчик не звенит?' },
+      { id: 'wsAQmrtk5UE', duration: 1019, title: 'Спокойной ночи, малыши! Обманчивый месяц' },
+      { id: '_XjYJF51U5Q', duration: 1028, title: 'Спокойной ночи, малыши! Защитник отечества' },
+      { id: 'gY5dRyjk860', duration: 1039, title: 'Спокойной ночи, малыши! Ледяной корабль' },
+      { id: 'tt-8fLsatbI', duration: 1023, title: 'Спокойной ночи, малыши! Полуприпрятал' },
+      { id: 'nNUJSa8MCRc', duration: 1042, title: 'Спокойной ночи, малыши! Весёлые плаксы' },
+      { id: '-Sg_FujAMFw', duration: 1047, title: 'Спокойной ночи, малыши! Он не идёт, а прыгает' },
+      { id: 'IR9yxuuMOvM', duration: 1021, title: 'Спокойной ночи, малыши! Хочу быть маленькой' },
+      { id: 'VIMUsacrim4', duration: 959, title: 'Спокойной ночи, малыши! Предподарок' },
+      { id: 'IGOh76Eun6U', duration: 941, title: 'Спокойной ночи, малыши! День рождения канала Карусель' },
+      { id: 'Z-kOXf7GV8s', duration: 977, title: 'Спокойной ночи, малыши! Исполнение желание' },
+      { id: '9eUUcbubTk8', duration: 978, title: 'Спокойной ночи, малыши! Итоги года' },
+      { id: 'Nsqryu8QusE', duration: 1019, title: 'Спокойной ночи, малыши! Снеговик' },
+      { id: 'JZ2Y3JhKw3s', duration: 1071, title: 'Спокойной ночи, малыши! Кляксопись' },
+      { id: 'PQMkrZyoqcI', duration: 1008, title: 'Спокойной ночи, малыши! Трудолюбивая как пчела' },
+      { id: 'eCRjcSfBh0I', duration: 1023, title: 'Спокойной ночи, малыши! Лужайка из стружек' },
+      { id: '3CHCKKcQlZs', duration: 1026, title: 'Спокойной ночи, малыши! Чистый лист' },
+      { id: 'G8k-d2OwKCw', duration: 1040, title: 'Спокойной ночи, малыши! Обманчивый месяц' },
+      { id: '0UGoEX1q_yM', duration: 1053, title: 'Спокойной ночи, малыши! Метод Хрюши' },
+      { id: 'UFLxhkBKEm0', duration: 999, title: 'Спокойной ночи, малыши! Загадки' },
+      { id: '0tc-Z0Wg17I', duration: 1017, title: 'Спокойной ночи, малыши! Потерянный день' },
+      { id: 'mxCLDoXAaMw', duration: 1035, title: 'Спокойной ночи, малыши! Каркушин день' },
+      { id: 'yAJB4UJBoIg', duration: 1025, title: 'Спокойной ночи, малыши! Пальма первенства' },
+      { id: 'GsR4fxp_pf4', duration: 966, title: 'Спокойной ночи, малыши! Загадка для Степашки' },
+      { id: 'XwaBp1NnXus', duration: 970, title: 'Спокойной ночи, малыши! Зимние ягоды' },
+      { id: 'm5SfvxN8FUk', duration: 923, title: 'Спокойной ночи, малыши! Игрушки' },
+      { id: 'i9n8ifiymUc', duration: 948, title: 'Спокойной ночи, малыши! Лыжник' },
+      { id: '1GX6WO6jFSk', duration: 940, title: 'Спокойной ночи, малыши! Греет ли шуба?' },
+      { id: 'SIWt-kTYR0g', duration: 991, title: 'Спокойной ночи, малыши! Чёрное на белом' },
+      { id: 'S6l5S_iNy4Y', duration: 975, title: 'Спокойной ночи, малыши! Прощание с новогодними праздниками' },
+      { id: 'haPqrxP57rs', duration: 908, title: 'Спокойной ночи, малыши! Старый цветочек' },
+      { id: '2UV_5ySVpLM', duration: 1028, title: 'Спокойной ночи, малыши! Забытое спасибо' },
+      { id: 'pFBqpQ6cAio', duration: 989, title: 'Спокойной ночи, малыши! Гнёзда' },
+      { id: '3iLD-n8oBlo', duration: 998, title: 'Спокойной ночи, малыши! Пирог для птиц' },
+      { id: 'KIf7bNGWkmA', duration: 937, title: 'Спокойной ночи, малыши! Про снег и секрет' },
+      { id: '8U4GG8fiS4I', duration: 983, title: 'Спокойной ночи, малыши! Праздник каждый день' },
+      { id: 'hmQHHWid9j8', duration: 956, title: 'Спокойной ночи, малыши! Мои сани мчатся сами' },
+      { id: 'c2gm1XXIF1s', duration: 990, title: 'Спокойной ночи, малыши! Каркушины гадания' },
+      { id: 'JYqEJGtD_Y0', duration: 981, title: 'Спокойной ночи, малыши! С Рождеством!' },
+      { id: '2WvMUVJ7xao', duration: 1036, title: 'Спокойной ночи, малыши! Рождественская звезда' },
+      { id: 'EfLYIcZUVYA', duration: 974, title: 'Спокойной ночи, малыши! Одинокий дуб' },
+      { id: 'HXFiYT1_3_E', duration: 1068, title: 'Спокойной ночи, малыши! Нелишние кружочки' },
+      { id: 'UHYyCEbGWeM', duration: 983, title: 'Спокойной ночи, малыши! Предсказания сбываются' },
+      { id: 'Jo8AoeAdxLA', duration: 1007, title: 'Спокойной ночи, малыши! Маска, я тебя знаю' },
+      { id: '1ZxKo5ycnEc', duration: 738, title: 'Спокойной ночи, малыши! Стрижи пропали' },
+      { id: 'FmKsuxyO0nA', duration: 763, title: 'Спокойной ночи, малыши! Всем ли поровну?' },
+      { id: '51pM_DEL3LQ', duration: 733, title: 'Спокойной ночи, малыши! Баба Яга' },
+      { id: 'gJGcg9gxtBU', duration: 738, title: 'Спокойной ночи, малыши! Скоростное раздевание' },
+      { id: 'WJrlSc2PdJM', duration: 751, title: 'Спокойной ночи, малыши! Зимние забавы' },
+      { id: '7w-ZeuIsx_s', duration: 771, title: 'Спокойной ночи, малыши! Сонный лес' },
+      { id: 'cVdgP-bFxnc', duration: 755, title: 'Спокойной ночи, малыши! Без единого гвоздя' },
+      { id: 'ZBj3avTWs4w', duration: 758, title: 'Спокойной ночи, малыши! Рисуем мыльными пузырями' },
+      { id: 'fIW-L4Ym7BM', duration: 744, title: 'Спокойной ночи, малыши! Пожелание на праздник' },
+      { id: 'jEr_-J8gSUA', duration: 726, title: 'Спокойной ночи, малыши! Осеннее настроение' },
+      { id: 'Ff-WgGU0pLc', duration: 803, title: 'Спокойной ночи, малыши! Непростая репка' },
+      { id: 'IQ-B7j_yy2c', duration: 790, title: 'Спокойной ночи, малыши! День учителя' },
+      { id: '4CHCbxKggKw', duration: 746, title: 'Спокойной ночи, малыши! Болельщики' },
+      { id: '-mnUfq1tWT4', duration: 756, title: 'Спокойной ночи, малыши! Аромат на память' },
+      { id: 'RnEk0fAscaE', duration: 754, title: 'Спокойной ночи, малыши! Тёртый калач' },
+      { id: 'prGH-Jj9CNw', duration: 1078, title: 'Спокойной ночи, малыши! Не вместе' },
+      { id: 'cVTgV8kZmGs', duration: 1127, title: 'Спокойной ночи, малыши! Любимая палка' },
+      { id: 'NlmeagFBkFk', duration: 1066, title: 'Спокойной ночи, малыши! Кто за что отвечает' },
+      { id: 'p1gdU6CJvOU', duration: 1066, title: 'Спокойной ночи, малыши! Филя заболел' },
+      { id: 'rI3wpfxCqF0', duration: 1017, title: 'Спокойной ночи, малыши! Чужая слава' },
+      { id: '3Znaw3_DaRU', duration: 1012, title: 'Спокойной ночи, малыши! Водяная лошадь' },
+      { id: 'hoi_k9Rd80I', duration: 1040, title: 'Спокойной ночи, малыши! Хороший конец' },
+      { id: 'v4HfH3WPFXg', duration: 1062, title: 'Спокойной ночи, малыши! Рад знакомству' },
+      { id: '7UIi-AJ4Ogg', duration: 1079, title: 'Спокойной ночи, малыши! Птицы-землекопы' },
+      { id: 'NVlIvluJ7_s', duration: 1099, title: 'Спокойной ночи, малыши! Пирожки на тарелке' },
+      { id: 'ZUcwEKWCRvM', duration: 1014, title: 'Спокойной ночи, малыши! Первый звонок' },
+      { id: 'V4EHkYzpctY', duration: 1066, title: 'Спокойной ночи, малыши! Загадочные камни' },
+      { id: 'i1D8tGta7jg', duration: 1005, title: 'Спокойной ночи, малыши! Самолет и удочка' },
+      { id: 'UFGB9UQQeHc', duration: 1070, title: 'Спокойной ночи, малыши! Сила воли' },
+      { id: 'Gig2qbmVpfk', duration: 1079, title: 'Спокойной ночи, малыши! Необычайная коллекция' },
+      { id: 'DX7H0a4mCLo', duration: 1086, title: 'Спокойной ночи, малыши! Уступи дорогу' },
+      { id: 'C62vQjOoTQw', duration: 1120, title: 'Спокойной ночи, малыши! Противоположности' },
+      { id: 'Ryag3xezIyo', duration: 1071, title: 'Спокойной ночи, малыши! Очень красивый цвет' },
+      { id: 'dexJfJtQ0JY', duration: 1041, title: 'Спокойной ночи, малыши! Страна вулканов' },
+      { id: 'ELBih20PfHc', duration: 1067, title: 'Спокойной ночи, малыши! Лесная история' },
+      { id: 'sSJFTkz5BOQ', duration: 1047, title: 'Спокойной ночи, малыши! Волшебная вода' },
+      { id: '_hXaGI_3K20', duration: 1097, title: 'Спокойной ночи, малыши! Ничья' },
+      { id: 'gmBuWgrERzI', duration: 1078, title: 'Спокойной ночи, малыши! Самые высокие' },
+      { id: 'dENSAsT-JBE', duration: 1064, title: 'Спокойной ночи, малыши! Портреты-головоломки' },
+      { id: 'trhgzfyt-vE', duration: 1111, title: 'Спокойной ночи, малыши! Обойдемся без селфи' },
+      { id: 'k3vBXQjWaj8', duration: 1008, title: 'Спокойной ночи, малыши! Рваная картинка' },
+      { id: 'qVQwYlqF0AE', duration: 1102, title: 'Спокойной ночи, малыши! Храбрый Степашка' },
+      { id: 'Sh-t4IX3BCM', duration: 1074, title: 'Спокойной ночи, малыши! Воздух' },
+      { id: 'W5bmPbebQkw', duration: 1029, title: 'Спокойной ночи, малыши! Каркушина школа' },
+      { id: 'OPjhm7U54AA', duration: 1065, title: 'Спокойной ночи, малыши! Две лягушки, три комара' },
+      { id: 'VLKzlAACrDo', duration: 1065, title: 'Спокойной ночи, малыши! Не смешно' },
+      { id: 'qxvUklkd02Y', duration: 1089, title: 'Спокойной ночи, малыши! Перепрятал' },
+      { id: 'WXsL-KTfvVY', duration: 1080, title: 'Спокойной ночи, малыши! Малина и ее родственники' },
+      { id: 'BFq3lr6pCWM', duration: 1037, title: 'Спокойной ночи, малыши! Спасатели деревьев' },
+      { id: 'PrTlX7QMibs', duration: 1049, title: 'Спокойной ночи, малыши! Новая игрушка' },
+      { id: 'C9NzNBB3wEc', duration: 1021, title: 'Спокойной ночи, малыши! Круглая коллекция' },
+      { id: 'DMNt7AVeemI', duration: 1025, title: 'Спокойной ночи, малыши! Не все можно посчитать' },
+      { id: 't7bfB23qbwk', duration: 1104, title: 'Спокойной ночи, малыши! Сказочник Хрюша' },
+      { id: 'q8qwqFvJgRQ', duration: 1047, title: 'Спокойной ночи, малыши! Картонный замок' },
+      { id: '1USPa5LQtYc', duration: 1051, title: 'Спокойной ночи, малыши! Пора расставаться с погремушками' },
+      { id: 'EcWV0z62zes', duration: 1123, title: 'Спокойной ночи, малыши! Забавные фонтаны' },
+      { id: '0kM43PAdUvY', duration: 1101, title: 'Спокойной ночи, малыши! Животные-чистюли' },
+      { id: 'BSSuxagLcg8', duration: 1191, title: 'Спокойной ночи, малыши! Чемодан с конфетами' },
+      { id: 'Z-Xfv2J0FYw', duration: 1098, title: 'Спокойной ночи, малыши! Морская волна' },
+      { id: '9opbUb4t4N4', duration: 1090, title: 'Спокойной ночи, малыши! Противоречивое настроение' },
+      { id: '-NhAru4o23I', duration: 1069, title: 'Спокойной ночи, малыши! У кого язык на ноге' },
+      { id: 'S9l2bG1mB8c', duration: 1096, title: 'Спокойной ночи, малыши! Станция Хохотушкино' },
+      { id: '9VHpkQGY2uU', duration: 1060, title: 'Спокойной ночи, малыши! Шоколадный день' },
+      { id: 'LxCANdHhW5s', duration: 1019, title: 'Спокойной ночи, малыши! Прошлогодний клад' },
+      { id: 'utV4Rwr7GrA', duration: 1066, title: 'Спокойной ночи, малыши! Поменяться местами' },
+      { id: '38R764-wUuw', duration: 1095, title: 'Спокойной ночи, малыши! Наука о доме' },
+      { id: 'K87OEuCKUi4', duration: 1051, title: 'Спокойной ночи, малыши! День светофора' },
+      { id: '2URF4-22LV4', duration: 653, title: 'Спокойной ночи, малыши! В лес по ягоды пойдем' },
+      { id: 'BREoap5UTng', duration: 658, title: 'Спокойной ночи, малыши! Обратный счёт' },
+      { id: 'Rz3YnJVjbus', duration: 700, title: 'Спокойной ночи, малыши! Кулинары' },
+      { id: 'ZI4wdUMr2K0', duration: 672, title: 'Спокойной ночи, малыши! Недоделанные дела' },
+      { id: '3G_6SwYJxoc', duration: 685, title: 'Спокойной ночи, малыши! Кто идёт?' },
+      { id: 'r2niafldWNE', duration: 654, title: 'Спокойной ночи, малыши! Чемпионат по хвастовству' },
+      { id: 'fNjkBmI1zgI', duration: 647, title: 'Спокойной ночи, малыши! Каркуша-красавица' },
+      { id: 'quxoOYW2ITI', duration: 668, title: 'Спокойной ночи, малыши! Городские строители' },
+      { id: '5KTauBx_Ov4', duration: 699, title: 'Спокойной ночи, малыши! Сон' },
+      { id: 'fl6trB2vCds', duration: 683, title: 'Спокойной ночи, малыши! Непонятливые малыши' },
+      { id: '0ZmYQHFsCMI', duration: 679, title: 'Спокойной ночи, малыши! Пандоман' },
+      { id: 'JgtDNb20Nx8', duration: 698, title: 'Спокойной ночи, малыши! День России' },
+      { id: 'QhKfNuvLnuA', duration: 714, title: 'Спокойной ночи, малыши! Свой остров' },
+      { id: 'lTCxNFctDSI', duration: 655, title: 'Спокойной ночи, малыши! Не такие они и вредные' },
+      { id: 'tieDD9zFgXo', duration: 658, title: 'Спокойной ночи, малыши! Бывает не бывает' },
+      { id: 'Jzli-AO3WXY', duration: 676, title: 'Спокойной ночи, малыши! Волшебное Лукоморье' },
+      { id: 'BPIf7cM-fXQ', duration: 659, title: 'Спокойной ночи, малыши! Ревность' },
+      { id: '592Vk0BBaKg', duration: 663, title: 'Спокойной ночи, малыши! Котенок' },
+      { id: 'p8UUziOR974', duration: 648, title: 'Спокойной ночи, малыши! Иван да Марья' },
+      { id: 'DGAVr2-95W8', duration: 556, title: 'Спокойной ночи, малыши! День защиты детей' },
+      { id: 'pkJHQ_ioFUQ', duration: 669, title: 'Спокойной ночи, малыши! Кружочки и колечки' },
+      { id: '9FirTD9u4Dw', duration: 653, title: 'Спокойной ночи, малыши! Забытое обещание' },
+      { id: 'RQYc0O-sYLE', duration: 661, title: 'Спокойной ночи, малыши! На рыбалку' },
+      { id: 'Ube7fV5iQrc', duration: 721, title: 'Спокойной ночи, малыши! Лучший рассказ' },
+      { id: 'c7FQCq11wBU', duration: 623, title: 'Спокойной ночи, малыши! Зонт' },
+      { id: 'IigTVCRERWk', duration: 169, title: 'Спокойной ночи, малыши! Победители конкурса - День отца' },
+      { id: 'W90cI_q2oS4', duration: 642, title: 'Спокойной ночи, малыши! Примерный Хрюша' },
+      { id: 'BR-E759zwGY', duration: 756, title: 'Спокойной ночи, малыши! Oт Москвы до Владивостока' },
+      { id: 'u8UMmcpYulY', duration: 678, title: 'Спокойной ночи, малыши! Без буквы А' },
+      { id: '2b_XrPHXqng', duration: 653, title: 'Спокойной ночи, малыши! Не делай из мухи слона' },
+      { id: 'yHIRnegyRq0', duration: 678, title: 'Спокойной ночи, малыши! Красненький цветочек' },
+      { id: 'SV8GgwejtDg', duration: 718, title: 'Спокойной ночи, малыши! Вредные покупатели' },
+      { id: 'MMq0bSZYp1U', duration: 794, title: 'Спокойной ночи, малыши! Раздразнил' },
+      { id: 'T7jpfPWGUUM', duration: 630, title: 'Спокойной ночи, малыши! Подарок Каркуше' },
+      { id: 'e_FLV5-4bls', duration: 755, title: 'Спокойной ночи, малыши! Всемирный день дикой природы' },
+      { id: '-CIB2wwBWDE', duration: 687, title: 'Спокойной ночи, малыши! Рыболовы' },
+      { id: 'W39M8vqkzfM', duration: 752, title: 'Спокойной ночи, малыши! Весёлые варежки' },
+      { id: 'F7ZXiumNEaM', duration: 782, title: 'Спокойной ночи, малыши! Подарок для Ани' },
+      { id: 'ABXbxqqXdBY', duration: 733, title: 'Спокойной ночи, малыши! Жизнь под снегом' },
+      { id: '8QOQc30eq5Q', duration: 709, title: 'Спокойной ночи, малыши! Библиотека' },
+      { id: '9VsWIPePE2M', duration: 736, title: 'Спокойной ночи, малыши! Каркушино объявление' },
+      { id: 'UIKkil0j-is', duration: 762, title: 'Спокойной ночи, малыши! Блиц-викторина' },
+      { id: 'W2O8X2C7b7A', duration: 48, title: 'Спокойной ночи, малыши! От слона до муравья Книга о животных' },
+      { id: 'fpOtfDqjVc8', duration: 756, title: 'Спокойной ночи, малыши! Перочинный ножик' },
+      { id: 'OpGPe5HLK9g', duration: 729, title: 'Спокойной ночи, малыши! Лучший праздник' },
+      { id: 'v4Doa5Su8SE', duration: 753, title: 'Спокойной ночи, малыши! Филя, с праздником!' },
+      { id: 'QoEa-eUx__w', duration: 759, title: 'Спокойной ночи, малыши! Кукла Маслёна' },
+      { id: '44eYVAztRuc', duration: 726, title: 'Спокойной ночи, малыши! Масленица' },
+      { id: 'ppZxpICz_MQ', duration: 756, title: 'Спокойной ночи, малыши! День рождения Агнии Барто' },
+      { id: 'rckgUlLnrbQ', duration: 752, title: 'Спокойной ночи, малыши! Зачем нужна сила' },
+      { id: '5d8G1hBkL1A', duration: 774, title: 'Спокойной ночи, малыши! Снегокатень' },
+      { id: '06E7LppAPvo', duration: 733, title: 'Спокойной ночи, малыши! Ледяной сюрприз' },
+      { id: 'tLxT4mMaLJE', duration: 727, title: 'Спокойной ночи, малыши! Берегите природу' },
+      { id: 'fCdmBx6mdZY', duration: 750, title: 'Спокойной ночи, малыши! Озорные фломастеры' },
+      { id: 'ankiN1K5YJ8', duration: 751, title: 'Спокойной ночи, малыши! Как это называется?' },
+      { id: 'pVbFOWMCzX8', duration: 751, title: 'Спокойной ночи, малыши! История мяча' },
+      { id: 'cqokoIvnCYY', duration: 755, title: 'Спокойной ночи, малыши! Рисуем февраль' },
+      { id: 'edRrjhWhKxs', duration: 726, title: 'Спокойной ночи, малыши! Почему грустит Каркуша' },
+      { id: 'FBKq3nR3FfU', duration: 774, title: 'Спокойной ночи, малыши! Плохой комплимент' },
+      { id: '_LV9Qckvh64', duration: 768, title: 'Спокойной ночи, малыши! Фыр-фыр-фыр' },
+      { id: 'pQnc2NZDdEA', duration: 782, title: 'Спокойной ночи, малыши! Трели России' },
+      { id: '3dffh1TcDRI', duration: 776, title: 'Спокойной ночи, малыши! Ждём гостей' },
+      { id: 'VsSonabGLZc', duration: 808, title: 'Спокойной ночи, малыши! Чужая радость' },
+      { id: 'OcPLuL2_1E4', duration: 757, title: 'Спокойной ночи, малыши! Без пуговиц' },
+      { id: 'Dewt9fCqvZA', duration: 808, title: 'Спокойной ночи, малыши! Супер-герой' },
+      { id: 'CbNnFAEEjQc', duration: 768, title: 'Спокойной ночи, малыши! Снегири из бумаги' },
+      { id: 'vTQwDxIJOpQ', duration: 828, title: 'Спокойной ночи, малыши! Сказка наоборот' },
+      { id: 'hQ0py4hlmrU', duration: 755, title: 'Спокойной ночи, малыши! Разонравилось!' },
+      { id: 'VyJJM51mUFw', duration: 729, title: 'Спокойной ночи, малыши! Вредный молоток' },
+      { id: '5lAJ7JgdTlw', duration: 785, title: 'Спокойной ночи, малыши! Волшебные предметы' },
+      { id: 'PI7LSFQ1x0U', duration: 725, title: 'Спокойной ночи, малыши! Тяп-ляп' },
+      { id: 'qTiBilwZXuk', duration: 709, title: 'Спокойной ночи, малыши! Тютелька в тютельку' },
+      { id: 'n3uDkkmwGrg', duration: 743, title: 'Спокойной ночи, малыши! Теплый прием' },
+      { id: 'OEneKSvIdP8', duration: 735, title: 'Спокойной ночи, малыши! Санки виноваты' },
+      { id: 'fThUy_jXU6U', duration: 743, title: 'Спокойной ночи, малыши! Рисуем Бабочку' },
+      { id: 'BdgIC61efLY', duration: 745, title: 'Спокойной ночи, малыши! Серая шейка' },
+      { id: 'r-cAPbTkq-g', duration: 198, title: 'Спокойной ночи, малыши! Я классный иллюстратор' },
+      { id: 'KoWP02ZEABk', duration: 820, title: 'Спокойной ночи, малыши! Тимати в гостях' },
+      { id: 'lV6wZMSHTQ8', duration: 731, title: 'Спокойной ночи, малыши! Парад снеговиков' },
+      { id: 'tcmKGpUtFXA', duration: 769, title: 'Спокойной ночи, малыши! Одеяло для клумбы' },
+      { id: 'vnMYbWlXS5U', duration: 746, title: 'Спокойной ночи, малыши! Конфетти' },
+      { id: 'PKqVZk19aFM', duration: 737, title: 'Спокойной ночи, малыши! Коляда' },
+      { id: 'lNo9BNC9H9M', duration: 758, title: 'Спокойной ночи, малыши! Кар-кар!' },
+      { id: '22vSoafKPG8', duration: 780, title: 'Спокойной ночи, малыши! Что страшнее?' },
+      { id: 'ZJs--S_74Wo', duration: 741, title: 'Спокойной ночи, малыши! Шарф' },
+      { id: 'v1ZcZVlInIE', duration: 739, title: 'Спокойной ночи, малыши! С днем рождения, Карусель!' },
+      { id: 'Ayf-gV1nq2A', duration: 802, title: 'Спокойной ночи, малыши! Рыцари всякие нужны' },
+      { id: 'XB2G8fWgf3A', duration: 775, title: 'Спокойной ночи, малыши! Ребус от Снегурочки' },
+      { id: '7_65aqvuSSs', duration: 680, title: 'Спокойной ночи, малыши! Последний кубик' },
+      { id: 'FuN3gNxw-v8', duration: 757, title: 'Спокойной ночи, малыши! Полосатики' },
+      { id: '6NEiBS1Cvjc', duration: 707, title: 'Спокойной ночи, малыши! Плюс и минус' },
+      { id: '5j7ZMJUnLBQ', duration: 801, title: 'Спокойной ночи, малыши! Письмо Снегурочке' },
+      { id: '9TWeiEYzdgE', duration: 789, title: 'Спокойной ночи, малыши! Письмо от Снежной Королевы' },
+      { id: 'kZ9-GUuxqAs', duration: 753, title: 'Спокойной ночи, малыши! Отвертки' },
+      { id: '29otp3rGusI', duration: 828, title: 'Спокойной ночи, малыши! Огород нагородил' },
+      { id: '0p9IU1K6nB0', duration: 740, title: 'Спокойной ночи, малыши! Дед Мороз всё видит' },
+      { id: 'yxhfi4rPFto', duration: 31, title: 'Спокойной ночи, малыши! Детский конкурс рисунков' },
+      { id: 'voJhV0KwIDA', duration: 783, title: 'Спокойной ночи, малыши! Найди лишний предмет' },
+      { id: 'iFSerzk7Mh4', duration: 621, title: 'Спокойной ночи, малыши! Хрюшина Рыбка' },
+      { id: 'NHY76Dc5YuM', duration: 682, title: 'Спокойной ночи, малыши! Забытые конфеты' },
+      { id: 'OvTGKR9Q5Tk', duration: 799, title: 'Спокойной ночи, малыши! Внимание' },
+      { id: 'CuWm_XadOqo', duration: 781, title: 'Спокойной ночи, малыши! Удобные мосты' },
+      { id: 'qdEIP8c5WLs', duration: 717, title: 'Спокойной ночи, малыши! Старая шляпа' },
+      { id: '2M-gZqhl7EU', duration: 740, title: 'Спокойной ночи, малыши! Просто попроси' },
+      { id: 'jfw4Xu7BUEc', duration: 748, title: 'Спокойной ночи, малыши! Потерянная кепка' },
+      { id: 'gA6KdCQk4Xg', duration: 751, title: 'Спокойной ночи, малыши! Поиск клада' },
+      { id: 'Bv6743YOQ08', duration: 708, title: 'Спокойной ночи, малыши! Обещание Деду Морозу' },
+      { id: 'YvSfwqRLnmY', duration: 793, title: 'Спокойной ночи, малыши! Кто самый-самый?' },
+      { id: 'M89I20nFXHY', duration: 725, title: 'Спокойной ночи, малыши! Живописное место' },
+      { id: 'cNPkonpwI7E', duration: 784, title: 'Спокойной ночи, малыши! Игра в рифмы' },
+      { id: 'Wd6cpenMKZQ', duration: 674, title: 'Спокойной ночи, малыши! Быстрее быстрого' },
+      { id: 'W-NUkzNUorg', duration: 754, title: 'Спокойной ночи, малыши! А это что за птичка?' },
+      { id: '_4d7i3aQdFM', duration: 762, title: 'Спокойной ночи, малыши! А что я нашел!' },
+      { id: '5gg3uzvgFyc', duration: 793, title: 'Спокойной ночи, малыши! Почему шляпы носят?' },
+      { id: 'Z1VOvpBHP78', duration: 774, title: 'Спокойной ночи, малыши! Памятник - Басни Крылова' },
+      { id: 'HVbFCdP6glE', duration: 788, title: 'Спокойной ночи, малыши! Общие черты' },
+      { id: '2reJ03SSE5A', duration: 729, title: 'Спокойной ночи, малыши! Необычные родственники' },
+      { id: 'AE1JYuSUBCQ', duration: 756, title: 'Спокойной ночи, малыши! Наш праздник - 1 сентября' },
+      { id: '31BQeivn-H0', duration: 747, title: 'Спокойной ночи, малыши! Басни Крылова' },
+      { id: 'gznFMwlv0-8', duration: 781, title: 'Спокойной ночи, малыши! 1 сентября' },
+      { id: 'IueksKSz4KE', duration: 742, title: 'Спокойной ночи, малыши! Все просто' },
+      { id: 'E1nAlZchs5g', duration: 738, title: 'Спокойной ночи, малыши! Кто старше?' },
+      { id: 'cz5RToz7siQ', duration: 764, title: 'Спокойной ночи, малыши! Енотовидная собака' },
+      { id: '1q8VzAOpmSg', duration: 766, title: 'Спокойной ночи, малыши! На месяц' },
+      { id: 'MTSm8DunW2M', duration: 813, title: 'Спокойной ночи, малыши! Советы не работают' },
+      { id: 'PbGfLMXJbbk', duration: 821, title: 'Спокойной ночи, малыши! Почему крапива жжётся' },
+      { id: 'qiud2TgQJ84', duration: 14, title: 'Спокойной ночи, малыши! Победители конкурса "Покажи класс!" Бауэр' },
+      { id: 'SG6O9bd3SuE', duration: 836, title: 'Спокойной ночи, малыши! Страна Кроликов' },
+      { id: '8yyG3kUdBnc', duration: 766, title: 'Спокойной ночи, малыши! Встреча с Пиратом' },
+      { id: 'mXdidQiuy4M', duration: 792, title: 'Спокойной ночи, малыши! Николай Валуев в гостях' },
+      { id: '3Oa2H9YM6p0', duration: 812, title: 'Спокойной ночи, малыши! Игра' },
+      { id: 'H_xV1RIPuBU', duration: 752, title: 'Спокойной ночи, малыши! Водяной паук - Серебрянка' },
+      { id: 'yNh9iDfdrjE', duration: 1091, title: 'Спокойной ночи, малыши! Почти как у Пушкина' },
+      { id: '5V309iUb1Ig', duration: 1050, title: 'Спокойной ночи, малыши! Варакушка' },
+      { id: 'oYuJ-4vGcuA', duration: 1073, title: 'Спокойной ночи, малыши! Коза и осьминог' },
+      { id: 'VAC_kiMmB-c', duration: 1059, title: 'Спокойной ночи, малыши! Замок спящей красавицы' },
+      { id: 'p84Jm6MmDUc', duration: 1057, title: 'Спокойной ночи, малыши! Сюрприз для огородника' },
+      { id: 'pgNPSlQ-Dds', duration: 1040, title: 'Спокойной ночи, малыши! Притворщик' },
+      { id: 'KDZoPt1fRAw', duration: 1086, title: 'Спокойной ночи, малыши! Бесполезное занятие' },
+      { id: 'ykwA_aI3QqI', duration: 1086, title: 'Спокойной ночи, малыши! Хочу ещё' },
+      { id: 'dEUe3ISnSRc', duration: 1085, title: 'Спокойной ночи, малыши! Солёная радуга' },
+      { id: '4Y6tVscnKsU', duration: 1088, title: 'Спокойной ночи, малыши! Конкурс на лучшего друга' },
+      { id: 'iMCYlVmfsYI', duration: 1048, title: 'Спокойной ночи, малыши! Розыгрыш' },
+      { id: 'q6e1muTSFYo', duration: 1061, title: 'Спокойной ночи, малыши! Воздушное привидение' },
+      { id: 'jcOr8I5Nqc8', duration: 1057, title: 'Спокойной ночи, малыши! Трамвай' },
+      { id: 'IJxzb8Qp4kQ', duration: 1049, title: 'Спокойной ночи, малыши! Машина времени' },
+      { id: 'nz9WA4GSgLo', duration: 1089, title: 'Спокойной ночи, малыши! Говори правильно!' },
+      { id: 'nTwS_g-c2g8', duration: 1066, title: 'Спокойной ночи, малыши! Загадки с грядки' },
+      { id: 'C_pvZEV4PxI', duration: 1035, title: 'Спокойной ночи, малыши! Колючие, сладкие и кусачие' },
+      { id: 'JFRIT8pvwxo', duration: 1029, title: 'Спокойной ночи, малыши! Козлёночком  станешь' },
+      { id: 'v8GbUhcGrxA', duration: 1048, title: 'Спокойной ночи, малыши! Венерин башмачок' },
+      { id: 'k63sI6BvmsI', duration: 1035, title: 'Спокойной ночи, малыши! Неряхи!' },
+      { id: 'XfREDB9D8A4', duration: 1076, title: 'Спокойной ночи, малыши! Домовой' },
+      { id: 'qXN7AISDOOU', duration: 1028, title: 'Спокойной ночи, малыши! Вечнозелёный клён' },
+      { id: 'WBUkslMXuX4', duration: 1048, title: 'Спокойной ночи, малыши! Мягкий знак' },
+      { id: 'lBBYbm4fdbU', duration: 1043, title: 'Спокойной ночи, малыши! День России' },
+      { id: 'tOaSV2kjilY', duration: 1095, title: 'Спокойной ночи, малыши! Флажок России' },
+      { id: '4z8ZuxapbnA', duration: 1143, title: 'Спокойной ночи, малыши! Сказочные соревнования' },
+      { id: 'jW_PSFjt2Ss', duration: 1046, title: 'Спокойной ночи, малыши! Подсолнух' },
+      { id: 'w24nNsJcSsk', duration: 1078, title: 'Спокойной ночи, малыши! Где уши у комара' },
+      { id: 'S907Zsgj7bg', duration: 1086, title: 'Спокойной ночи, малыши! День рождения Пушкина' },
+      { id: 'b_-5YsOlqLE', duration: 1118, title: 'Спокойной ночи, малыши! День защиты детей' },
+      { id: 'Hgyzh20_soE', duration: 1039, title: 'Спокойной ночи, малыши! Флотилия' },
+      { id: 'thF33VJGkRs', duration: 1130, title: 'Спокойной ночи, малыши! Сбивай меня с толку' },
+      { id: 'lNcSHfDTqtY', duration: 1044, title: 'Спокойной ночи, малыши! День защиты детей' },
+      { id: '9tqcqVbR2cQ', duration: 1088, title: 'Спокойной ночи, малыши! Азбука леса' },
+      { id: 'ZNGXPnl8rQk', duration: 1059, title: 'Спокойной ночи, малыши! Ленивый ленивец' },
+      { id: 'hhjYSvcAtnE', duration: 1074, title: 'Спокойной ночи, малыши! Чья находка?' },
+      { id: 'GW1OgUIJGjk', duration: 1041, title: 'Спокойной ночи, малыши! Пиратская викторина' },
+      { id: 'b5665OxDUqc', duration: 1094, title: 'Спокойной ночи, малыши! Тарелочка-отгадайка' },
+      { id: 'vDe0hB2oFyo', duration: 1029, title: 'Спокойной ночи, малыши! Волшебный колокольчик' },
+      { id: 'cBHSVpIODfs', duration: 1130, title: 'Спокойной ночи, малыши! Лёгкая профессия' },
+      { id: 'ud-l-o51_dA', duration: 1093, title: 'Спокойной ночи, малыши! Два желания' },
+      { id: 'fq4faQBrGms', duration: 1081, title: 'Спокойной ночи, малыши! Перепелиные яйца' },
+      { id: 'GY9ByzV5eAU', duration: 1115, title: 'Спокойной ночи, малыши! Соловей' },
+      { id: 'tZqwF0ZwLe4', duration: 1145, title: 'Спокойной ночи, малыши! Майские цветы' },
+      { id: 'Wp7QvZqtLuc', duration: 1162, title: 'Спокойной ночи, малыши! С горы под гору!' },
+      { id: 'mF-0JBuQXPQ', duration: 1103, title: 'Спокойной ночи, малыши! Подумаешь!' },
+      { id: 'ZVvhnCxgWVY', duration: 1076, title: 'Спокойной ночи, малыши! Цветы для победителей' },
+      { id: 'T3oz4eYhibk', duration: 1120, title: 'Спокойной ночи, малыши! Вечный огонь' },
+      { id: 'Senw8ornvmg', duration: 1120, title: 'Спокойной ночи, малыши! Волшебная подзорная труба' },
+      { id: 'grYGt1tX67I', duration: 1145, title: 'Спокойной ночи, малыши! Просто она невидимая' },
+      { id: 'vUZVYCKtt_o', duration: 654, title: 'Спокойной ночи, малыши! Мышка' },
+      { id: 'pTFvej5QNqg', duration: 725, title: 'Спокойной ночи, малыши! Ремень под шубой' },
+      { id: 'Lhnuo4s9MJg', duration: 141, title: 'Спокойной ночи, малыши! День защиты детей - Детский праздник в театре Образцова' },
+      { id: 'PN9lWt9rWFc', duration: 115, title: 'Спокойной ночи, малыши! Для Агаповой Алии (Победитель конкурса рисунков)' },
+      { id: 'E_mq7sheI4M', duration: 96, title: 'Спокойной ночи, малыши! Для Сувориной Арины (Победитель конкурса рисунков)' },
+      { id: 'FNDSk6FEldk', duration: 97, title: 'Спокойной ночи, малыши! Для Головяшкина Тимофея - (Победитель конкурса рисунков)' },
+      { id: 'way7jPEotck', duration: 85, title: 'Спокойной ночи, малыши! Для Кати Башировой - (Победитель конкурса рисунков)' },
+      { id: 'nYZGoNW9k54', duration: 114, title: 'Спокойной ночи, малыши! Для Катюши из Рубцовска - (Победитель конкурса рисунков)' },
+      { id: 'AgJRlH3CpME', duration: 673, title: 'Спокойной ночи, малыши! 23 февраля' },
+      { id: '6hg5UNooNhQ', duration: 679, title: 'Спокойной ночи, малыши! Открытка на 23 февраля' },
+      { id: 'oql7zsDukzg', duration: 102, title: 'Спокойной ночи, малыши! Артем Подуров (Победитель конкурса рисунков)' },
+      { id: 'Q9Wtdx4pz1o', duration: 122, title: 'Спокойной ночи, малыши! Для Лизы из Сочи - (Победитель конкурса рисунков)' },
+      { id: 'EzL5UkPKYrA', duration: 693, title: 'Спокойной ночи, малыши! Конкурс чтецов' },
+      { id: 'lJcgiL9xyo0', duration: 744, title: 'Спокойной ночи, малыши! Буря мглою небо кроет' },
+      { id: 'NJx9QbdZ1pQ', duration: 707, title: 'Спокойной ночи, малыши! Из песни слов не выкинешь' },
+      { id: 'ELSlbaKEiOI', duration: 79, title: 'Спокойной ночи, малыши! Зайкова Валерия (Победитель конкурса рисунков)' },
+      { id: 'ZGp-2gLcSeQ', duration: 684, title: 'Спокойной ночи, малыши! Золотой дождь' },
+      { id: 'zQO2MclvTCE', duration: 665, title: 'Спокойной ночи, малыши! Не такой как все' },
+      { id: 'PWmDq2nkLOM', duration: 660, title: 'Спокойной ночи, малыши! Конверт для диска' },
+      { id: '1CfMO6ANiwY', duration: 640, title: 'Спокойной ночи, малыши! Осязание' },
+      { id: 'lmf1dLBBmvY', duration: 70, title: 'Спокойной ночи, малыши! Для Ксении Красюк (Победитель конкурса рисунков)' },
+      { id: '10qHN9QI89w', duration: 38, title: 'Спокойной ночи, малыши! Для Виктории Петриковой (Победитель конкурса рисунков)' },
+      { id: 'QIeG0ylJ80I', duration: 646, title: 'Спокойной ночи, малыши! Карточки - стихи' },
+      { id: 'mAiifUxdoh8', duration: 622, title: 'Спокойной ночи, малыши! Всем миром' },
+      { id: 'jwT1BQlJ8N8', duration: 672, title: 'Спокойной ночи, малыши! Подарок на полку' },
+      { id: '4Ki0xSBIIio', duration: 52, title: 'Спокойной ночи, малыши! Для Софии Ивановой (Победитель конкурса рисунков)' },
+      { id: '8-FCL56Ikx0', duration: 739, title: 'Спокойной ночи, малыши! Жили были - Сказки для малышей' },
+      { id: 'xcnSGFjnk8k', duration: 622, title: 'Спокойной ночи, малыши! Всему своё время' },
+      { id: 'MXH7cwXH_Ic', duration: 620, title: 'Спокойной ночи, малыши! Всегда и везде' },
+      { id: 'pRB9iWChHTc', duration: 612, title: 'Спокойной ночи, малыши! Хрюша и очки' },
+      { id: 'WFONqSf5Vhg', duration: 636, title: 'Спокойной ночи, малыши! Дуэт' },
+      { id: '--41fl28Yxg', duration: 604, title: 'Спокойной ночи, малыши! Умей мириться' },
+      { id: 'ZFh9XZXqQrw', duration: 596, title: 'Спокойной ночи, малыши! Мандрил' },
+      { id: 'fqFSwVcyvG0', duration: 623, title: 'Спокойной ночи, малыши! Палки' },
+      { id: 'VQt9syVTAlg', duration: 643, title: 'Спокойной ночи, малыши! Разная рыбалка' },
+      { id: 'GWxAo0NPqdo', duration: 620, title: 'Спокойной ночи, малыши! Равняйся на лучших' },
+      { id: 'bZJ-9FdyQu4', duration: 625, title: 'Спокойной ночи, малыши! Бабушкины перчатки' },
+      { id: '-tlJ_E3qDlo', duration: 612, title: 'Спокойной ночи, малыши! Помпон' },
+      { id: 'wRQ7XG1NP6w', duration: 639, title: 'Спокойной ночи, малыши! Мишутка-барабанщик' },
+      { id: 'UIdGESCMhG0', duration: 603, title: 'Спокойной ночи, малыши! Секрет фламинго' },
+      { id: 'X24_LgEZ8TA', duration: 636, title: 'Спокойной ночи, малыши! День защиты природы' },
+      { id: 'jl9EJR9OtV4', duration: 633, title: 'Спокойной ночи, малыши! Бык-тупогуб' },
+      { id: 'Kb4F5zXDiVk', duration: 646, title: 'Спокойной ночи, малыши! Сонные муравьи' },
+      { id: 'e0Sh7rnIBqk', duration: 618, title: 'Спокойной ночи, малыши! Амурские сказки' },
+      { id: 'h0CMC1Dp6C8', duration: 626, title: 'Спокойной ночи, малыши! Мудрые ответы' },
+      { id: 'fhQBsrnWRY0', duration: 617, title: 'Спокойной ночи, малыши! Пояс' },
+      { id: 'HGp9b4uFrUE', duration: 619, title: 'Спокойной ночи, малыши! Знаменитые тигрята' },
+      { id: 'FjjtoXVXFrc', duration: 619, title: 'Спокойной ночи, малыши! Загадки' },
+      { id: '4xmbn2I7Nzk', duration: 628, title: 'Спокойной ночи, малыши! Поварской экзамен' },
+      { id: 'RSfu9RovgBU', duration: 580, title: 'Спокойной ночи, малыши! Одним словом' },
+      { id: 'XlaDDRTf1mE', duration: 619, title: 'Спокойной ночи, малыши! Делаем мыльные пузыри' },
+      { id: 'qsOTmh7iT1Y', duration: 576, title: 'Спокойной ночи, малыши! Богатырь' },
+      { id: 'VQlaVvW9gVE', duration: 611, title: 'Спокойной ночи, малыши! Домашние насекомые' },
+      { id: '5m_RDvjbFvc', duration: 630, title: 'Спокойной ночи, малыши! Омонимы для детей' },
+      { id: 'kE-JG5eXeT4', duration: 626, title: 'Спокойной ночи, малыши! Мы идём в поход' },
+      { id: 'cuvL_IzLEts', duration: 623, title: 'Спокойной ночи, малыши! История вещей. Папирус' },
+      { id: 'UkqDITkDSWg', duration: 629, title: 'Спокойной ночи, малыши! Усатая вечеринка' },
+      { id: 'YCyhejmjvMo', duration: 640, title: 'Спокойной ночи, малыши! Равноправный делец' },
+      { id: '0fgpfIr1M8U', duration: 626, title: 'Спокойной ночи, малыши! Шлем' },
+      { id: 'mzuCwF-1cXA', duration: 613, title: 'Спокойной ночи, малыши! Привет из космоса' },
+      { id: 'lGLCNT_reAA', duration: 623, title: 'Спокойной ночи, малыши! Воздушный трамвай' },
+      { id: 'rjmr5zv_5kw', duration: 642, title: 'Спокойной ночи, малыши! Золотая рыбка' },
+      { id: 'Cq_tIWfKBHs', duration: 596, title: 'Спокойной ночи, малыши! Солнечные поросята' },
+      { id: 'cdjzmSX1vkc', duration: 611, title: 'Спокойной ночи, малыши! Удивительная история' },
+      { id: 'uTKEODkXBlI', duration: 631, title: 'Спокойной ночи, малыши! Пришелец из прошлого' },
+      { id: 'JhdqbGa5lyU', duration: 620, title: 'Спокойной ночи, малыши! Яблоко раздора' },
+      { id: 'CYwQ1-Th_EY', duration: 654, title: 'Спокойной ночи, малыши! Все проснулись' },
+      { id: 'Dlv-WkBCR1U', duration: 637, title: 'Спокойной ночи, малыши! Танк и гусеница' },
+      { id: 'Izv-OUr-3Kw', duration: 606, title: 'Спокойной ночи, малыши! Сказка про башмачки' },
+      { id: 'KP26YiuRnJk', duration: 627, title: 'Спокойной ночи, малыши! Музыкальное лото' },
+      { id: 'eBuxWvn8zYY', duration: 601, title: 'Спокойной ночи, малыши! Прогноз погоды' },
+      { id: 'M_qZ2lirfDE', duration: 604, title: 'Спокойной ночи, малыши! Панамка от солнца' },
+      { id: 'a60ouPvQgQo', duration: 605, title: 'Спокойной ночи, малыши! Ноты' },
+      { id: 'eoqkBBBgoJc', duration: 606, title: 'Спокойной ночи, малыши! Медведь Михаил' },
+      { id: 'xyl5D3rzmH8', duration: 606, title: 'Спокойной ночи, малыши! Летопись пня' },
+      { id: 'B4JdfSQ7Dbo', duration: 641, title: 'Спокойной ночи, малыши! Космос' },
+      { id: 'rQVeDo-2b2A', duration: 612, title: 'Спокойной ночи, малыши! Фруктовый ежик' },
+      { id: 'rwNYe7yOEBw', duration: 647, title: 'Спокойной ночи, малыши! День защиты детей' },
+      { id: 'HGh0edb0fAI', duration: 601, title: 'Спокойной ночи, малыши! Земляника' },
+      { id: 'CBJ4cSNSRVA', duration: 610, title: 'Спокойной ночи, малыши! Салют' },
+      { id: 'vZHijC1Vrv0', duration: 608, title: 'Спокойной ночи, малыши! Зубная щётка' },
+      { id: 'z0cRPEaUBqA', duration: 619, title: 'Спокойной ночи, малыши! К началу сентября' },
+      { id: 'tTCoSxbNEBk', duration: 624, title: 'Спокойной ночи, малыши! Стакан воздуха' },
+      { id: 'h46dr-cKF0E', duration: 620, title: 'Спокойной ночи, малыши! Сумочка и портфель' },
+      { id: 'UgWBhDO-XsU', duration: 619, title: 'Спокойной ночи, малыши! Машинки' },
+      { id: 'Epu7ljzl_j4', duration: 606, title: 'Спокойной ночи, малыши! Кто кого перемолчит' },
+      { id: 'KvV_UUW5v4c', duration: 608, title: 'Спокойной ночи, малыши! Домик для куклы' },
+      { id: 'qZfb5bhY0tQ', duration: 615, title: 'Спокойной ночи, малыши! Что в кармане?' },
+      { id: 'vuG0Xa_sDTI', duration: 619, title: 'Спокойной ночи, малыши! Про Луну' },
+      { id: 'VZghWuSHWCw', duration: 619, title: 'Спокойной ночи, малыши! Цветочные часы' },
+      { id: 'hlD2oFa1wlk', duration: 615, title: 'Спокойной ночи, малыши! Профессия водолаз' },
+      { id: 'S_pZH_ux4Dg', duration: 619, title: 'Спокойной ночи, малыши! Музыка дождя' },
+      { id: 'WJf2NVaQMr8', duration: 617, title: 'Спокойной ночи, малыши! Где бы ты не был' },
+  ]
+};
 
 function gcd2(a, b) { return b ? gcd2(b, a % b) : a; }
 function lcm2(a, b) { return a / gcd2(a, b) * b; }
@@ -1516,18 +3021,256 @@ function buildRotation(raw) {
   return out;
 }
 
-const CHANNELS = RAW_CHANNELS.map(c => ({
-  ...c,
-  schedule: buildRotation(c.schedule).map(i => ({ ...i, duration: parseDuration(i.duration) }))
-}));
+const CHANNELS = RAW_CHANNELS.map(c => {
+  const schedule = buildRotation(c.schedule).map(i => ({ ...i, duration: parseDuration(i.duration) }));
+  const totalDuration = schedule.reduce((a, x) => a + x.duration, 0);
+  const cumDurations = [0];
+  for (let i = 0; i < schedule.length; i++) {
+    cumDurations.push(cumDurations[i] + schedule[i].duration);
+  }
+  return {
+    ...c,
+    schedule,
+    totalDuration,
+    cumDurations
+  };
+});
 
-let curChan = 0, player = null, muted = true, curIdx = -1, lastLoadedId = '', lastLoadedEnd = 0;
+let curChan = 0, player = null, muted = true, curSlotKey = '', lastLoadedId = '', lastLoadedEnd = 0;
 const openState = { now: false, next1: false, next2: false, next3: false };
 
 function getDisplayTitle(item, fullCycles) {
   if (!GROUP_BLOCKS || !item.showTitle) return item.title;
+  if ((item.groupSize || 1) === 1) return item.title;
   const allTimeNum = fullCycles * item.collectionsPerCycle + item.localCollectionNum;
   return `${item.showTitle}. Сборник ${allTimeNum}`;
+}
+
+function getBaseItemAtSec(c, sec) {
+  const total = c.totalDuration;
+  const fullCycles = Math.floor(sec / total);
+  const t = ((sec % total) + total) % total;
+  let lo = 0, hi = c.schedule.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (c.cumDurations[mid] <= t) lo = mid;
+    else hi = mid - 1;
+  }
+  return {
+    idx: lo,
+    start: t - c.cumDurations[lo],
+    fullCycles,
+    item: c.schedule[lo]
+  };
+}
+
+function getDailySpecialWindow(c, dateObj) {
+  const dayStartMs = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0, 0).getTime();
+  const targetMs = dayStartMs + (20 * 3600 + 55 * 60) * 1000;
+  const targetElapsed = Math.max(0, Math.floor((targetMs - EPOCH_START) / 1000));
+  const baseAtTarget = getBaseItemAtSec(c, targetElapsed);
+  const remainInEp = baseAtTarget.item.duration - baseAtTarget.start;
+  // Ждём окончания текущей серии (если она не начинается ровно в 20:55:00)
+  const waitSec = baseAtTarget.start === 0 ? 0 : remainInEp;
+  const startElapsed = targetElapsed + waitSec;
+
+  const dayNumber = Math.floor((dayStartMs - EPOCH_START) / 86400000);
+  const eps = GOODNIGHT_SHOW.episodes;
+  const epIdx = ((dayNumber % eps.length) + eps.length) % eps.length;
+  const ep = eps[epIdx];
+  const duration = parseDuration(ep.duration);
+
+  const specialItem = {
+    ...ep,
+    showTitle: GOODNIGHT_SHOW.title,
+    groupSize: 1,
+    groupIndex: -1,
+    showDescription: GOODNIGHT_SHOW.description,
+    episodesLine: ep.title !== GOODNIGHT_SHOW.title ? ep.title : ''
+  };
+
+  return {
+    startElapsed,
+    endElapsed: startElapsed + duration,
+    duration,
+    item: specialItem,
+    dayKey: `${dateObj.getFullYear()}-${dateObj.getMonth() + 1}-${dateObj.getDate()}`
+  };
+}
+
+function getCurrentBroadcast(c, nowMs) {
+  const nowDate = new Date(nowMs);
+  const nowElapsed = Math.max(0, Math.floor((nowMs - EPOCH_START) / 1000));
+
+  const todayWin = getDailySpecialWindow(c, nowDate);
+  const prevDate = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() - 1);
+  const prevWin = getDailySpecialWindow(c, prevDate);
+  const nextDate = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() + 1);
+  const nextWin = getDailySpecialWindow(c, nextDate);
+
+  const windows = [prevWin, todayWin, nextWin];
+  const activeWin = windows.find(w => nowElapsed >= w.startElapsed && nowElapsed < w.endElapsed);
+  const upcomingWin = windows.find(w => w.startElapsed > nowElapsed);
+
+  let pastSpecialDuration = 0;
+  for (const w of windows) {
+    if (nowElapsed >= w.endElapsed) pastSpecialDuration += w.duration;
+  }
+
+  if (activeWin) {
+    const startSec = nowElapsed - activeWin.startElapsed;
+    const basePos = getBaseItemAtSec(c, activeWin.startElapsed);
+    return {
+      isSpecial: true,
+      slotKey: `sp:${activeWin.dayKey}:${activeWin.item.id}`,
+      item: activeWin.item,
+      start: startSec,
+      fullCycles: basePos.fullCycles,
+      baseIdx: basePos.idx,
+      baseElapsedAtPoint: activeWin.startElapsed,
+      blockElapsed: startSec,
+      blockDuration: activeWin.duration,
+      upcomingWin
+    };
+  }
+
+  // Время основного эфира не сдвигается во время спецвыпуска (эфирная сетка ставится на паузу на 1 выпуск)
+  const baseElapsed = nowElapsed - pastSpecialDuration;
+  const basePos = getBaseItemAtSec(c, baseElapsed);
+  const item = basePos.item;
+
+  let blockElapsed = basePos.start;
+  let blockDuration = item.duration;
+  let splitBeforeSpecial = false;
+
+  if (GROUP_BLOCKS && item.groupSize > 1) {
+    // Определяем, в какой части сборника (до или после 20:55) находится текущая серия
+    let blockStartIdx = item.groupIndex;
+    let blockEndIdx = item.groupIndex + item.groupSize - 1;
+
+    if (upcomingWin) {
+      const secsToSpecial = upcomingWin.startElapsed - nowElapsed;
+      const baseAtSpecial = getBaseItemAtSec(c, baseElapsed + secsToSpecial);
+      if (
+        baseAtSpecial.item.groupIndex === item.groupIndex &&
+        baseAtSpecial.idx > basePos.idx
+      ) {
+        // Сборник будет разделён выпуском «Спокойной ночи, малыши!» после окончания серии перед 20:55
+        blockEndIdx = baseAtSpecial.idx - 1;
+        splitBeforeSpecial = true;
+      }
+    }
+
+    if (prevWin && nowElapsed >= prevWin.endElapsed) {
+      const baseAfterPrev = getBaseItemAtSec(c, prevWin.endElapsed - (pastSpecialDuration - prevWin.duration));
+      if (
+        baseAfterPrev.item.groupIndex === item.groupIndex &&
+        baseAfterPrev.idx <= basePos.idx
+      ) {
+        // Продолжение сборника после «Спокойной ночи, малыши!»
+        blockStartIdx = baseAfterPrev.idx;
+      }
+    }
+
+    blockElapsed = 0;
+    blockDuration = 0;
+    for (let idx = blockStartIdx; idx <= blockEndIdx; idx++) {
+      const part = c.schedule[idx % c.schedule.length];
+      blockDuration += part.duration;
+      if (idx < basePos.idx) blockElapsed += part.duration;
+    }
+    blockElapsed += basePos.start;
+  }
+
+  return {
+    isSpecial: false,
+    slotKey: `base:${basePos.idx}:${basePos.fullCycles}`,
+    item,
+    start: basePos.start,
+    fullCycles: basePos.fullCycles,
+    baseIdx: basePos.idx,
+    baseElapsed,
+    blockElapsed,
+    blockDuration,
+    splitBeforeSpecial,
+    upcomingWin
+  };
+}
+
+function getUpcomingPrograms(c, cur, nowMs) {
+  const results = [];
+  let cursorElapsed = Math.floor((nowMs - EPOCH_START) / 1000) + (cur.blockDuration - cur.blockElapsed);
+  let scanBaseIdx = cur.isSpecial ? cur.baseIdx : (cur.baseIdx + 1);
+  let scanBaseElapsed = cur.isSpecial ? cur.baseElapsedAtPoint : (cur.baseElapsed + (cur.item.duration - cur.start));
+
+  // Если текущий блок не был разделён спецвыпуском, перескакиваем в конец текущего сборника
+  if (!cur.isSpecial && !cur.splitBeforeSpecial && GROUP_BLOCKS && cur.item.groupSize > 1) {
+    const endOfGroup = cur.item.groupIndex + cur.item.groupSize;
+    while (scanBaseIdx < endOfGroup) {
+      scanBaseElapsed += c.schedule[scanBaseIdx % c.schedule.length].duration;
+      scanBaseIdx++;
+    }
+  }
+
+  const nextWin = cur.upcomingWin;
+  let specialInserted = false;
+
+  for (let i = 1; i <= 3; i++) {
+    if (!specialInserted && nextWin && cursorElapsed >= nextWin.startElapsed - 1) {
+      specialInserted = true;
+      results.push({
+        key: 'next' + i,
+        item: nextWin.item,
+        title: nextWin.item.title,
+        startInSec: Math.max(0, nextWin.startElapsed - Math.floor((nowMs - EPOCH_START) / 1000))
+      });
+      cursorElapsed = nextWin.endElapsed;
+      continue;
+    }
+
+    const extraCycles = Math.floor(scanBaseIdx / c.schedule.length);
+    const modIdx = scanBaseIdx % c.schedule.length;
+    const nextItem = c.schedule[modIdx];
+    const startInSec = Math.max(0, cursorElapsed - Math.floor((nowMs - EPOCH_START) / 1000));
+
+    let partDuration = 0;
+    let countInPart = 0;
+
+    if (GROUP_BLOCKS && nextItem.groupSize > 1) {
+      const groupEnd = nextItem.groupIndex + nextItem.groupSize;
+      let idx = scanBaseIdx;
+      while (idx < groupEnd) {
+        const ep = c.schedule[idx % c.schedule.length];
+        if (!specialInserted && nextWin && cursorElapsed + partDuration >= nextWin.startElapsed) {
+          break;
+        }
+        partDuration += ep.duration;
+        countInPart++;
+        idx++;
+      }
+      if (countInPart === 0) {
+        const ep = c.schedule[modIdx];
+        partDuration = ep.duration;
+        countInPart = 1;
+      }
+    } else {
+      partDuration = nextItem.duration;
+      countInPart = 1;
+    }
+
+    const displayItem = countInPart === 1 ? { ...nextItem, groupSize: 1 } : nextItem;
+    results.push({
+      key: 'next' + i,
+      item: displayItem,
+      title: getDisplayTitle(displayItem, cur.fullCycles + extraCycles),
+      startInSec
+    });
+
+    cursorElapsed += partDuration;
+    scanBaseIdx += countInPart;
+  }
+
+  return results;
 }
 
 function toggleDesc(key) {
@@ -1554,19 +3297,6 @@ function renderList() {
     <button class="channel-btn ${i === curChan ? 'active' : ''}" onclick="switchChan(${i})">
       <span class="name">${i + 1}. ${c.name}</span><span class="channel-num">LIVE</span>
     </button>`).join('');
-}
-
-function getPos(sched) {
-  const total = sched.reduce((a, x) => a + x.duration, 0);
-  const elapsedTotal = Math.max(0, Math.floor((Date.now() - EPOCH_START) / 1000));
-  const fullCycles = Math.floor(elapsedTotal / total);
-  const t = elapsedTotal % total;
-  let acc = 0;
-  for (let i = 0; i < sched.length; i++) {
-    if (t < acc + sched[i].duration) return { idx: i, start: t - acc, fullCycles };
-    acc += sched[i].duration;
-  }
-  return { idx: 0, start: 0, fullCycles };
 }
 
 function playSlot(item, startSec) {
@@ -1599,13 +3329,12 @@ function setNowProgram(item, fullCycles) {
 }
 
 function switchChan(i) {
-  curChan = i; curIdx = -1;
+  curChan = i; curSlotKey = '';
   renderList(); updateUI();
-  const pos = getPos(CHANNELS[curChan].schedule);
-  const item = CHANNELS[curChan].schedule[pos.idx];
-  curIdx = pos.idx;
-  setNowProgram(item, pos.fullCycles);
-  playSlot(item, pos.start);
+  const cur = getCurrentBroadcast(CHANNELS[curChan], Date.now());
+  curSlotKey = cur.slotKey;
+  setNowProgram(cur.item, cur.fullCycles);
+  playSlot(cur.item, cur.start);
 }
 
 var tag = document.createElement('script');
@@ -1614,15 +3343,14 @@ document.head.appendChild(tag);
 
 function onYouTubeIframeAPIReady() {
   renderList(); updateUI();
-  const pos = getPos(CHANNELS[curChan].schedule);
-  const item = CHANNELS[curChan].schedule[pos.idx];
-  curIdx = pos.idx;
-  setNowProgram(item, pos.fullCycles);
-  lastLoadedId = item.id;
-  lastLoadedEnd = item.duration;
+  const cur = getCurrentBroadcast(CHANNELS[curChan], Date.now());
+  curSlotKey = cur.slotKey;
+  setNowProgram(cur.item, cur.fullCycles);
+  lastLoadedId = cur.item.id;
+  lastLoadedEnd = cur.item.duration;
 
   player = new YT.Player('player', {
-    videoId: item.id,
+    videoId: cur.item.id,
     playerVars: {
       autoplay: 1,
       controls: 0,
@@ -1630,8 +3358,8 @@ function onYouTubeIframeAPIReady() {
       fs: 0,
       rel: 0,
       modestbranding: 1,
-      start: Math.floor(pos.start),
-      end: item.duration
+      start: Math.floor(cur.start),
+      end: cur.item.duration
     },
     events: {
       onReady: e => {
@@ -1668,89 +3396,53 @@ function fmt(s) {
 let lastNextRenderKey = '';
 
 function tick() {
-  const now = new Date();
+  const nowMs = Date.now();
+  const now = new Date(nowMs);
   document.getElementById('clock').innerText = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   document.getElementById('date').innerText = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 
   const c = CHANNELS[curChan];
-  const pos = getPos(c.schedule);
-  const item = c.schedule[pos.idx];
+  const cur = getCurrentBroadcast(c, nowMs);
+  const item = cur.item;
 
-  if (curIdx !== pos.idx || lastLoadedId !== item.id || lastLoadedEnd !== item.duration) {
-    curIdx = pos.idx;
-    setNowProgram(item, pos.fullCycles);
-    playSlot(item, pos.start);
+  if (curSlotKey !== cur.slotKey || lastLoadedId !== item.id || lastLoadedEnd !== item.duration) {
+    curSlotKey = cur.slotKey;
+    setNowProgram(item, cur.fullCycles);
+    playSlot(item, cur.start);
   } else if (player?.getPlayerState && player?.getCurrentTime) {
     const state = player.getPlayerState();
     const curTime = player.getCurrentTime();
     if (!isNaN(curTime)) {
       if (curTime >= item.duration) {
-        const nextPos = getPos(c.schedule);
-        curIdx = nextPos.idx;
-        const nextItem = c.schedule[nextPos.idx];
-        setNowProgram(nextItem, nextPos.fullCycles);
-        playSlot(nextItem, nextPos.start);
-      } else if (state === YT.PlayerState.PLAYING && Math.abs(curTime - pos.start) > 3 && pos.start < item.duration - 1) {
-        player.seekTo(pos.start, true);
+        const nextCur = getCurrentBroadcast(c, Date.now());
+        curSlotKey = nextCur.slotKey;
+        setNowProgram(nextCur.item, nextCur.fullCycles);
+        playSlot(nextCur.item, nextCur.start);
+      } else if (state === YT.PlayerState.PLAYING && Math.abs(curTime - cur.start) > 3 && cur.start < item.duration - 1) {
+        player.seekTo(cur.start, true);
       }
     }
   }
 
-  let rawCur = player?.getCurrentTime ? player.getCurrentTime() : pos.start;
-  if (isNaN(rawCur)) rawCur = pos.start;
-  const effectiveItemTime = Math.min(item.duration, Math.max(pos.start, rawCur));
+  let rawCur = player?.getCurrentTime ? player.getCurrentTime() : cur.start;
+  if (isNaN(rawCur)) rawCur = cur.start;
+  const effectiveItemTime = Math.min(item.duration, Math.max(cur.start, rawCur));
+  const deltaItem = effectiveItemTime - cur.start;
 
-  let blockElapsed = effectiveItemTime;
-  let blockDuration = item.duration;
-  if (GROUP_BLOCKS && item.groupSize > 1) {
-    blockElapsed = 0;
-    blockDuration = 0;
-    for (let k = 0; k < item.groupSize; k++) {
-      const part = c.schedule[(item.groupIndex + k) % c.schedule.length];
-      blockDuration += part.duration;
-      if (item.groupIndex + k < pos.idx) blockElapsed += part.duration;
-    }
-    blockElapsed += effectiveItemTime;
-  }
+  const blockElapsed = Math.min(cur.blockDuration, cur.blockElapsed + deltaItem);
+  const blockDuration = cur.blockDuration;
 
   document.getElementById('prog').style.width = Math.min(100, (blockElapsed / blockDuration) * 100) + '%';
   document.getElementById('elapsed').innerText = fmt(blockElapsed);
   document.getElementById('remain').innerText = 'осталось ' + fmt(blockDuration - blockElapsed);
 
-  const nextItems = [];
-  let rawScanIdx = GROUP_BLOCKS
-    ? item.groupIndex + item.groupSize
-    : pos.idx + 1;
-  let accSeconds = blockDuration - blockElapsed;
-
-  for (let i = 1; i <= 3; i++) {
-    const extraCycles = Math.floor(rawScanIdx / c.schedule.length);
-    const scanIdx = rawScanIdx % c.schedule.length;
-    const nextItem = c.schedule[scanIdx];
-
-    nextItems.push({
-      key: 'next' + i,
-      item: nextItem,
-      title: getDisplayTitle(nextItem, pos.fullCycles + extraCycles),
-      startInSec: accSeconds
-    });
-
-    if (GROUP_BLOCKS && nextItem.groupSize > 1) {
-      for (let k = 0; k < nextItem.groupSize; k++) {
-        accSeconds += c.schedule[(scanIdx + k) % c.schedule.length].duration;
-      }
-      rawScanIdx += nextItem.groupSize;
-    } else {
-      accSeconds += nextItem.duration;
-      rawScanIdx += 1;
-    }
-  }
+  const nextItems = getUpcomingPrograms(c, cur, nowMs);
 
   const renderKey = curChan + ':' + nextItems.map(n => n.item.id + n.title).join('|');
   if (renderKey !== lastNextRenderKey) {
     lastNextRenderKey = renderKey;
     document.getElementById('next-list').innerHTML = nextItems.map(n => {
-      const targetDate = new Date(Date.now() + n.startInSec * 1000);
+      const targetDate = new Date(nowMs + n.startInSec * 1000);
       const timeStr = `~${String(targetDate.getHours()).padStart(2,'0')}:${String(targetDate.getMinutes()).padStart(2,'0')}`;
       const isOpen = openState[n.key];
       return `
@@ -1766,7 +3458,7 @@ function tick() {
     nextItems.forEach(n => {
       const timeEl = document.getElementById(n.key + '-time');
       if (timeEl) {
-        const targetDate = new Date(Date.now() + n.startInSec * 1000);
+        const targetDate = new Date(nowMs + n.startInSec * 1000);
         timeEl.innerText = `~${String(targetDate.getHours()).padStart(2,'0')}:${String(targetDate.getMinutes()).padStart(2,'0')}`;
       }
     });
