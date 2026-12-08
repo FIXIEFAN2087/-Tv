@@ -3064,22 +3064,21 @@ function getBaseItemAtSec(c, sec) {
   };
 }
 
-function getDailySpecialWindow(c, dateObj) {
-  const dayStartMs = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0, 0).getTime();
-  const targetMs = dayStartMs + (20 * 3600 + 55 * 60) * 1000;
-  const targetElapsed = Math.max(0, Math.floor((targetMs - EPOCH_START) / 1000));
-  const baseAtTarget = getBaseItemAtSec(c, targetElapsed);
-  const remainInEp = baseAtTarget.item.duration - baseAtTarget.start;
-  // Ждём окончания текущей серии (если она не начинается ровно в 20:55:00)
-  const waitSec = baseAtTarget.start === 0 ? 0 : remainInEp;
-  const startElapsed = targetElapsed + waitSec;
+const MSK_OFFSET_MS = 3 * 3600 * 1000;
 
-  const dayNumber = Math.floor((dayStartMs - EPOCH_START) / 86400000);
+function getDailySpecialWindow(c, mskDayIndex) {
+  const dayStartMskMs = EPOCH_START + mskDayIndex * 86400000;
+  // Старт ровно в 20:55 по МСК (UTC+3)
+  const targetMskMs = dayStartMskMs + (20 * 3600 + 55 * 60) * 1000;
+  const targetUtcMs = targetMskMs - MSK_OFFSET_MS;
+  const startElapsed = Math.max(0, Math.floor((targetUtcMs - EPOCH_START) / 1000));
+
   const eps = GOODNIGHT_SHOW.episodes;
-  const epIdx = ((dayNumber % eps.length) + eps.length) % eps.length;
+  const epIdx = ((mskDayIndex % eps.length) + eps.length) % eps.length;
   const ep = eps[epIdx];
   const duration = parseDuration(ep.duration);
 
+  const dObj = new Date(dayStartMskMs);
   const specialItem = {
     ...ep,
     showTitle: GOODNIGHT_SHOW.title,
@@ -3094,19 +3093,17 @@ function getDailySpecialWindow(c, dateObj) {
     endElapsed: startElapsed + duration,
     duration,
     item: specialItem,
-    dayKey: `${dateObj.getFullYear()}-${dateObj.getMonth() + 1}-${dateObj.getDate()}`
+    dayKey: `${dObj.getUTCFullYear()}-${dObj.getUTCMonth() + 1}-${dObj.getUTCDate()}`
   };
 }
 
 function getCurrentBroadcast(c, nowMs) {
-  const nowDate = new Date(nowMs);
   const nowElapsed = Math.max(0, Math.floor((nowMs - EPOCH_START) / 1000));
+  const mskDayIndex = Math.floor((nowMs + MSK_OFFSET_MS - EPOCH_START) / 86400000);
 
-  const todayWin = getDailySpecialWindow(c, nowDate);
-  const prevDate = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() - 1);
-  const prevWin = getDailySpecialWindow(c, prevDate);
-  const nextDate = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() + 1);
-  const nextWin = getDailySpecialWindow(c, nextDate);
+  const prevWin = getDailySpecialWindow(c, mskDayIndex - 1);
+  const todayWin = getDailySpecialWindow(c, mskDayIndex);
+  const nextWin = getDailySpecialWindow(c, mskDayIndex + 1);
 
   const windows = [prevWin, todayWin, nextWin];
   const activeWin = windows.find(w => nowElapsed >= w.startElapsed && nowElapsed < w.endElapsed);
@@ -3144,7 +3141,6 @@ function getCurrentBroadcast(c, nowMs) {
   let splitBeforeSpecial = false;
 
   if (GROUP_BLOCKS && item.groupSize > 1) {
-    // Определяем, в какой части сборника (до или после 20:55) находится текущая серия
     let blockStartIdx = item.groupIndex;
     let blockEndIdx = item.groupIndex + item.groupSize - 1;
 
@@ -3155,7 +3151,7 @@ function getCurrentBroadcast(c, nowMs) {
         baseAtSpecial.item.groupIndex === item.groupIndex &&
         baseAtSpecial.idx > basePos.idx
       ) {
-        // Сборник будет разделён выпуском «Спокойной ночи, малыши!» после окончания серии перед 20:55
+        // Сборник будет разделён выпуском «Спокойной ночи, малыши!» ровно в 20:55 МСК
         blockEndIdx = baseAtSpecial.idx - 1;
         splitBeforeSpecial = true;
       }
