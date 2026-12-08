@@ -85,7 +85,15 @@
   }
 
   .tv { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 12px; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
-  .screen { position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 16/9; width: 100%; }
+  .screen {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 16/9;
+    width: 100%;
+    container-type: inline-size;
+  }
 
   .screen-guard { position: absolute; inset: 0; z-index: 5; pointer-events: auto; }
   .video-container { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -119,9 +127,26 @@
 
   .prem-badge { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b); color:#141414; font-size:11px; font-weight:800; letter-spacing:1px; vertical-align:middle; animation:premPulse 1.6s infinite; }
   @keyframes premPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.07); box-shadow:0 0 12px rgba(255,215,0,.55); } }
-  #prem-banner { position:absolute; top:10px; left:10px; z-index:10; display:none; align-items:center; gap:6px; padding:5px 12px; background:linear-gradient(90deg,#8a6d00,#ffd700,#8a6d00); color:#141414; font-weight:800; font-size:11px; letter-spacing:.4px; text-transform:uppercase; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,.45); animation:premSlide .6s ease; }
+  #prem-banner {
+    position: absolute;
+    top: 2.2cqw;
+    left: 2.2cqw;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    gap: 1cqw;
+    padding: 1cqw 2.4cqw;
+    background: linear-gradient(90deg,#8a6d00,#ffd700,#8a6d00);
+    color: #141414;
+    font-weight: 800;
+    font-size: clamp(9px, 2.1cqw, 16px);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.45);
+    animation: premSlide .6s ease;
+  }
   @keyframes premSlide { from { transform:translateY(-20px); opacity:0; } to { transform:translateY(0); opacity:1; } }
-  @media (max-width:600px) { #prem-banner { top:6px; left:6px; font-size:10px; padding:4px 10px; } }
 
   @media (max-width: 900px) { .app-container { flex-direction: column; } .sidebar { width: 100%; } .promo-ticker { flex-wrap: wrap; } }
 </style>
@@ -136,7 +161,7 @@
   <div class="main-content">
     <header>
       <div class="header-left">
-        <div class="brand-logo" id="header-brand">СмешТВ</div>
+        <div class="brand-logo" id="header-brand">Загрузка...</div>
         <span class="live-badge"><span class="live-dot"></span>ПРЯМОЙ ЭФИР</span>
       </div>
       <div class="live-clock"><div class="time" id="clock">--:--</div><div class="date" id="date"></div></div>
@@ -252,7 +277,7 @@ function renderList() {
     </button>`).join('');
 }
 
-const PREMIERE_DAYS = 7; // сколько дней идут премьерные показы
+const PREMIERE_DAYS = 7;
 
 function premiereRange(item) {
   if (!item || !item.premiere) return null;
@@ -455,7 +480,7 @@ function tick() {
 
   function fmtDate(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
   function fmtRange(start, end) {
-    const last = new Date(end.getTime() - 86400000); // последний день показов
+    const last = new Date(end.getTime() - 86400000);
     return start.getMonth() === last.getMonth()
       ? start.getDate() + '–' + last.getDate() + ' ' + MONTHS[start.getMonth()]
       : fmtDate(start) + ' – ' + fmtDate(last);
