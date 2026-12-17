@@ -218,6 +218,39 @@ function parseDuration(val) {
   return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p.length === 2 ? p[0]*60 + p[1] : Number(val) || 0;
 }
 
+/* ===== НОВОГОДНЯЯ РЕКЛАМА (01.12 — 28/29.02) =====
+   Впишите сюда свои рекламные ролики (YouTube ID из 11 символов).
+   Ролики идут строго по порядку: 1-я передача → ролик 1, 2-я → ролик 2 и т.д.
+   Когда список роликов заканчивается — начинается заново с первого. */
+const NY_ADS = [
+  { id: 'ZKySjO0Jdpg', duration: '0:05' }
+];
+
+// Сезон рекламы: с 1 декабря по последний день февраля (28 или 29 — определяет календарь сам)
+function isNySeason(d = new Date()) {
+  const m = d.getMonth();
+  return m === 11 || m <= 1; // декабрь, январь, февраль
+}
+
+// В сезон после каждой передачи добавляется рекламный блок.
+// isAd: true — пометка, по которой реклама скрывается из телепрограммы.
+function buildSchedule(base) {
+  const progs = base.map(i => ({ ...i, duration: parseDuration(i.duration) }));
+  if (!NY_ADS.length || !isNySeason()) return progs;
+  const out = [];
+  let adIdx = 0;
+  progs.forEach(p => {
+    out.push(p);
+    const ad = NY_ADS[adIdx % NY_ADS.length];
+    if (isValidVideoId(ad.id)) {
+      out.push({ ...ad, duration: parseDuration(ad.duration), isAd: true, premiere: false });
+      adIdx++;
+    }
+  });
+  return out;
+}
+/* ===== конец блока рекламы ===== */
+
 const RAW_CHANNELS = [
   {
     name: "Вайб!",
@@ -259,9 +292,7 @@ const RAW_CHANNELS = [
     ]
   }];
 
-const CHANNELS = RAW_CHANNELS.map(c => ({
-  ...c, schedule: c.schedule.map(i => ({ ...i, duration: parseDuration(i.duration) }))
-}));
+const CHANNELS = RAW_CHANNELS.map(c => ({ ...c, schedule: buildSchedule(c.schedule) }));
 
 let curChan = 0, player = null, playerReady = false, muted = true, curIdx = -1, lastLoadedKey = '';
 
@@ -320,7 +351,7 @@ function updateUI() {
 
 function loadLiveItem(item, startSec) {
   if (!playerReady || !player?.loadVideoById || !item) return;
-  const key = `${curChan}:${item.id}:${item.title}`;
+  const key = `${curChan}:${item.id}:${item.title || (item.isAd ? 'ad' + curIdx : '')}`;
   if (lastLoadedKey === key) return;
   lastLoadedKey = key;
   player.loadVideoById({
@@ -358,7 +389,7 @@ function onYouTubeIframeAPIReady() {
   const item = pos.sched[pos.idx];
   if (!item) return;
   curIdx = pos.idx;
-  lastLoadedKey = `${curChan}:${item.id}:${item.title}`;
+  lastLoadedKey = `${curChan}:${item.id}:${item.title || (item.isAd ? 'ad' + curIdx : '')}`;
 
   player = new YT.Player('player', {
     videoId: item.id,
@@ -434,7 +465,10 @@ function tick() {
 
   if (curIdx !== pos.idx) {
     curIdx = pos.idx;
-    document.getElementById('now-title').innerHTML = nowTitleHTML(item, now);
+    // Реклама в телепрограмме не пишется — название не показываем
+    document.getElementById('now-title').innerHTML = item.isAd
+      ? '🎄 Новогодняя реклама'
+      : nowTitleHTML(item, now);
     loadLiveItem(item, liveTime);
   } else if (playerReady && player?.getPlayerState?.() === YT.PlayerState.PLAYING) {
     const pTime = player.getCurrentTime?.();
@@ -444,7 +478,7 @@ function tick() {
   }
 
   const banner = document.getElementById('prem-banner');
-  if (premActive(item, now)) {
+  if (!item.isAd && premActive(item, now)) {
     banner.innerText = '🏆 Премьера';
     banner.style.display = 'flex';
   } else {
@@ -458,12 +492,17 @@ function tick() {
   let html = '';
   const live = pos.sched;
   let offsetSec = item.duration - liveTime;
-  for (let i = 1; i <= 3; i++) {
-    const nextItem = live[(pos.idx + i) % live.length];
-    const targetDate = new Date(Date.now() + offsetSec * 1000);
-    const nb = premActive(nextItem, now) ? ' <span class="prem-badge">ПРЕМЬЕРА</span>' : '';
-    html += `<div class="next-item"><span>${nextItem.title}${nb}</span><span class="when">~${String(targetDate.getHours()).padStart(2,'0')}:${String(targetDate.getMinutes()).padStart(2,'0')}</span></div>`;
-    offsetSec += nextItem.duration;
+  let shown = 0;
+  // Рекламные блоки не выводятся в списке, но учитываются во времени начала передач
+  for (let k = 1; shown < 3 && k <= live.length + 1; k++) {
+    const nx = live[(pos.idx + k) % live.length];
+    if (!nx.isAd) {
+      const targetDate = new Date(Date.now() + offsetSec * 1000);
+      const nb = premActive(nx, now) ? ' <span class="prem-badge">ПРЕМЬЕРА</span>' : '';
+      html += `<div class="next-item"><span>${nx.title}${nb}</span><span class="when">~${String(targetDate.getHours()).padStart(2,'0')}:${String(targetDate.getMinutes()).padStart(2,'0')}</span></div>`;
+      shown++;
+    }
+    offsetSec += nx.duration;
   }
   document.getElementById('next-list').innerHTML = html;
 }
@@ -517,15 +556,15 @@ function tick() {
     if (active) {
       key = 'act:' + active.item.title;
       pillText = 'ПРЕМЬЕРА';
-      msg = '🐱 Премьера «' + cleanName(active.item) + '»! Премьерные показы идут до ' + fmtRange(active.start, active.end) + ', а премьера остаётся в эфире навсегда';
+      msg = 'Премьера «' + cleanName(active.item) + '»! Премьерные показы идут до ' + fmtRange(active.start, active.end) + ', а премьера остаётся в эфире навсегда';
     } else if (future) {
       key = 'soon:' + future.item.title;
       pillText = 'СКОРО ПРЕМЬЕРА';
-      msg = '🐱 Скоро премьера «' + cleanName(future.item) + '»! Старт ' + fmtDate(future.start) + ', премьерные показы ' + fmtRange(future.start, future.end);
+      msg = 'Скоро премьера «' + cleanName(future.item) + '»! Старт ' + fmtDate(future.start) + ', премьерные показы ' + fmtRange(future.start, future.end);
     } else {
       key = 'air';
       pillText = 'В ЭФИРЕ';
-      msg = '🐱 Смотрите новинки канала в постоянном расписании!';
+      msg = 'Смотрите новинки канала в постоянном расписании!';
     }
 
     if (key === lastKey) return;
